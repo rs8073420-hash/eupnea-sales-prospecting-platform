@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
@@ -132,9 +132,20 @@ class BulkProspectActionRequest(BaseModel):
     action: str  # "generate_sequences", "sync_hubspot", "pause", "resume"
 
 
+def _render_html(template_name: str, request: Request, **ctx: Any) -> HTMLResponse:
+    """Renders Jinja2 templates compatibly across Starlette 0.x and 1.0+."""
+    html = templates.get_template(template_name).render({"request": request, **ctx})
+    return HTMLResponse(html)
+
+
+@app.get("/favicon.ico")
+def favicon():
+    return Response(status_code=204)
+
+
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
-    return templates.TemplateResponse("sales_platform.html", {"request": request})
+    return _render_html("sales_platform.html", request)
 
 
 @app.get("/book/{booking_token}", response_class=HTMLResponse)
@@ -147,9 +158,12 @@ def public_booking_page(request: Request, booking_token: str):
     if not p:
         return HTMLResponse("<h2>Booking link not found or expired.</h2>", status_code=404)
     slots = tools_connector.generate_uk_booking_slots()
-    return templates.TemplateResponse(
+    return _render_html(
         "book_meeting.html",
-        {"request": request, "prospect": dict(p), "slots": slots, "token": booking_token},
+        request,
+        prospect=dict(p),
+        slots=slots,
+        token=booking_token,
     )
 
 
