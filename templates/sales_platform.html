@@ -707,27 +707,26 @@
     let cachedIntegrations = [];
     let activeDrawerData = null;
     let activeDrawerTab = 'profile';
+    let prospectsReqSeq = 0;
     let searchTimer = null;
 
     function openOverviewTarget(target) {
       if (target === 'all_prospects') {
-        resetProspectFilters();
+        resetProspectFilters(true);
         switchRoom('prospecting');
       } else if (target === 'qualified') {
-        resetProspectFilters();
+        resetProspectFilters(true);
         prospectQualFilter = 'Qualified';
         switchRoom('prospecting');
       } else if (target === 'has_email') {
-        resetProspectFilters();
+        resetProspectFilters(true);
         document.getElementById('filter-contact-ready').value = 'has_email';
         switchRoom('prospecting');
       } else if (target === 'drafts') {
-        outboxStatusFilter = 'draft_pending_approval';
-        switchRoom('outbox');
+        switchRoom('outbox', true);
         setOutboxFilter('draft_pending_approval');
       } else if (target === 'sent') {
-        outboxStatusFilter = 'sent';
-        switchRoom('outbox');
+        switchRoom('outbox', true);
         setOutboxFilter('sent');
       } else if (target === 'meetings') {
         switchRoom('meetings');
@@ -735,7 +734,7 @@
     }
 
     function openStageFromOverview(stName) {
-      resetProspectFilters();
+      resetProspectFilters(true);
       document.getElementById('filter-stage').value = stName;
       switchRoom('prospecting');
     }
@@ -760,7 +759,7 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    function switchRoom(room) {
+    function switchRoom(room, skipFetch = false) {
       currentRoom = room;
       document.querySelectorAll('.room-panel').forEach(el => el.classList.add('hidden'));
       document.getElementById('room-' + room).classList.remove('hidden');
@@ -775,6 +774,7 @@
         activeBtn.classList.add('bg-zinc-900', 'text-white');
       }
 
+      if (skipFetch) return;
       if (room === 'overview') loadOverview();
       else if (room === 'prospecting') loadProspects();
       else if (room === 'outbox') loadOutbox();
@@ -891,7 +891,7 @@
       loadProspects();
     }
 
-    function resetProspectFilters() {
+    function resetProspectFilters(skipLoad = false) {
       prospectQualFilter = 'all';
       prospectPage = 1;
       document.getElementById('global-search-input').value = '';
@@ -904,10 +904,11 @@
       document.getElementById('filter-owner').value = 'all';
       document.getElementById('filter-min-score').value = '0';
       document.getElementById('filter-sort').value = 'score_desc';
-      loadProspects();
+      if (!skipLoad) loadProspects();
     }
 
     async function loadProspects() {
+      const reqSeq = ++prospectsReqSeq;
       const q = document.getElementById('prospect-search').value || '';
       const params = new URLSearchParams({
         search: q,
@@ -925,6 +926,7 @@
       });
       const res = await fetch(`/api/prospects?${params.toString()}`);
       const d = await res.json();
+      if (reqSeq !== prospectsReqSeq) return;
       cachedProspects = d.prospects || [];
       const facets = d.facets || {};
 
