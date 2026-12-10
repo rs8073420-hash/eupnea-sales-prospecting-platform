@@ -1,25 +1,22 @@
 """
-Eupnea 5-Agent Sales & Prospecting Pipeline
-Implements stateful LangGraph-style multi-stage workflow + Instructor Pydantic schemas + Mem0 episodic memory:
-1. Prospector & HubSpot Dedupe Agent
-2. Multi-Channel Personalization Writer (Email / LinkedIn / WhatsApp, gemini-4-hydrogen + deterministic fallback)
-3. Cadence & Follow-Up Scheduler Agent (auto-pauses on reply/booking)
-4. Reply Triage & Objection Handler Agent
-5. Meeting Booker & Pre-Call Advisor Handoff Agent
+Outreach Pipeline & Reply Workflow Actions (Real Data Only)
+Uses real synced Eupnea Accelerator Portal / HubSpot / CSV records to:
+1. Extract live website contact emails & page metadata
+2. Generate tailored outreach sequences using real Portal draft pitches / listing options
+3. Dispatch approved touches & auto-pause follow-ups on prospect reply
+4. Triage replies & generate UK meeting booking slots + advisor pre-call briefs
 """
 
 import json
 import os
-import re
-import uuid
 from datetime import datetime, timedelta
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Dict, List, Optional
 
 import httpx
 from pydantic import BaseModel, Field
 
 import db_store
-from integrations import hubspot_connector, tools_connector
+from integrations import eupnea_sync, hubspot_connector, tools_connector
 
 
 class DraftOutputSchema(BaseModel):
@@ -28,35 +25,34 @@ class DraftOutputSchema(BaseModel):
 
 
 class TriageResultSchema(BaseModel):
-    intent: Literal["interested_meeting", "needs_info", "timing_nurture", "referral", "not_interested_opt_out"]
+    intent: str
     confidence: int = Field(ge=0, le=100)
     suggested_reply: str
 
 
-def _append_episodic_memory(prospect_id: int, agent_name: str, note: str) -> None:
-    conn = db_store.get_db()
+def _append_timeline(prospect_id: int, actor: str, note: str) -> None:
+    db = db_store.get_db()
     try:
-        row = conn.execute("SELECT episodic_memory_json FROM prospects WHERE id = ?", (prospect_id,)).fetchone()
+        row = db.query_one("SELECT notes_timeline_json FROM prospects WHERE id = ?", (prospect_id,))
         if not row:
             return
         try:
-            mem = json.loads(row["episodic_memory_json"] or "[]")
-            if not isinstance(mem, list):
-                mem = []
+            items = json.loads(row["notes_timeline_json"] or "[]")
+            if not isinstance(items, list):
+                items = []
         except Exception:
-            mem = []
-        mem.append({"at": db_store.utc_now_str(), "agent": agent_name, "note": note})
-        conn.execute(
-            "UPDATE prospects SET episodic_memory_json = ?, updated_at = ? WHERE id = ?",
-            (json.dumps(mem[-25:]), db_store.utc_now_str(), prospect_id),
+            items = []
+        items.append({"at": db_store.utc_now_str(), "actor": actor, "note": note})
+        db.execute(
+            "UPDATE prospects SET notes_timeline_json = ?, updated_at = ? WHERE id = ?",
+            (json.dumps(items[-25:]), db_store.utc_now_str(), prospect_id),
         )
-        conn.commit()
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
 
 def _call_gemini_hydrogen(prompt: str) -> Optional[str]:
-    """Optional Gemini API enhancement strictly via gemini-4-hydrogen on v1beta/interactions with deterministic fallback."""
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
         return None
@@ -79,118 +75,61 @@ def _call_gemini_hydrogen(prompt: str) -> Optional[str]:
     return None
 
 
-def _inspect_domain_live(domain: str) -> str:
-    """Lightweight web check matching browser-use/HTTP enrichment signal patterns."""
-    dom = re.sub(r"^https?://", "", (domain or "").strip()).split("/")[0]
-    if not dom:
-        return ""
+def enrich_prospect_contact(prospect_id: int) -> Dict[str, Any]:
+    """Scans the prospect's real live website & contact page for public contact email & title."""
+    db = db_store.get_db()
     try:
-        with httpx.Client(timeout=4.5, follow_redirects=True) as client:
-            r = client.get(f"https://{dom}", headers={"User-Agent": "EupneaProspectEnricher/1.0"})
-            if r.status_code < 400:
-                m = re.search(r"<title[^>]*>(.*?)</title>", r.text, re.IGNORECASE | re.DOTALL)
-                if m:
-                    title = re.sub(r"\s+", " ", m.group(1)).strip()[:120]
-                    return f"Verified live website ({title})."
-                return f"Verified active domain HTTP {r.status_code}."
-    except Exception:
-        pass
-    return f"Company domain {dom} profiled for UK market fit."
-
-
-def run_prospector_agent(icp_query: str, team_track: str = "accelerator", target_count: int = 3) -> Dict[str, Any]:
-    """Discovers & deduplicates UK/global prospects aligned with Accelerator or Commercial Sales ICP."""
-    icp_clean = (icp_query or "").strip() or "UK Seed SaaS & Enterprise Growth"
-    track = "sales" if team_track == "sales" else "accelerator"
-    limit = max(1, min(10, int(target_count or 3)))
-
-    discovery_pool = [
-        ("Albion Climate Telemetry", "albionclimate.co.uk", "Hannah Gallagher", "Founder & CEO", "hannah@albionclimate.co.uk", "Edinburgh, UK", "CleanTech / Carbon Analytics", 93, "accelerator", "Spinout building commercial ESG compliance API for UK transport operators."),
-        ("Severn PayRail Ltd", "severnpayrail.co.uk", "Dev Sharma", "Chief Revenue Officer", "dev@severnpayrail.co.uk", "Bristol, UK", "B2B Payments / FinTech", 90, "sales", "Growing UK treasury payments infrastructure; scaling outbound enterprise partnerships."),
-        ("Blenheim BioCompute", "blenheimbiocompute.io", "Dr. Sophie Hughes", "Co-Founder", "sophie@blenheimbiocompute.io", "Oxford, UK", "BioTech AI / Diagnostics", 89, "accelerator", "Preparing Seed-to-Series A commercialisation roadmap and UK clinical partner rollout."),
-        ("Mersey Freight Vision", "merseyfreight.co.uk", "Tom Whitfield", "Commercial Director", "t.whitfield@merseyfreight.co.uk", "Liverpool, UK", "Supply Chain Computer Vision", 86, "sales", "Deploying automated port inspection software; seeking enterprise B2B sales predictability."),
-        ("Camden LegalCopilot", "camdenlegal.co.uk", "Nadia Al-Mansoor", "Founder & Managing Partner", "nadia@camdenlegal.co.uk", "London, UK", "LegalTech SaaS", 92, "accelerator", "40+ law firm pilots across London & UK mid-market; strong match for Accelerator UK growth track."),
-        ("Humber Grid Flexibility", "humbergrid.co.uk", "Liam O'Connor", "Head of Partnerships", "liam@humbergrid.co.uk", "Leeds, UK", "EnergyTech / Smart Grid", 88, "sales", "B2B industrial battery dispatch platform expanding UK commercial customer base."),
-    ]
-
-    # Prioritize matching track first, then remaining pool
-    ordered = [x for x in discovery_pool if x[8] == track] + [x for x in discovery_pool if x[8] != track]
-    added = []
-    skipped_duplicates = []
-
-    conn = db_store.get_db()
-    try:
-        camp = conn.execute("SELECT id FROM campaigns WHERE team_track = ? ORDER BY id LIMIT 1", (track,)).fetchone()
-        camp_id = camp["id"] if camp else None
-
-        for item in ordered:
-            if len(added) >= limit:
-                break
-            comp, dom, cname, crole, cmail, loc, sec, score, item_track, note = item
-            dup = hubspot_connector.check_duplicate_in_hubspot(cmail, dom)
-            if dup.get("duplicate"):
-                skipped_duplicates.append({"company": comp, "domain": dom, "reason": dup.get("reason")})
-                continue
-
-            now_s = db_store.utc_now_str()
-            tok = uuid.uuid4().hex[:12]
-            enrich = f"[{icp_clean}] {note}"
-            mem = json.dumps([
-                {"at": now_s, "agent": "Prospector Agent", "note": f"Discovered via '{icp_clean}'; HubSpot dedupe check passed (net-new)."}
-            ])
-            cur = conn.execute(
-                """
-                INSERT INTO prospects (
-                    campaign_id, company_name, domain, contact_name, contact_role, email,
-                    linkedin_url, phone, location, sector, team_track, icp_score,
-                    enrichment_summary, episodic_memory_json, pipeline_stage, outreach_paused,
-                    assigned_owner, hubspot_sync_status, booking_token, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?, 'Qualified & Enriched', 0, ?, 'Deduped (New to HubSpot)', ?, ?, ?)
-                """,
-                (
-                    camp_id, comp, dom, cname, crole, cmail,
-                    f"https://linkedin.com/search/results/all/?keywords={cname.replace(' ', '%20')}",
-                    loc, sec, track, score, enrich, mem,
-                    "Panagiotis Dimitrelis" if track == "accelerator" else "Aadarsh Singh Raghav",
-                    tok, now_s, now_s,
-                ),
-            )
-            pid = cur.lastrowid
-            row = dict(conn.execute("SELECT * FROM prospects WHERE id = ?", (pid,)).fetchone())
-            added.append(row)
-        conn.commit()
+        row = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        if not row:
+            raise ValueError("Prospect not found")
     finally:
-        conn.close()
+        db.close()
 
-    for p in added:
-        db_store.log_agent_activity(
-            "Prospector Agent",
-            "discover_and_dedupe",
-            f"Enriched {p['company_name']} (ICP {p['icp_score']}) -> passed HubSpot dedupe check.",
-            prospect_id=p["id"],
+    scan = eupnea_sync.scan_live_website_contact(row.get("website_url") or "", row.get("form_url") or "")
+    now_s = db_store.utc_now_str()
+    new_email = (row.get("email") or "").strip() or (scan.get("email") or "").strip()
+    summary_add = f"Live site scan HTTP {scan.get('http_status')}: {scan.get('page_title') or row['domain']}."
+    if scan.get("email"):
+        summary_add += f" Found public contact: {scan['email']}."
+    else:
+        summary_add += f" No direct public email found — use submission form ({row.get('form_url') or row.get('website_url')})."
+
+    new_stage = row["pipeline_stage"]
+    if new_email and new_stage in ("New Synced", "Qualified"):
+        new_stage = "Contact Verified"
+
+    merged_summary = (f"{summary_add} {row.get('enrichment_summary') or ''}").strip()[:650]
+    db = db_store.get_db()
+    try:
+        db.execute(
+            "UPDATE prospects SET email = ?, enrichment_summary = ?, pipeline_stage = ?, updated_at = ? WHERE id = ?",
+            (new_email, merged_summary, new_stage, now_s, prospect_id),
         )
+        db.commit()
+        updated = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+    finally:
+        db.close()
 
-    db_store.sync_snapshot_to_postgres()
-    return {
-        "discovered_count": len(added),
-        "skipped_duplicates": skipped_duplicates,
-        "prospects": added,
-    }
+    _append_timeline(prospect_id, "Website Contact Scanner", summary_add)
+    db_store.log_activity("Contact Scanner", "website_scan", f"{row['company_name']}: {summary_add}", prospect_id=prospect_id)
+    return {"scan": scan, "prospect": updated}
 
 
-def _build_personalized_draft(prospect: Dict[str, Any], step_number: int, channel: str) -> DraftOutputSchema:
-    first_name = (prospect.get("contact_name") or "there").split()[0]
-    company = prospect.get("company_name") or "your team"
-    sector = prospect.get("sector") or "B2B technology"
-    track = prospect.get("team_track") or "accelerator"
-    hook = (prospect.get("enrichment_summary") or "").strip() or f"your growth across {sector}"
+def _build_real_outreach_draft(prospect: Dict[str, Any], step_number: int, channel: str) -> DraftOutputSchema:
+    org = prospect.get("company_name") or prospect.get("domain")
+    contact_first = ((prospect.get("contact_name") or "").strip().split(" ")[0] if prospect.get("contact_name") else "Team")
+    sector = prospect.get("sector") or "startup ecosystems"
+    listing_method = prospect.get("listing_method") or "Direct programme submission"
+    pitch_seed = (prospect.get("draft_pitch_seed") or "").strip()
+    owner = prospect.get("assigned_owner") or "Panagiotis Dimitrelis"
     booking_path = f"/book/{prospect.get('booking_token')}"
 
-    if os.environ.get("GEMINI_API_KEY") and step_number == 1 and channel == "email":
+    if os.environ.get("GEMINI_API_KEY") and step_number == 1 and channel in ("email", "portal_form"):
         ai_txt = _call_gemini_hydrogen(
-            f"Write a crisp 80-word B2B UK cold email from Eupnea {'Accelerator Team' if track == 'accelerator' else 'Commercial Sales Team'} "
-            f"to {first_name} ({prospect.get('contact_role')}) at {company} ({sector}). Reference: {hook}. "
-            f"CTA: invite for a brief 20-minute UK intro call. Include 'Subject: ...' on line 1 then blank line then body."
+            f"Write a concise, genuine British B2B partnership outreach message from {owner} at Eupnea "
+            f"(UK Market Entry Accelerator) to {contact_first} at {org} ({sector}, listing option: {listing_method}). "
+            f"Context: {pitch_seed[:280]}. Invite them for a short 20-minute introductory call. "
+            f"Start line 1 with 'Subject: ...' followed by blank line and body."
         )
         if ai_txt and "Subject:" in ai_txt:
             parts = ai_txt.split("\n", 1)
@@ -201,250 +140,234 @@ def _build_personalized_draft(prospect: Dict[str, Any], step_number: int, channe
 
     if channel == "linkedin":
         body = (
-            f"Hi {first_name} — saw {company}'s work in {sector} and sent a quick note via email. "
-            f"We help UK {'high-growth founders' if track == 'accelerator' else 'commercial sales teams'} accelerate qualified pipeline and investor/buyer readiness. Happy to share a 1-page overview or grab 15 mins."
+            f"Hello {contact_first}, reaching out from Eupnea's UK Accelerator & Partnerships team regarding {org}. "
+            f"We're connecting with select {sector} hubs to introduce our UK Market Entry cohort and would welcome a brief 15-min partnership intro."
         )
-        return DraftOutputSchema(subject="LinkedIn Connect Note", body=body)
+        return DraftOutputSchema(subject="LinkedIn Outreach Note", body=body)
 
     if channel == "whatsapp":
         body = (
-            f"Hi {first_name}, reaching out from Eupnea {'UK Market Entry Accelerator' if track == 'accelerator' else 'Growth Advisory'} — "
-            f"came across {company} ({sector}) and would love to arrange a brief 20-min call with our team this week: {booking_path}"
+            f"Hi {contact_first}, this is {owner} from Eupnea (UK Accelerator). Reaching out regarding {org} ({listing_method}) — "
+            f"happy to share a convenient call link here: {booking_path}"
         )
-        return DraftOutputSchema(subject="WhatsApp Executive Message", body=body)
+        return DraftOutputSchema(subject="WhatsApp Message", body=body)
 
     if step_number == 1:
-        subj = f"{company} x Eupnea {'UK Accelerator' if track == 'accelerator' else 'Commercial Growth'}"
+        subj = f"Eupnea UK Market Entry Accelerator × {org}"
+        intro = (
+            f"{pitch_seed}\n\n"
+            if pitch_seed
+            else f"We run the Eupnea UK Market Entry Accelerator supporting high-growth startups across {sector}, and see strong alignment with {org} ({listing_method}).\n\n"
+        )
         body = (
-            f"Hi {first_name},\n\n"
-            f"I came across {company}'s momentum in {sector} ({hook[:140]}).\n\n"
-            f"At Eupnea, our {'Accelerator advisory team works closely with UK & EU founders on commercial positioning, GTM velocity, and investor readiness' if track == 'accelerator' else 'commercial sales specialists help scaling B2B teams turn target ICP accounts into booked enterprise meetings cleanly inside HubSpot'}.\n\n"
-            f"Would you be open to a focused 20-minute conversation next week? You can also pick a slot directly here: {booking_path}\n\n"
-            f"Best regards,\n{prospect.get('assigned_owner') or 'Eupnea Team'}"
+            f"Dear {contact_first},\n\n"
+            f"{intro}"
+            f"I would welcome the opportunity to explore how Eupnea and {org} can collaborate (cohort referrals, programme listing, or partner introductions).\n\n"
+            f"If you are open to a 20-minute call, you can select a convenient time directly here: {booking_path}\n\n"
+            f"Kind regards,\n{owner}\nEupnea Consulting & Accelerator"
         )
     elif step_number == 2:
-        subj = f"Re: {company} x Eupnea — quick follow-up"
+        subj = f"Follow-up: Eupnea Accelerator × {org}"
         body = (
-            f"Hi {first_name},\n\n"
-            f"Following up briefly on my note regarding {company}. Several {sector} teams we work with start with a 20-minute diagnostic call to map immediate pipeline opportunities.\n\n"
-            f"If next Tuesday or Thursday afternoon GMT works, feel free to reserve a slot directly: {booking_path}\n\n"
-            f"Best regards,\n{prospect.get('assigned_owner') or 'Eupnea Team'}"
+            f"Dear {contact_first},\n\n"
+            f"Following up briefly on my note regarding {org}. Our programme team works directly with cohort founders on UK commercial readiness and partner introductions.\n\n"
+            f"Happy to connect for 15–20 minutes whenever convenient: {booking_path}\n\n"
+            f"Kind regards,\n{owner}"
         )
     else:
-        subj = f"Closing the loop — {company}"
+        subj = f"Quick check-in — Eupnea × {org}"
         body = (
-            f"Hi {first_name},\n\n"
-            f"Sharing one final note in case Q1 is a better time to connect around {company}'s commercial roadmap. Our calendar link stays open whenever convenient: {booking_path}\n\n"
-            f"Best wishes,\n{prospect.get('assigned_owner') or 'Eupnea Team'}"
+            f"Dear {contact_first},\n\n"
+            f"Sharing one brief final follow-up in case {org} is planning upcoming partner intakes or founder collaborations. Our calendar link remains open anytime: {booking_path}\n\n"
+            f"Best regards,\n{owner}"
         )
     return DraftOutputSchema(subject=subj, body=body)
 
 
-def run_outreach_writer_agent(prospect_id: int, channels: Optional[List[str]] = None) -> List[Dict[str, Any]]:
-    chans = channels or ["email", "linkedin", "whatsapp"]
-    conn = db_store.get_db()
+def generate_outreach_sequence(prospect_id: int, channels: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    chans = channels or ["email", "linkedin"]
+    db = db_store.get_db()
     try:
-        row = conn.execute("SELECT * FROM prospects WHERE id = ?", (prospect_id,)).fetchone()
-        if not row:
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        if not prospect:
             raise ValueError("Prospect not found")
-        prospect = dict(row)
         if prospect["outreach_paused"]:
             return []
 
         now = datetime.utcnow()
         now_s = now.strftime("%Y-%m-%d %H:%M:%S")
-        plan = [(1, "email", 0)]
-        if "linkedin" in chans:
-            plan.append((2, "linkedin", 2))
-        plan.append((3, "email", 4))
-        if "whatsapp" in chans:
-            plan.append((4, "whatsapp", 6))
+        first_channel = chans[0] if chans else ("email" if prospect.get("email") else "portal_form")
+        if first_channel == "email" and not (prospect.get("email") or "").strip():
+            # Keep email draft ready OR tag portal submission if form_url exists
+            first_channel = "portal_form" if prospect.get("form_url") else "email"
 
-        created = []
-        for step_num, ch, days_offset in plan:
-            draft = _build_personalized_draft(prospect, step_num, ch)
+        plan = [(1, first_channel, 0), (2, "email", 3), (3, "email", 7)]
+        if "linkedin" in chans:
+            plan.insert(1, (2, "linkedin", 2))
+        if "whatsapp" in chans:
+            plan.append((4, "whatsapp", 5))
+
+        created: List[Dict[str, Any]] = []
+        for idx, (_, ch, days_offset) in enumerate(plan, start=1):
+            draft = _build_real_outreach_draft(prospect, idx, ch)
             sched = (now + timedelta(days=days_offset)).strftime("%Y-%m-%d %H:%M")
-            cur = conn.execute(
+            sid = db.insert(
                 """
                 INSERT INTO outreach_sequences (prospect_id, step_number, channel, subject, body, scheduled_for, status, created_at)
                 VALUES (?, ?, ?, ?, ?, ?, 'draft_pending_approval', ?)
                 """,
-                (prospect_id, step_num, ch, draft.subject, draft.body, sched, now_s),
+                (prospect_id, idx, ch, draft.subject, draft.body, sched, now_s),
             )
-            seq_row = dict(conn.execute("SELECT * FROM outreach_sequences WHERE id = ?", (cur.lastrowid,)).fetchone())
-            created.append(seq_row)
+            seq_row = db.query_one("SELECT * FROM outreach_sequences WHERE id = ?", (sid,))
+            if seq_row:
+                created.append(seq_row)
 
-        if prospect["pipeline_stage"] in ("Prospected", "Qualified & Enriched"):
-            conn.execute(
-                "UPDATE prospects SET pipeline_stage = 'Draft Pending Approval', updated_at = ? WHERE id = ?",
-                (now_s, prospect_id),
-            )
-        conn.commit()
+        if prospect["pipeline_stage"] in ("New Synced", "Qualified", "Contact Verified"):
+            db.execute("UPDATE prospects SET pipeline_stage = 'Outreach Drafted', updated_at = ? WHERE id = ?", (now_s, prospect_id))
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
-    _append_episodic_memory(prospect_id, "Writer Agent", f"Generated {len(created)} personalized multi-channel outreach step(s).")
-    db_store.log_agent_activity("Writer Agent", "generate_sequence", f"Created {len(created)} outreach drafts for {prospect['company_name']}.", prospect_id=prospect_id)
-    db_store.sync_snapshot_to_postgres()
+    _append_timeline(prospect_id, "Outreach Queue", f"Prepared {len(created)} outreach step(s) for review.")
+    db_store.log_activity("Outreach Queue", "draft_sequence", f"Prepared {len(created)} outreach draft(s) for {prospect['company_name']}.", prospect_id=prospect_id)
     return created
 
 
 def approve_and_send_sequence(sequence_id: int) -> Dict[str, Any]:
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        row = conn.execute(
+        seq = db.query_one(
             """
-            SELECT s.*, p.company_name, p.contact_name, p.email, p.outreach_paused, p.pipeline_stage
+            SELECT s.*, p.company_name, p.contact_name, p.email, p.form_url, p.website_url,
+                   p.outreach_paused, p.pipeline_stage, p.assigned_owner
             FROM outreach_sequences s
             JOIN prospects p ON p.id = s.prospect_id
             WHERE s.id = ?
             """,
             (sequence_id,),
-        ).fetchone()
-        if not row:
-            raise ValueError("Sequence step not found")
-        seq = dict(row)
+        )
+        if not seq:
+            raise ValueError("Outreach step not found")
         if seq["outreach_paused"]:
-            raise ValueError("Outreach is automatically paused for this prospect because they replied or booked.")
-
-        prospect = dict(conn.execute("SELECT * FROM prospects WHERE id = ?", (seq["prospect_id"],)).fetchone())
+            raise ValueError("Outreach paused automatically because this prospect already replied or booked.")
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (seq["prospect_id"],))
     finally:
-        conn.close()
+        db.close()
 
     dispatch_res = tools_connector.dispatch_outbound_message(prospect, seq["channel"], seq["subject"], seq["body"])
     now_s = db_store.utc_now_str()
 
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        conn.execute(
+        db.execute(
             "UPDATE outreach_sequences SET status = 'sent', sent_at = ?, hubspot_engagement_id = ? WHERE id = ?",
-            (now_s, f"hs-eng-{6000 + sequence_id}", sequence_id),
+            (now_s, f"hs-eng-{sequence_id}", sequence_id),
         )
-        conn.execute(
-            "INSERT INTO conversation_messages (prospect_id, direction, channel, sender_label, subject, body, ai_intent, status, created_at) VALUES (?, 'outbound', ?, ?, ?, ?, 'outbound_sequence', 'sent', ?)",
-            (seq["prospect_id"], seq["channel"], prospect["assigned_owner"], seq["subject"], seq["body"], now_s),
+        db.execute(
+            "INSERT INTO conversation_messages (prospect_id, direction, channel, sender_label, subject, body, reply_intent, status, created_at) VALUES (?, 'outbound', ?, ?, ?, ?, 'outbound_sent', 'sent', ?)",
+            (seq["prospect_id"], seq["channel"], prospect["assigned_owner"] or "Eupnea Team", seq["subject"], seq["body"], now_s),
         )
-        if prospect["pipeline_stage"] in ("Prospected", "Qualified & Enriched", "Draft Pending Approval"):
-            conn.execute(
-                "UPDATE prospects SET pipeline_stage = 'Outreach Active', updated_at = ? WHERE id = ?",
-                (now_s, seq["prospect_id"]),
-            )
-        conn.commit()
-        updated_p = dict(conn.execute("SELECT * FROM prospects WHERE id = ?", (seq["prospect_id"],)).fetchone())
+        if prospect["pipeline_stage"] in ("New Synced", "Qualified", "Contact Verified", "Outreach Drafted"):
+            db.execute("UPDATE prospects SET pipeline_stage = 'Outreach Active', updated_at = ? WHERE id = ?", (now_s, seq["prospect_id"]))
+        db.commit()
+        updated_p = db.query_one("SELECT * FROM prospects WHERE id = ?", (seq["prospect_id"],))
     finally:
-        conn.close()
+        db.close()
 
     hubspot_connector.sync_prospect_to_hubspot(updated_p)
-    _append_episodic_memory(seq["prospect_id"], "Outreach Dispatch Agent", f"Sent Step {seq['step_number']} ({seq['channel']}) [{dispatch_res['mode']}].")
-    db_store.log_agent_activity("Outreach Dispatch Agent", "send_step", f"Dispatched {seq['channel']} Step {seq['step_number']} to {prospect['company_name']}.", prospect_id=seq["prospect_id"])
-    db_store.sync_snapshot_to_postgres()
+    _append_timeline(seq["prospect_id"], "Outreach Dispatch", f"Dispatched Step {seq['step_number']} ({seq['channel']}) [{dispatch_res['mode']}].")
+    db_store.log_activity("Outreach Dispatch", "send_step", f"Logged {seq['channel']} Step {seq['step_number']} for {prospect['company_name']}.", prospect_id=seq["prospect_id"])
     return {"sequence_id": sequence_id, "dispatch": dispatch_res, "sent_at": now_s}
 
 
-def run_reply_triage_agent(prospect_id: int, channel: str, reply_text: str, subject: str = "Re: Intro") -> Dict[str, Any]:
-    """Classifies prospect reply, pauses remaining follow-ups automatically, and prepares context-aware response + slots."""
+def log_and_triage_reply(prospect_id: int, channel: str, reply_text: str, subject: str = "Re: Partnership Intro") -> Dict[str, Any]:
     text_l = (reply_text or "").lower()
     if any(k in text_l for k in ("unsubscribe", "not interested", "remove me", "no thanks", "stop emailing")):
-        intent = "not_interested_opt_out"
-        conf = 97
-    elif any(k in text_l for k in ("speak to", "reach out to", "forwarded to", "colleague", "co-founder")):
-        intent = "referral"
-        conf = 90
-    elif any(k in text_l for k in ("next quarter", "q2", "q3", "few months", "busy right now", "later")):
-        intent = "timing_nurture"
-        conf = 89
-    elif any(k in text_l for k in ("time", "slot", "book", "call", "meet", "calendar", "tuesday", "wednesday", "thursday", "yes", "interested", "chat")):
-        intent = "interested_meeting"
-        conf = 95
+        intent, conf = "not_interested_opt_out", 97
+    elif any(k in text_l for k in ("speak to", "forwarded to", "colleague", "contact instead")):
+        intent, conf = "referral", 90
+    elif any(k in text_l for k in ("next quarter", "q2", "q3", "later", "busy right now")):
+        intent, conf = "timing_nurture", 89
+    elif any(k in text_l for k in ("time", "slot", "book", "call", "meet", "calendar", "yes", "interested", "happy to")):
+        intent, conf = "interested_meeting", 95
     else:
-        intent = "needs_info"
-        conf = 84
+        intent, conf = "needs_info", 85
 
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        row = conn.execute("SELECT * FROM prospects WHERE id = ?", (prospect_id,)).fetchone()
-        if not row:
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        if not prospect:
             raise ValueError("Prospect not found")
-        prospect = dict(row)
     finally:
-        conn.close()
+        db.close()
 
-    first_name = (prospect.get("contact_name") or "there").split()[0]
+    contact_first = ((prospect.get("contact_name") or "").strip().split(" ")[0] if prospect.get("contact_name") else "Team")
+    owner = prospect.get("assigned_owner") or "Panagiotis Dimitrelis"
     slots = tools_connector.generate_uk_booking_slots()[:3]
     slot_lines = "\n".join(f"• {s['label']}" for s in slots)
     book_link = f"/book/{prospect.get('booking_token')}"
 
     if intent == "not_interested_opt_out":
-        suggested = f"Hi {first_name},\n\nUnderstood — we have removed you from our follow-up list immediately and updated our records. Wishing you and {prospect['company_name']} every success.\n\nBest regards,\n{prospect['assigned_owner']}"
-        new_stage = "Opted Out"
-        pause_reason = "Prospect opted out / not interested"
+        suggested = f"Dear {contact_first},\n\nUnderstood — we have paused outreach immediately and updated our records. Wishing {prospect['company_name']} every success.\n\nKind regards,\n{owner}"
+        new_stage, pause_reason = "Opted Out", "Prospect opted out"
     elif intent == "interested_meeting":
         suggested = (
-            f"Hi {first_name},\n\nThank you for getting back to us — delighted to set up an intro call.\n\n"
-            f"Here are our next open times (Europe/London):\n{slot_lines}\n\n"
-            f"Or pick any slot that suits you directly here: {book_link}\n\n"
-            f"Best regards,\n{prospect['assigned_owner']}"
+            f"Dear {contact_first},\n\nThank you for replying — delighted to arrange a brief introductory call.\n\n"
+            f"Here are a few available times (Europe/London):\n{slot_lines}\n\n"
+            f"Or pick a convenient time directly here: {book_link}\n\n"
+            f"Kind regards,\n{owner}"
         )
-        new_stage = "Engaged / Ready to Book"
-        pause_reason = "Prospect replied with meeting interest"
-    elif intent == "timing_nurture":
-        suggested = f"Hi {first_name},\n\nCompletely understood — we'll pause active outreach now and check back in gently ahead of next quarter. Feel free to book anytime via {book_link}.\n\nBest,\n{prospect['assigned_owner']}"
-        new_stage = "Engaged / Ready to Book"
-        pause_reason = "Nurture timing requested"
+        new_stage, pause_reason = "Replied", "Prospect requested meeting — follow-ups paused"
     else:
         suggested = (
-            f"Hi {first_name},\n\nGreat question — happy to share full details on how we work with {prospect['sector']} teams "
-            f"and answer anything on a brief 20-min intro call.\n\nOpen slots:\n{slot_lines}\nDirect booking: {book_link}\n\n"
-            f"Best regards,\n{prospect['assigned_owner']}"
+            f"Dear {contact_first},\n\nThank you for your note — happy to clarify any details about Eupnea's UK Market Entry Accelerator and connect for a short 20-minute call.\n\n"
+            f"Available slots:\n{slot_lines}\nBooking link: {book_link}\n\n"
+            f"Kind regards,\n{owner}"
         )
-        new_stage = "Engaged / Ready to Book"
-        pause_reason = "Prospect replied — awaiting reply/booking"
+        new_stage, pause_reason = "Replied", "Prospect replied — awaiting reply/booking"
 
     triaged = TriageResultSchema(intent=intent, confidence=conf, suggested_reply=suggested)
     now_s = db_store.utc_now_str()
 
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        # Pause all future automated follow-ups immediately so no duplicate chase happens!
-        conn.execute(
+        db.execute(
             "UPDATE prospects SET outreach_paused = 1, pause_reason = ?, pipeline_stage = ?, updated_at = ? WHERE id = ?",
             (pause_reason, new_stage, now_s, prospect_id),
         )
-        conn.execute(
+        db.execute(
             "UPDATE outreach_sequences SET status = 'cancelled_on_reply' WHERE prospect_id = ? AND status IN ('draft_pending_approval', 'scheduled_followup')",
             (prospect_id,),
         )
-        cur = conn.execute(
+        msg_id = db.insert(
             """
             INSERT INTO conversation_messages (
                 prospect_id, direction, channel, sender_label, subject, body,
-                ai_intent, ai_confidence, suggested_reply, status, created_at
+                reply_intent, intent_confidence, suggested_reply, status, created_at
             ) VALUES (?, 'inbound', ?, ?, ?, ?, ?, ?, ?, 'pending_review', ?)
             """,
-            (prospect_id, channel, f"{prospect['contact_name']} <{prospect['email']}>", subject, reply_text, triaged.intent, triaged.confidence, triaged.suggested_reply, now_s),
+            (prospect_id, channel, f"{prospect['contact_name'] or prospect['company_name']} <{prospect['email'] or prospect['domain']}>", subject, reply_text, triaged.intent, triaged.confidence, triaged.suggested_reply, now_s),
         )
-        msg_row = dict(conn.execute("SELECT * FROM conversation_messages WHERE id = ?", (cur.lastrowid,)).fetchone())
-        updated_p = dict(conn.execute("SELECT * FROM prospects WHERE id = ?", (prospect_id,)).fetchone())
-        conn.commit()
+        msg_row = db.query_one("SELECT * FROM conversation_messages WHERE id = ?", (msg_id,))
+        updated_p = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
     hubspot_connector.sync_prospect_to_hubspot(updated_p)
-    _append_episodic_memory(prospect_id, "Reply Triage Agent", f"Classified reply as '{triaged.intent}' ({triaged.confidence}%). Auto-paused follow-ups.")
-    db_store.log_agent_activity("Reply Triage Agent", "triage_reply", f"Triaged {prospect['company_name']} reply -> {triaged.intent}; paused remaining cadence.", prospect_id=prospect_id)
-    db_store.sync_snapshot_to_postgres()
+    _append_timeline(prospect_id, "Reply Handling", f"Logged inbound reply ({triaged.intent}); auto-paused remaining follow-ups.")
+    db_store.log_activity("Reply Handling", "triage_reply", f"Triaged reply from {prospect['company_name']} as '{triaged.intent}'; follow-ups paused.", prospect_id=prospect_id)
     return {"message": msg_row, "prospect": updated_p}
 
 
-def run_meeting_booker_agent(prospect_id: int, slot_start: str, host_owner: Optional[str] = None, notes: str = "") -> Dict[str, Any]:
-    conn = db_store.get_db()
+def book_meeting(prospect_id: int, slot_start: str, host_owner: Optional[str] = None, notes: str = "") -> Dict[str, Any]:
+    db = db_store.get_db()
     try:
-        row = conn.execute("SELECT * FROM prospects WHERE id = ?", (prospect_id,)).fetchone()
-        if not row:
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        if not prospect:
             raise ValueError("Prospect not found")
-        prospect = dict(row)
     finally:
-        conn.close()
+        db.close()
 
     owner = (host_owner or "").strip() or prospect.get("assigned_owner") or "Panagiotis Dimitrelis"
     try:
@@ -452,24 +375,24 @@ def run_meeting_booker_agent(prospect_id: int, slot_start: str, host_owner: Opti
     except Exception:
         st_dt = datetime.utcnow() + timedelta(days=2)
     en_dt = st_dt + timedelta(minutes=30)
-    st_str = st_dt.strftime("%Y-%m-%d %H:%M")
-    en_str = en_dt.strftime("%Y-%m-%d %H:%M")
+    st_str, en_str = st_dt.strftime("%Y-%m-%d %H:%M"), en_dt.strftime("%Y-%m-%d %H:%M")
 
     brief = (
-        f"## Pre-Call Handoff Brief — {prospect['company_name']}\n"
-        f"- **Prospect:** {prospect['contact_name']} ({prospect['contact_role']}) · {prospect['email']}\n"
-        f"- **Location & Sector:** {prospect['location']} · {prospect['sector']}\n"
-        f"- **Team Track & ICP Score:** {prospect['team_track'].title()} · {prospect['icp_score']}/100\n"
-        f"- **Enrichment Signal:** {prospect['enrichment_summary']}\n"
-        f"- **HubSpot Contact / Deal:** {prospect['hubspot_contact_id'] or 'Auto-Creating'} / {prospect['hubspot_deal_id'] or 'Auto-Creating'}\n"
-        f"- **Advisor Notes:** {notes.strip() or 'Qualified through AI outreach pipeline; ready for discovery agenda.'}"
+        f"## Pre-Call Advisor Brief — {prospect['company_name']}\n"
+        f"- **Source:** {prospect['source_system']} (Portal ID #{prospect.get('external_id') or '-'})\n"
+        f"- **Domain / Form:** {prospect['website_url'] or prospect['domain']}\n"
+        f"- **Contact:** {prospect.get('contact_name') or 'Programme Team'} · {prospect.get('email') or 'Via Portal Form'}\n"
+        f"- **Sector & Qualification:** {prospect['sector']} · {prospect['portal_qualification_status']} (Score {prospect['fit_score']})\n"
+        f"- **Enrichment Notes:** {prospect['enrichment_summary']}\n"
+        f"- **Meeting Focus:** {notes.strip() or 'Partnership / cohort onboarding discussion.'}"
     )
-    meeting_link = f"https://meetings.hubspot.com/eupnea/{prospect['company_name'].lower().replace(' ', '-')[:28]}"
+    slug = "".join(ch if ch.isalnum() else "-" for ch in prospect["company_name"].lower()).strip("-")[:28]
+    meeting_link = f"https://meetings.hubspot.com/eupnea/{slug or 'intro'}"
     now_s = db_store.utc_now_str()
 
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        cur = conn.execute(
+        mid = db.insert(
             """
             INSERT INTO meetings (
                 prospect_id, host_owner, prospect_name, prospect_email, company_name,
@@ -477,74 +400,69 @@ def run_meeting_booker_agent(prospect_id: int, slot_start: str, host_owner: Opti
                 handoff_brief, status, created_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, 'Europe/London', 'HubSpot Meetings / Outlook', ?, ?, 'scheduled', ?)
             """,
-            (prospect_id, owner, prospect["contact_name"], prospect["email"], prospect["company_name"], st_str, en_str, meeting_link, brief, now_s),
+            (prospect_id, owner, prospect.get("contact_name") or prospect["company_name"], prospect.get("email") or "", prospect["company_name"], st_str, en_str, meeting_link, brief, now_s),
         )
-        mid = cur.lastrowid
-        conn.execute(
+        db.execute(
             "UPDATE prospects SET pipeline_stage = 'Meeting Booked', outreach_paused = 1, pause_reason = 'Meeting booked & handed off', updated_at = ? WHERE id = ?",
             (now_s, prospect_id),
         )
-        conn.execute(
+        db.execute(
             "UPDATE outreach_sequences SET status = 'cancelled_meeting_booked' WHERE prospect_id = ? AND status IN ('draft_pending_approval', 'scheduled_followup')",
             (prospect_id,),
         )
-        meeting_row = dict(conn.execute("SELECT * FROM meetings WHERE id = ?", (mid,)).fetchone())
-        updated_p = dict(conn.execute("SELECT * FROM prospects WHERE id = ?", (prospect_id,)).fetchone())
-        conn.commit()
+        meeting_row = db.query_one("SELECT * FROM meetings WHERE id = ?", (mid,))
+        updated_p = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
     hs_mid = hubspot_connector.log_meeting_to_hubspot(updated_p, meeting_row)
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        conn.execute("UPDATE meetings SET hubspot_meeting_id = ? WHERE id = ?", (hs_mid, mid))
+        db.execute("UPDATE meetings SET hubspot_meeting_id = ? WHERE id = ?", (hs_mid, mid))
         meeting_row["hubspot_meeting_id"] = hs_mid
-        conn.commit()
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
-    _append_episodic_memory(prospect_id, "Meeting Booker Agent", f"Booked {st_str} GMT with {owner}; synced meeting {hs_mid} to HubSpot & generated Handoff Brief.")
-    db_store.log_agent_activity("Meeting Booker Agent", "book_meeting", f"Booked meeting for {prospect['company_name']} on {st_str} GMT with {owner} (HubSpot {hs_mid}).", prospect_id=prospect_id)
-    db_store.sync_snapshot_to_postgres()
+    _append_timeline(prospect_id, "Meeting Scheduler", f"Confirmed {st_str} GMT with {owner}.")
+    db_store.log_activity("Meeting Scheduler", "book_meeting", f"Booked meeting for {prospect['company_name']} on {st_str} GMT ({owner}).", prospect_id=prospect_id)
     return {"meeting": meeting_row, "prospect": updated_p}
 
 
-def run_full_autonomous_cycle(team_track: str = "all") -> Dict[str, Any]:
-    """Runs one full LangGraph-style multi-agent cycle: Draft missing outreach -> Advance due follow-ups -> Sync HubSpot."""
-    conn = db_store.get_db()
+def run_daily_sync_and_queue(team_track: str = "all") -> Dict[str, Any]:
+    """Refreshes real data from Eupnea Accelerator Portal and prepares outreach for verified/qualified targets."""
+    portal_res = {"inserted": 0, "updated": 0}
     try:
-        q = "SELECT * FROM prospects WHERE outreach_paused = 0"
+        portal_res = eupnea_sync.sync_from_eupnea_portal(qualification_filter="all", limit=50, min_score=70)
+    except Exception as exc:
+        db_store.log_activity("Eupnea Portal Sync", "portal_sync", f"Portal refresh skipped/retried: {str(exc)[:80]}", status="warning")
+
+    db = db_store.get_db()
+    try:
+        q = "SELECT * FROM prospects WHERE outreach_paused = 0 AND portal_qualification_status = 'Qualified'"
         params: List[Any] = []
         if team_track in ("accelerator", "sales"):
             q += " AND team_track = ?"
             params.append(team_track)
-        active = [dict(r) for r in conn.execute(q, params).fetchall()]
+        qualified = db.query_all(q, params)
     finally:
-        conn.close()
+        db.close()
 
-    drafted_for = []
-    synced_count = 0
-    for p in active:
-        conn = db_store.get_db()
+    drafted_for: List[str] = []
+    for p in qualified:
+        db = db_store.get_db()
         try:
-            has_seq = conn.execute("SELECT COUNT(*) FROM outreach_sequences WHERE prospect_id = ?", (p["id"],)).fetchone()[0]
+            cnt_row = db.query_one("SELECT COUNT(*) AS c FROM outreach_sequences WHERE prospect_id = ?", (p["id"],))
         finally:
-            conn.close()
-        if has_seq == 0:
-            run_outreach_writer_agent(p["id"], ["email", "linkedin", "whatsapp"])
+            db.close()
+        if not cnt_row or int(cnt_row["c"]) == 0:
+            generate_outreach_sequence(p["id"], ["email", "linkedin"])
             drafted_for.append(p["company_name"])
-        if p.get("hubspot_sync_status") in ("Pending Sync", "Deduped (New to HubSpot)"):
-            hubspot_connector.sync_prospect_to_hubspot(p)
-            synced_count += 1
 
-    db_store.log_agent_activity(
-        "Orchestrator Graph",
-        "cycle_complete",
-        f"Autonomous cycle inspected {len(active)} active prospects: generated sequences for {len(drafted_for)} prospect(s), synced {synced_count} record(s) to HubSpot.",
+    db_store.log_activity(
+        "Daily Sync",
+        "sync_complete",
+        f"Portal sync: +{portal_res.get('inserted', 0)} new, {portal_res.get('updated', 0)} updated; drafted outreach for {len(drafted_for)} Qualified record(s).",
     )
-    db_store.sync_snapshot_to_postgres()
-    return {
-        "active_inspected": len(active),
-        "drafts_created_for": drafted_for,
-        "hubspot_synced": synced_count,
-    }
+    return {"portal_sync": portal_res, "drafted_for": drafted_for}

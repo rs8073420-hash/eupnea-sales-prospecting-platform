@@ -3,31 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Schedule Intro Call — Eupnea</title>
+  <title>Schedule a Call — Eupnea</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #F6F5F1; color: #18181B; }
+    .font-editorial { font-family: 'Newsreader', Georgia, serif; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-4">
-  <div class="max-w-xl w-full bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6">
-    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-xl w-full bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6">
+    <div class="flex items-start justify-between gap-3 border-b border-stone-200 pb-4">
       <div>
-        <span class="text-xs font-mono uppercase tracking-wider text-emerald-700 font-semibold">Eupnea · Pre-Meeting Scheduler</span>
-        <h1 class="text-2xl font-bold text-slate-900 mt-1">Book Your 30-Min Discovery Call</h1>
+        <div class="text-xs uppercase tracking-wider text-emerald-800 font-semibold">Eupnea · Consulting &amp; Accelerator</div>
+        <h1 class="font-editorial text-3xl text-zinc-900 mt-1">Select a time to speak</h1>
       </div>
-      <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono">Europe/London</span>
+      <span class="px-3 py-1 rounded-full bg-stone-100 border border-stone-200 text-stone-700 text-xs font-medium">Europe/London</span>
     </div>
 
-    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-1">
-      <p><span class="text-slate-500">Company:</span> <strong id="bk-company">{{ prospect.company_name }}</strong></p>
-      <p><span class="text-slate-500">Invited Guest:</span> <strong>{{ prospect.contact_name }}</strong> ({{ prospect.email }})</p>
-      <p><span class="text-slate-500">Eupnea Advisor:</span> <strong>{{ prospect.assigned_owner }}</strong></p>
+    <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 text-sm space-y-1.5 text-zinc-700">
+      <div><span class="text-stone-500">Organization:</span> <strong id="bk-company" class="text-zinc-900">{{ prospect.company_name }}</strong></div>
+      {% if prospect.contact_name %}
+      <div><span class="text-stone-500">Contact:</span> <strong class="text-zinc-900">{{ prospect.contact_name }}</strong>{% if prospect.email %} ({{ prospect.email }}){% endif %}</div>
+      {% endif %}
+      <div><span class="text-stone-500">With:</span> <strong class="text-zinc-900">{{ prospect.assigned_owner or 'Panagiotis Dimitrelis' }}</strong></div>
     </div>
 
     <div id="bk-form-wrap" class="space-y-4">
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2">Choose an Available Time Slot (GMT / BST)</label>
+        <label class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-2">Available 30-minute times (GMT / BST)</label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="slots-grid">
           {% for s in slots %}
-          <button type="button" onclick="selectSlot('{{ s.slot_start }}', this)" class="slot-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-300 hover:border-emerald-600 hover:bg-emerald-50 text-xs font-medium text-slate-800 transition-colors cursor-pointer">
+          <button type="button" onclick="selectSlot('{{ s.slot_start }}', this)" class="slot-btn text-left px-3.5 py-2.5 rounded-xl border border-stone-300 hover:border-emerald-800 hover:bg-emerald-50/60 text-xs font-medium text-zinc-800 transition-colors cursor-pointer">
             {{ s.label }}
           </button>
           {% endfor %}
@@ -35,20 +42,20 @@
       </div>
 
       <div>
-        <label for="bk-notes" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">Optional Agenda / Focus Topics</label>
-        <textarea id="bk-notes" rows="2" placeholder="e.g., UK GTM expansion, Accelerator cohort timeline, or commercial priorities..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-emerald-600"></textarea>
+        <label for="bk-notes" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1.5">Notes or agenda (optional)</label>
+        <textarea id="bk-notes" rows="2" placeholder="Share any background or topics you'd like to cover..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:border-emerald-800"></textarea>
       </div>
 
-      <button type="button" id="confirm-btn" onclick="confirmBooking()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm cursor-pointer transition-colors">
-        Confirm Meeting Slot
+      <button type="button" id="confirm-btn" onclick="confirmBooking()" class="w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm cursor-pointer transition-colors">
+        Confirm Meeting
       </button>
-      <p id="bk-err" class="hidden text-xs text-rose-600 font-medium"></p>
+      <p id="bk-err" class="hidden text-xs text-rose-700 font-medium"></p>
     </div>
 
     <div id="bk-success" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-5 space-y-2 text-sm">
-      <div class="font-bold text-emerald-900 text-base">Meeting Confirmed &amp; Synced to HubSpot!</div>
+      <div class="font-bold text-emerald-900 text-base">Your meeting is confirmed</div>
       <p class="text-emerald-800" id="bk-summary"></p>
-      <p class="text-xs text-emerald-700 font-mono" id="bk-link-text"></p>
+      <p class="text-xs text-emerald-700" id="bk-link-text"></p>
     </div>
   </div>
 
@@ -59,22 +66,22 @@
     function selectSlot(val, btn) {
       chosenSlot = val;
       document.querySelectorAll('.slot-btn').forEach(b => {
-        b.classList.remove('border-emerald-700', 'bg-emerald-50', 'ring-2', 'ring-emerald-200', 'font-bold');
+        b.classList.remove('border-emerald-800', 'bg-emerald-50', 'ring-2', 'ring-emerald-200', 'font-bold');
       });
-      btn.classList.add('border-emerald-700', 'bg-emerald-50', 'ring-2', 'ring-emerald-200', 'font-bold');
+      btn.classList.add('border-emerald-800', 'bg-emerald-50', 'ring-2', 'ring-emerald-200', 'font-bold');
       document.getElementById('bk-err').classList.add('hidden');
     }
 
     async function confirmBooking() {
       const errEl = document.getElementById('bk-err');
       if (!chosenSlot) {
-        errEl.innerText = 'Please select one of the available time slots above.';
+        errEl.innerText = 'Please select an available time slot above.';
         errEl.classList.remove('hidden');
         return;
       }
       const btn = document.getElementById('confirm-btn');
       btn.disabled = true;
-      btn.innerText = 'Booking & Syncing Calendar...';
+      btn.innerText = 'Confirming meeting...';
       try {
         const res = await fetch(`/api/public/book/${encodeURIComponent(token)}`, {
           method: 'POST',
@@ -85,13 +92,13 @@
         if (!res.ok) throw new Error(data.detail || 'Could not confirm booking');
         document.getElementById('bk-form-wrap').classList.add('hidden');
         document.getElementById('bk-success').classList.remove('hidden');
-        document.getElementById('bk-summary').innerText = `Booked for ${data.meeting.slot_start} (${data.meeting.timezone}) with ${data.meeting.host_owner}.`;
-        document.getElementById('bk-link-text').innerText = `Meeting Room: ${data.meeting.meeting_link} · HubSpot ID: ${data.meeting.hubspot_meeting_id}`;
+        document.getElementById('bk-summary').innerText = `Scheduled for ${data.meeting.slot_start} (${data.meeting.timezone}) with ${data.meeting.host_owner}.`;
+        document.getElementById('bk-link-text').innerText = `Calendar room: ${data.meeting.meeting_link}`;
       } catch (e) {
         errEl.innerText = e.message;
         errEl.classList.remove('hidden');
         btn.disabled = false;
-        btn.innerText = 'Confirm Meeting Slot';
+        btn.innerText = 'Confirm Meeting';
       }
     }
   </script>

@@ -3,217 +3,346 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eupnea AI Sales &amp; Prospecting Engine | Project 5</title>
+  <title>Eupnea Growth &amp; Partnerships Desk</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
-    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
-    .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #F6F5F1;
+      color: #18181B;
+    }
+    .font-editorial { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .card-surface { background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 14px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col lg:flex-row">
+<body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- LEFT NAVIGATION SIDEBAR -->
-  <aside class="w-full lg:w-64 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col">
-    <div class="p-4 border-b border-slate-200 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-display font-bold text-sm">E5</div>
-        <div>
-          <div class="font-display font-bold text-sm text-slate-900 leading-tight">Eupnea Sales AI</div>
-          <div class="text-[11px] font-mono text-emerald-700 font-semibold">Project 5 · HubSpot Core</div>
-        </div>
-      </div>
+  <!-- LEFT NAVIGATION RAIL -->
+  <aside class="w-full lg:w-64 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-stone-200 flex flex-col">
+    <div class="px-5 py-4 border-b border-stone-200">
+      <div class="font-editorial text-2xl font-semibold tracking-tight text-zinc-900 leading-none">Eupnea</div>
+      <div class="text-xs text-stone-500 mt-1 font-medium">Growth &amp; Partnerships Desk</div>
     </div>
 
-    <nav class="p-3 space-y-1 flex-1 text-xs font-medium" id="sidebar-nav">
-      <button type="button" onclick="switchRoom('overview')" id="nav-overview" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 text-white cursor-pointer">
-        <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Command Overview</span></span>
+    <nav class="p-3 space-y-1 flex-1 text-[13px] font-medium" id="sidebar-nav">
+      <button type="button" onclick="switchRoom('overview')" id="nav-overview" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-zinc-900 text-white cursor-pointer transition-colors">
+        <span>Overview</span>
       </button>
-      <button type="button" onclick="switchRoom('prospecting')" id="nav-prospecting" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer">
-        <span class="flex items-center gap-2.5"><i data-lucide="radar" class="w-4 h-4 text-teal-600"></i><span>AI Prospecting</span></span>
-        <span id="badge-prospects" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">0</span>
+      <button type="button" onclick="switchRoom('prospecting')" id="nav-prospecting" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 cursor-pointer transition-colors">
+        <span>Prospects &amp; Portal Sync</span>
+        <span id="badge-prospects" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-700">0</span>
       </button>
-      <button type="button" onclick="switchRoom('outbox')" id="nav-outbox" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer">
-        <span class="flex items-center gap-2.5"><i data-lucide="send" class="w-4 h-4 text-blue-600"></i><span>Outbox &amp; Sequences</span></span>
-        <span id="badge-outbox" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">0</span>
+      <button type="button" onclick="switchRoom('outbox')" id="nav-outbox" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 cursor-pointer transition-colors">
+        <span>Outreach Queue</span>
+        <span id="badge-outbox" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">0</span>
       </button>
-      <button type="button" onclick="switchRoom('inbox')" id="nav-inbox" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer">
-        <span class="flex items-center gap-2.5"><i data-lucide="inbox" class="w-4 h-4 text-indigo-600"></i><span>Inbox &amp; Triage</span></span>
-        <span id="badge-inbox" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">0</span>
+      <button type="button" onclick="switchRoom('inbox')" id="nav-inbox" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 cursor-pointer transition-colors">
+        <span>Conversations</span>
+        <span id="badge-inbox" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-700">0</span>
       </button>
-      <button type="button" onclick="switchRoom('meetings')" id="nav-meetings" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer">
-        <span class="flex items-center gap-2.5"><i data-lucide="calendar-check" class="w-4 h-4 text-emerald-600"></i><span>Meetings &amp; Handoff</span></span>
-        <span id="badge-meetings" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">0</span>
+      <button type="button" onclick="switchRoom('meetings')" id="nav-meetings" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 cursor-pointer transition-colors">
+        <span>Booked Meetings</span>
+        <span id="badge-meetings" class="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">0</span>
       </button>
-      <button type="button" onclick="switchRoom('hubspot')" id="nav-hubspot" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer">
-        <span class="flex items-center gap-2.5"><i data-lucide="plug" class="w-4 h-4 text-orange-600"></i><span>HubSpot &amp; Tools</span></span>
+      <button type="button" onclick="switchRoom('hubspot')" id="nav-hubspot" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 cursor-pointer transition-colors">
+        <span>HubSpot &amp; Tools</span>
       </button>
     </nav>
 
-    <div class="p-3 border-t border-slate-200 space-y-2">
-      <div id="hubspot-pill" class="px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-mono text-amber-900">
+    <div class="p-3.5 border-t border-stone-200 space-y-2 text-[11px]">
+      <div id="storage-pill" class="px-2.5 py-1.5 rounded-lg bg-stone-100 border border-stone-200 text-stone-700 font-mono-code">
+        SQL Storage: Checking...
+      </div>
+      <div id="hubspot-pill" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-mono-code">
         HubSpot: Checking...
       </div>
-      <div class="text-[10px] text-slate-500 font-mono px-1">Pre-Meeting Automation · UK GMT</div>
     </div>
   </aside>
 
   <!-- MAIN WORKSPACE -->
   <div class="flex-1 flex flex-col min-w-0">
-    <!-- TOP BAR -->
-    <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
-      <div>
-        <h1 id="room-title" class="font-display font-bold text-lg text-slate-900">Command Overview</h1>
-        <p class="text-xs text-slate-500">End-to-end Accelerator &amp; Sales prospecting until a meeting is booked, synced cleanly with HubSpot.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="global-team-filter" onchange="handleTeamChange(this.value)" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer">
-          <option value="all">All Teams (Accelerator + Sales)</option>
-          <option value="accelerator">Accelerator Team Track</option>
-          <option value="sales">Commercial Sales Track</option>
+    <!-- HEADER WITH GLOBAL SEARCH -->
+    <header class="bg-white/95 backdrop-blur-xs border-b border-stone-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 flex-1 min-w-[260px] max-w-2xl">
+        <div class="relative flex-1">
+          <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)" placeholder="Search synced organizations, domains, emails, categories, owners, or HubSpot IDs..." class="w-full rounded-xl border border-stone-300 bg-stone-50/70 focus:bg-white pl-3.5 pr-8 py-2 text-xs text-zinc-900 focus:outline-none focus:border-zinc-900">
+          <button type="button" id="global-search-clear" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-zinc-900 text-xs font-bold cursor-pointer">✕</button>
+        </div>
+        <select id="global-team-filter" onchange="handleTeamChange(this.value)" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-zinc-800 cursor-pointer shrink-0">
+          <option value="all">All Teams</option>
+          <option value="accelerator">Accelerator Partnerships</option>
+          <option value="sales">Commercial Sales</option>
         </select>
-        <button type="button" onclick="openAddProspectModal()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 cursor-pointer">
-          + Add Prospect
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openCsvModal()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-zinc-800 cursor-pointer">
+          Import CSV
         </button>
-        <button type="button" onclick="runAutonomousCycle()" id="btn-run-cycle" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span>Run AI Cycle</span>
+        <button type="button" onclick="openAddProspectModal()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-zinc-800 cursor-pointer">
+          + Add Contact
+        </button>
+        <button type="button" onclick="syncFromPortalQuick()" id="btn-header-sync" class="px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">
+          Sync from Eupnea Portal
         </button>
       </div>
     </header>
 
-    <!-- TOAST -->
-    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-xs font-semibold text-white bg-slate-900"></div>
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-xs font-semibold text-white bg-zinc-900"></div>
 
     <main class="p-4 sm:p-6 space-y-6 flex-1">
 
-      <!-- ROOM 1: COMMAND OVERVIEW -->
+      <!-- ROOM 1: OVERVIEW -->
       <section id="room-overview" class="room-panel space-y-6">
-        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3" id="kpi-grid">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4">
-            <span class="text-[10px] font-mono uppercase text-slate-500">Total Prospects</span>
-            <div id="kpi-total" class="font-display text-2xl font-bold text-slate-900 mt-1">0</div>
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 class="font-editorial text-2xl sm:text-3xl text-zinc-900">Pre-Meeting Pipeline Overview</h1>
+            <p class="text-xs text-stone-500 mt-0.5">Live pipeline fed by Eupnea Accelerator Portal, Investor Network, HubSpot CRM, and direct outreach.</p>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4">
-            <span class="text-[10px] font-mono uppercase text-amber-700">Drafts Pending</span>
-            <div id="kpi-pending" class="font-display text-2xl font-bold text-amber-700 mt-1">0</div>
+          <button type="button" onclick="runDailySyncAndQueue()" id="btn-daily-run" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer">
+            Refresh Portal &amp; Draft Qualified
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-3">
+          <div class="card-surface p-4">
+            <span class="text-[11px] font-medium text-stone-500">Tracked Organizations</span>
+            <div id="kpi-total" class="font-editorial text-3xl text-zinc-900 mt-1">0</div>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4">
-            <span class="text-[10px] font-mono uppercase text-blue-700">Outreach Sent</span>
-            <div id="kpi-sent" class="font-display text-2xl font-bold text-blue-700 mt-1">0</div>
+          <div class="card-surface p-4">
+            <span class="text-[11px] font-medium text-emerald-800">Portal Qualified</span>
+            <div id="kpi-qualified" class="font-editorial text-3xl text-emerald-900 mt-1">0</div>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4">
-            <span class="text-[10px] font-mono uppercase text-indigo-700">Replies to Triage</span>
-            <div id="kpi-replies" class="font-display text-2xl font-bold text-indigo-700 mt-1">0</div>
+          <div class="card-surface p-4">
+            <span class="text-[11px] font-medium text-stone-500">Verified Emails</span>
+            <div id="kpi-emails" class="font-editorial text-3xl text-zinc-900 mt-1">0</div>
           </div>
-          <div class="bg-white rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
-            <span class="text-[10px] font-mono uppercase text-emerald-700">Meetings Booked</span>
-            <div id="kpi-meetings" class="font-display text-2xl font-bold text-emerald-700 mt-1">0</div>
+          <div class="card-surface p-4">
+            <span class="text-[11px] font-medium text-amber-800">Drafts Pending Review</span>
+            <div id="kpi-pending" class="font-editorial text-3xl text-amber-800 mt-1">0</div>
           </div>
-          <div class="bg-white rounded-2xl border border-orange-200 bg-orange-50/40 p-4">
-            <span class="text-[10px] font-mono uppercase text-orange-700">HubSpot Synced</span>
-            <div id="kpi-hubspot" class="font-display text-2xl font-bold text-orange-700 mt-1">0</div>
+          <div class="card-surface p-4">
+            <span class="text-[11px] font-medium text-stone-500">Sent Touches</span>
+            <div id="kpi-sent" class="font-editorial text-3xl text-zinc-900 mt-1">0</div>
+          </div>
+          <div class="card-surface p-4 bg-emerald-50/40 border-emerald-200">
+            <span class="text-[11px] font-medium text-emerald-900">Meetings Booked</span>
+            <div id="kpi-meetings" class="font-editorial text-3xl text-emerald-900 mt-1">0</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="font-display font-bold text-base text-slate-900">Pre-Meeting Funnel Stages</h2>
-              <span class="text-xs font-mono text-slate-500">HubSpot Stage Mapped</span>
+          <div class="lg:col-span-2 card-surface p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+              <h2 class="font-semibold text-sm text-zinc-900">Pipeline Breakdown</h2>
+              <span id="overview-source-summary" class="text-[11px] font-mono-code text-stone-500">Live SQL Store</span>
             </div>
             <div id="funnel-bars" class="space-y-3"></div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <h2 class="font-display font-bold text-base text-slate-900">5-Agent Orchestration Feed</h2>
+          <div class="card-surface p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+              <h2 class="font-semibold text-sm text-zinc-900">Recent Team &amp; Sync Activity</h2>
+              <button type="button" onclick="loadOverview()" class="text-[11px] text-stone-500 hover:text-zinc-900 cursor-pointer">Refresh</button>
+            </div>
             <div id="activity-feed" class="space-y-2.5 max-h-80 overflow-y-auto text-xs"></div>
           </div>
         </div>
       </section>
 
-      <!-- ROOM 2: AI PROSPECTING -->
+      <!-- ROOM 2: PROSPECTS & PORTAL SYNC (EXPANDED SEARCH & MULTI-FACET FILTERS) -->
       <section id="room-prospecting" class="room-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3">
-          <div class="flex-1 min-w-[240px]">
-            <label class="block text-[10px] font-mono font-bold uppercase text-slate-500 mb-1">AI ICP Discovery Prompt</label>
-            <input type="text" id="discover-icp-input" value="UK Seed SaaS & Enterprise Growth Teams" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
-          </div>
+        <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <label class="block text-[10px] font-mono font-bold uppercase text-slate-500 mb-1">Team Track</label>
-            <select id="discover-track-select" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800">
-              <option value="accelerator">Accelerator Team</option>
-              <option value="sales">Commercial Sales Team</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-mono font-bold uppercase text-slate-500 mb-1">Count</label>
-            <select id="discover-count-select" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800">
-              <option value="2">2 Leads</option>
-              <option value="3" selected>3 Leads</option>
-              <option value="5">5 Leads</option>
-            </select>
-          </div>
-          <div class="pt-4">
-            <button type="button" onclick="discoverProspects()" id="btn-discover" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer">
-              Discover &amp; Dedupe vs HubSpot
-            </button>
+            <h1 class="font-editorial text-2xl text-zinc-900">Prospects &amp; Eupnea Portal Directory</h1>
+            <p class="text-xs text-stone-500">Every record comes live from Eupnea Accelerator Portal, Investor Network, HubSpot CRM, CSV, or direct entry.</p>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <!-- LIVE SYNC CONTROLS -->
+        <div class="card-surface p-4 flex flex-wrap items-end gap-3 bg-stone-50/60">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Portal Qualification Scope</label>
+            <select id="sync-qual-select" class="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium">
+              <option value="all">All Active (Qualified + Under Review)</option>
+              <option value="Qualified">Qualified Only</option>
+              <option value="Under Review">Under Review Only</option>
+              <option value="Needs Further Information">Needs Further Information</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Min Portal Score</label>
+            <select id="sync-minscore-select" class="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium">
+              <option value="0">All Scores (0+)</option>
+              <option value="50">50+</option>
+              <option value="70" selected>70+</option>
+              <option value="85">85+</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Batch Size</label>
+            <select id="sync-limit-select" class="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium">
+              <option value="25">25 records</option>
+              <option value="50">50 records</option>
+              <option value="100" selected>100 records</option>
+              <option value="250">250 records</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs text-stone-700 pb-1.5 cursor-pointer">
+            <input type="checkbox" id="sync-created-only">
+            <span>Created Profiles Only</span>
+          </label>
+          <button type="button" onclick="syncFromPortalCustom()" id="btn-portal-sync" class="px-4 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">
+            Pull Live from Portal
+          </button>
+          <button type="button" onclick="syncFromInvestorDiscovery()" id="btn-investor-sync" class="px-3.5 py-1.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold text-zinc-800 cursor-pointer">
+            + Sync Investor Network
+          </button>
+        </div>
+
+        <!-- MULTI-FACET FILTER & SEARCH PANEL -->
+        <div class="card-surface p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2 flex-1">
-              <input type="text" id="prospect-search" oninput="loadProspects()" placeholder="Search company, domain, contact, email, owner..." class="w-full sm:w-80 rounded-xl border border-slate-300 px-3 py-1.5 text-xs">
-              <select id="prospect-stage-filter" onchange="loadProspects()" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs">
-                <option value="all">All Stages</option>
-                <option value="Qualified & Enriched">Qualified &amp; Enriched</option>
-                <option value="Draft Pending Approval">Draft Pending Approval</option>
-                <option value="Outreach Active">Outreach Active</option>
-                <option value="Engaged / Ready to Book">Engaged / Ready to Book</option>
-                <option value="Meeting Booked">Meeting Booked</option>
-                <option value="Opted Out">Opted Out</option>
-              </select>
+            <div class="flex flex-wrap items-center gap-1.5" id="qual-pills"></div>
+            <span id="prospects-count-label" class="text-xs font-mono-code text-stone-600">0 records</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 pt-2 border-t border-stone-100 text-xs">
+            <input type="text" id="prospect-search" oninput="prospectPage=1; loadProspects()" placeholder="Filter by name, domain, email, notes..." class="rounded-xl border border-stone-300 px-3 py-1.5 text-xs sm:col-span-2">
+
+            <select id="filter-source" onchange="prospectPage=1; loadProspects()" class="rounded-xl border border-stone-300 px-2.5 py-1.5 text-xs bg-white">
+              <option value="all">All Sources</option>
+              <option value="eupnea_portal">Eupnea Accelerator Portal</option>
+              <option value="investor_discovery">Investor Discovery</option>
+              <option value="hubspot_crm">HubSpot CRM</option>
+              <option value="manual">Manual Entry</option>
+              <option value="csv_import">CSV Import</option>
+            </select>
+
+            <select id="filter-stage" onchange="prospectPage=1; loadProspects()" class="rounded-xl border border-stone-300 px-2.5 py-1.5 text-xs bg-white">
+              <option value="all">All Stages</option>
+              <option value="New Synced">New Synced</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Contact Verified">Contact Verified</option>
+              <option value="Outreach Drafted">Outreach Drafted</option>
+              <option value="Outreach Active">Outreach Active</option>
+              <option value="Replied">Replied</option>
+              <option value="Meeting Booked">Meeting Booked</option>
+              <option value="Opted Out">Opted Out</option>
+            </select>
+
+            <select id="filter-contact-ready" onchange="prospectPage=1; loadProspects()" class="rounded-xl border border-stone-300 px-2.5 py-1.5 text-xs bg-white">
+              <option value="all">All Contact States</option>
+              <option value="has_email">Verified Email Available</option>
+              <option value="form_only">Website Form Only</option>
+              <option value="hubspot_synced">Synced in HubSpot</option>
+              <option value="not_synced">Not Yet in HubSpot</option>
+            </select>
+
+            <select id="filter-listing-method" onchange="prospectPage=1; loadProspects()" class="rounded-xl border border-stone-300 px-2.5 py-1.5 text-xs bg-white">
+              <option value="all">All Listing Options</option>
+            </select>
+
+            <select id="filter-owner" onchange="prospectPage=1; loadProspects()" class="rounded-xl border border-stone-300 px-2.5 py-1.5 text-xs bg-white">
+              <option value="all">All Owners</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-stone-500 flex items-center gap-1">
+                <span>Min Fit:</span>
+                <select id="filter-min-score" onchange="prospectPage=1; loadProspects()" class="rounded-lg border border-stone-300 px-2 py-1 bg-white">
+                  <option value="0">0+</option>
+                  <option value="50">50+</option>
+                  <option value="70">70+</option>
+                  <option value="85">85+</option>
+                  <option value="90">90+</option>
+                </select>
+              </label>
+              <label class="text-stone-500 flex items-center gap-1">
+                <span>Sort:</span>
+                <select id="filter-sort" onchange="prospectPage=1; loadProspects()" class="rounded-lg border border-stone-300 px-2 py-1 bg-white">
+                  <option value="score_desc">Highest Score First</option>
+                  <option value="name_asc">Company A &rarr; Z</option>
+                  <option value="updated_desc">Recently Updated</option>
+                  <option value="newest_desc">Newest Synced</option>
+                </select>
+              </label>
+              <button type="button" onclick="resetProspectFilters()" class="px-2.5 py-1 rounded-lg border border-stone-300 hover:bg-stone-100 text-stone-700 cursor-pointer">Reset Filters</button>
             </div>
+
             <div id="prospect-bulk-bar" class="hidden flex flex-wrap items-center gap-2">
-              <span class="text-xs font-mono font-bold text-blue-800"><span id="prospect-sel-count">0</span> selected</span>
-              <button type="button" onclick="bulkProspectAction('generate_sequences')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Generate Sequences</button>
-              <button type="button" onclick="bulkProspectAction('sync_hubspot')" class="px-2.5 py-1 rounded-lg bg-orange-600 text-white text-xs font-semibold cursor-pointer">Sync to HubSpot</button>
-              <button type="button" onclick="bulkProspectAction('pause')" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold cursor-pointer">Pause</button>
+              <span class="font-mono-code font-semibold text-emerald-900"><span id="prospect-sel-count">0</span> selected</span>
+              <button type="button" onclick="bulkProspectAction('scan_contacts')" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 font-semibold cursor-pointer">Scan Contact Emails</button>
+              <button type="button" onclick="bulkProspectAction('generate_sequences')" class="px-2.5 py-1 rounded-lg bg-zinc-900 text-white font-semibold cursor-pointer">Draft Sequences</button>
+              <button type="button" onclick="bulkProspectAction('sync_hubspot')" class="px-2.5 py-1 rounded-lg bg-orange-700 text-white font-semibold cursor-pointer">Sync to HubSpot</button>
+              <button type="button" onclick="bulkProspectAction('pause')" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-stone-50 font-semibold cursor-pointer">Pause</button>
             </div>
           </div>
 
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <div class="overflow-x-auto border border-stone-200 rounded-xl">
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-mono text-[11px]">
+              <thead class="bg-stone-50 border-b border-stone-200 text-stone-600 font-medium">
                 <tr>
                   <th class="p-3 w-8"><input type="checkbox" onclick="toggleAllProspects(this.checked)"></th>
-                  <th class="p-3">Company &amp; Contact</th>
-                  <th class="p-3">Track / ICP</th>
+                  <th class="p-3">Organization &amp; Category</th>
+                  <th class="p-3">Source &amp; Qualification</th>
+                  <th class="p-3">Contact Email / Website</th>
                   <th class="p-3">Pipeline Stage</th>
-                  <th class="p-3">HubSpot Status</th>
                   <th class="p-3">Owner</th>
                   <th class="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="prospects-tbody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="prospects-tbody" class="divide-y divide-stone-100"></tbody>
             </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+            <span id="prospect-page-info" class="text-stone-500 font-mono-code">Page 1 of 1</span>
+            <div class="flex items-center gap-2">
+              <label class="text-stone-500">Rows:
+                <select id="prospect-limit" onchange="prospectPage=1; loadProspects()" class="rounded-lg border border-stone-300 px-2 py-1 bg-white">
+                  <option value="25" selected>25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                  <option value="250">250</option>
+                </select>
+              </label>
+              <button type="button" onclick="changeProspectPage(-1)" id="p-prev-btn" class="px-3 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 disabled:opacity-40 cursor-pointer">Previous</button>
+              <button type="button" onclick="changeProspectPage(1)" id="p-next-btn" class="px-3 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 disabled:opacity-40 cursor-pointer">Next</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ROOM 3: OUTBOX & SEQUENCES -->
+      <!-- ROOM 3: OUTREACH QUEUE -->
       <section id="room-outbox" class="room-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setOutboxFilter('all')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer" data-st="all">All Steps</button>
-            <button type="button" onclick="setOutboxFilter('draft_pending_approval')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer" data-st="draft_pending_approval">Pending Approval</button>
-            <button type="button" onclick="setOutboxFilter('scheduled_followup')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer" data-st="scheduled_followup">Scheduled Follow-Ups</button>
-            <button type="button" onclick="setOutboxFilter('sent')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer" data-st="sent">Sent</button>
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 class="font-editorial text-2xl text-zinc-900">Outreach Queue &amp; Follow-Ups</h1>
+            <p class="text-xs text-stone-500">Review, edit, and approve outreach drafts before dispatch. Automated follow-ups pause automatically on reply.</p>
           </div>
-          <button type="button" onclick="approveSelectedSequences()" id="btn-approve-seqs" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+        </div>
+
+        <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setOutboxFilter('all')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-white cursor-pointer" data-st="all">All Steps</button>
+            <button type="button" onclick="setOutboxFilter('draft_pending_approval')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 cursor-pointer" data-st="draft_pending_approval">Pending Approval</button>
+            <button type="button" onclick="setOutboxFilter('scheduled_followup')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 cursor-pointer" data-st="scheduled_followup">Follow-Ups</button>
+            <button type="button" onclick="setOutboxFilter('sent')" class="outbox-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 cursor-pointer" data-st="sent">Sent</button>
+            <select id="outbox-channel-filter" onchange="loadOutbox()" class="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs bg-white">
+              <option value="all">All Channels</option>
+              <option value="email">Email</option>
+              <option value="portal_form">Portal Submission Form</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="whatsapp">WhatsApp</option>
+            </select>
+            <input type="text" id="outbox-search" oninput="loadOutbox()" placeholder="Search drafts..." class="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs w-48">
+          </div>
+          <button type="button" onclick="approveSelectedSequences()" class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">
             Approve &amp; Send Selected
           </button>
         </div>
@@ -221,85 +350,114 @@
         <div id="outbox-list" class="space-y-3"></div>
       </section>
 
-      <!-- ROOM 4: INBOX & REPLY TRIAGE -->
+      <!-- ROOM 4: CONVERSATIONS & REPLY HANDLING -->
       <section id="room-inbox" class="room-panel hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 class="font-display font-bold text-sm text-slate-900">Unified Prospect Conversations &amp; AI Triage</h2>
-            <p class="text-xs text-slate-500">Incoming replies automatically pause remaining follow-ups, classify intent, and draft slot-ready responses.</p>
+            <h1 class="font-editorial text-2xl text-zinc-900">Conversations &amp; Reply Handling</h1>
+            <p class="text-xs text-stone-500">Log incoming email, LinkedIn, or WhatsApp replies, auto-pause cadence, and respond with bookable times.</p>
           </div>
-          <button type="button" onclick="openSimulateReplyModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">
-            + Ingest / Simulate Reply
+          <button type="button" onclick="openLogReplyModal()" class="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer">
+            + Log Prospect Reply
           </button>
         </div>
+
+        <div class="card-surface p-3 flex flex-wrap items-center gap-2 text-xs">
+          <input type="text" id="inbox-search" oninput="loadInbox()" placeholder="Search conversations..." class="rounded-lg border border-stone-300 px-3 py-1.5 w-64">
+          <select id="inbox-intent-filter" onchange="loadInbox()" class="rounded-lg border border-stone-300 px-2.5 py-1.5 bg-white">
+            <option value="all">All Reply Intents</option>
+            <option value="interested_meeting">Meeting Requested</option>
+            <option value="needs_info">Needs Info</option>
+            <option value="timing_nurture">Follow Up Later</option>
+            <option value="not_interested_opt_out">Opted Out</option>
+          </select>
+          <select id="inbox-channel-filter" onchange="loadInbox()" class="rounded-lg border border-stone-300 px-2.5 py-1.5 bg-white">
+            <option value="all">All Channels</option>
+            <option value="email">Email</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="whatsapp">WhatsApp</option>
+          </select>
+        </div>
+
         <div id="inbox-list" class="space-y-3"></div>
       </section>
 
-      <!-- ROOM 5: MEETINGS & HANDOFF -->
+      <!-- ROOM 5: BOOKED MEETINGS & HANDOFF -->
       <section id="room-meetings" class="room-panel hidden space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 class="font-editorial text-2xl text-zinc-900">Booked Meetings &amp; Advisor Handoff</h1>
+            <p class="text-xs text-stone-500">Schedule calls manually or via each organization's personal /book link; meetings sync cleanly to HubSpot.</p>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <h2 class="font-display font-bold text-sm text-slate-900">Book Meeting &amp; Trigger Handoff</h2>
+          <div class="card-surface p-5 space-y-3">
+            <h2 class="font-semibold text-sm text-zinc-900">Schedule a Call</h2>
             <div>
-              <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">Prospect</label>
-              <select id="book-prospect-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></select>
+              <label class="block text-[11px] font-medium text-stone-600 mb-1">Organization</label>
+              <select id="book-prospect-select" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs bg-white"></select>
             </div>
             <div>
-              <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">UK Slot (Europe/London)</label>
-              <select id="book-slot-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></select>
+              <label class="block text-[11px] font-medium text-stone-600 mb-1">UK Slot (Europe/London)</label>
+              <select id="book-slot-select" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs bg-white"></select>
             </div>
             <div>
-              <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">Assigned Advisor / Rep</label>
-              <input type="text" id="book-owner-input" value="Panagiotis Dimitrelis" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+              <label class="block text-[11px] font-medium text-stone-600 mb-1">Host / Advisor</label>
+              <input type="text" id="book-owner-input" value="Panagiotis Dimitrelis" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs">
             </div>
             <div>
-              <label class="block text-[10px] font-mono uppercase text-slate-500 mb-1">Handoff Notes</label>
-              <textarea id="book-notes-input" rows="2" placeholder="Context for advisor call..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+              <label class="block text-[11px] font-medium text-stone-600 mb-1">Handoff Notes</label>
+              <textarea id="book-notes-input" rows="2" placeholder="Agenda or partner notes..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs"></textarea>
             </div>
-            <button type="button" onclick="bookMeetingFromUi()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
-              Confirm Booking &amp; Sync HubSpot
+            <button type="button" onclick="bookMeetingFromUi()" class="w-full py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">
+              Confirm Meeting &amp; Sync HubSpot
             </button>
           </div>
 
-          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="font-display font-bold text-sm text-slate-900">Booked Meetings &amp; Pre-Call Handoff Briefs</h2>
-              <span class="text-[11px] font-mono text-emerald-700">Auto-Synced to HubSpot</span>
+          <div class="lg:col-span-2 card-surface p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-semibold text-sm text-zinc-900">Confirmed Schedule &amp; Pre-Call Briefs</h2>
+              <input type="text" id="meetings-search" oninput="loadMeetings()" placeholder="Filter meetings..." class="rounded-lg border border-stone-300 px-2.5 py-1 text-xs w-48">
             </div>
             <div id="meetings-list" class="space-y-3"></div>
           </div>
         </div>
       </section>
 
-      <!-- ROOM 6: HUBSPOT & TOOLS INTEGRATIONS -->
+      <!-- ROOM 6: HUBSPOT & CONNECTED TOOLS -->
       <section id="room-hubspot" class="room-panel hidden space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="font-display font-bold text-base text-slate-900">Connected Sales Stack &amp; HubSpot CRM</h2>
-              <p class="text-xs text-slate-500">HubSpot stays the CRM system of record. Connect live tokens anytime or test safely in Sandbox Preview mode.</p>
-            </div>
-            <button type="button" onclick="syncAllHubSpot()" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold cursor-pointer">
-              Sync All Records to HubSpot
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 class="font-editorial text-2xl text-zinc-900">HubSpot CRM &amp; Connected Tools</h1>
+            <p class="text-xs text-stone-500">HubSpot stays your primary CRM system of record, connected alongside Eupnea Portal, mailbox, and calendar tools.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="pullFromHubSpot()" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold cursor-pointer">
+              Pull HubSpot Contacts
+            </button>
+            <button type="button" onclick="syncAllHubSpot()" class="px-4 py-2 rounded-xl bg-orange-700 hover:bg-orange-800 text-white text-xs font-semibold cursor-pointer">
+              Push Sync to HubSpot
             </button>
           </div>
-          <div id="integrations-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-          <h3 class="font-display font-bold text-sm text-slate-900">HubSpot Contact &amp; Deal Sync Ledger</h3>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <div id="integrations-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+        <div class="card-surface p-5 space-y-3">
+          <h3 class="font-semibold text-sm text-zinc-900">HubSpot Contact &amp; Deal Sync Status</h3>
+          <div class="overflow-x-auto border border-stone-200 rounded-xl">
             <table class="w-full text-left text-xs border-collapse">
-              <thead class="bg-slate-50 border-b border-slate-200 font-mono text-[11px] text-slate-600">
+              <thead class="bg-stone-50 border-b border-stone-200 text-stone-600 font-medium">
                 <tr>
-                  <th class="p-3">Company</th>
+                  <th class="p-3">Organization</th>
                   <th class="p-3">Stage</th>
-                  <th class="p-3">HubSpot Contact ID</th>
-                  <th class="p-3">HubSpot Deal ID</th>
+                  <th class="p-3">HubSpot Contact</th>
+                  <th class="p-3">HubSpot Deal</th>
                   <th class="p-3">Sync Status</th>
                 </tr>
               </thead>
-              <tbody id="hubspot-ledger-tbody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="hubspot-ledger-tbody" class="divide-y divide-stone-100"></tbody>
             </table>
           </div>
         </div>
@@ -307,108 +465,134 @@
     </main>
   </div>
 
-  <!-- MODAL: PROSPECT DETAIL & EPISODIC MEMORY -->
-  <div id="modal-prospect" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+  <!-- MODAL: ORGANIZATION DETAIL & RECORD TIMELINE -->
+  <div id="modal-prospect" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-2 border-b border-stone-200 pb-3">
         <div>
-          <h3 id="mp-title" class="font-display font-bold text-lg text-slate-900"></h3>
-          <p id="mp-sub" class="text-xs text-slate-500"></p>
+          <h3 id="mp-title" class="font-editorial text-2xl text-zinc-900"></h3>
+          <p id="mp-sub" class="text-xs text-stone-500 mt-0.5"></p>
         </div>
-        <button type="button" onclick="closeModal('modal-prospect')" class="text-slate-400 hover:text-slate-800 px-2 py-1 cursor-pointer">✕</button>
+        <button type="button" onclick="closeModal('modal-prospect')" class="text-stone-400 hover:text-zinc-900 px-2 py-1 cursor-pointer">✕</button>
       </div>
       <div class="text-xs space-y-3">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200" id="mp-enrich"></div>
-        <div>
-          <span class="font-mono text-[10px] font-bold uppercase text-slate-500 block mb-1">Public Self-Booking Link</span>
-          <div class="flex items-center gap-2">
-            <input type="text" id="mp-book-url" readonly class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-[11px]">
-            <a id="mp-book-open" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Open Link</a>
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 leading-relaxed" id="mp-enrich"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <span class="text-[11px] font-semibold text-stone-500 block mb-1">Website / Application Form</span>
+            <a id="mp-form-link" href="#" target="_blank" rel="noopener" class="text-emerald-800 hover:underline font-mono-code break-all"></a>
+          </div>
+          <div>
+            <span class="text-[11px] font-semibold text-stone-500 block mb-1">Personal Booking Page</span>
+            <div class="flex items-center gap-2">
+              <input type="text" id="mp-book-url" readonly class="flex-1 rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 font-mono-code text-[11px]">
+              <a id="mp-book-open" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-900 text-white font-semibold">Open</a>
+            </div>
           </div>
         </div>
         <div>
-          <span class="font-mono text-[10px] font-bold uppercase text-slate-500 block mb-1">Agent Episodic Memory Trace</span>
+          <span class="text-[11px] font-semibold text-stone-500 block mb-1">Record Timeline &amp; Notes</span>
           <div id="mp-memory" class="space-y-1.5"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: ADD PROSPECT -->
-  <div id="modal-add-prospect" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl space-y-4 text-xs">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-display font-bold text-base text-slate-900">Add Prospect (Auto-Deduped vs HubSpot)</h3>
-        <button type="button" onclick="closeModal('modal-add-prospect')" class="text-slate-400 hover:text-slate-800 cursor-pointer">✕</button>
+  <!-- MODAL: ADD CONTACT / ORGANIZATION -->
+  <div id="modal-add-prospect" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 border border-stone-200 shadow-2xl space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="font-editorial text-xl text-zinc-900">Add Organization or Contact</h3>
+        <button type="button" onclick="closeModal('modal-add-prospect')" class="text-stone-400 hover:text-zinc-900 cursor-pointer">✕</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input type="text" id="add-comp" placeholder="Company Name *" class="rounded-xl border border-slate-300 px-3 py-2">
-        <input type="text" id="add-dom" placeholder="Domain (e.g. acme.co.uk) *" class="rounded-xl border border-slate-300 px-3 py-2">
-        <input type="text" id="add-name" placeholder="Contact Name *" class="rounded-xl border border-slate-300 px-3 py-2">
-        <input type="text" id="add-role" value="Founder & CEO" placeholder="Role" class="rounded-xl border border-slate-300 px-3 py-2">
-        <input type="email" id="add-email" placeholder="Work Email *" class="rounded-xl border border-slate-300 px-3 py-2">
-        <input type="text" id="add-sector" value="B2B SaaS" placeholder="Sector" class="rounded-xl border border-slate-300 px-3 py-2">
-        <select id="add-track" class="rounded-xl border border-slate-300 px-3 py-2">
-          <option value="accelerator">Accelerator Team</option>
-          <option value="sales">Commercial Sales Team</option>
+        <input type="text" id="add-comp" placeholder="Company / Organization *" class="rounded-xl border border-stone-300 px-3 py-2">
+        <input type="text" id="add-dom" placeholder="Website domain *" class="rounded-xl border border-stone-300 px-3 py-2">
+        <input type="text" id="add-name" placeholder="Contact Name" class="rounded-xl border border-stone-300 px-3 py-2">
+        <input type="text" id="add-role" value="Founder & CEO" placeholder="Role" class="rounded-xl border border-stone-300 px-3 py-2">
+        <input type="email" id="add-email" placeholder="Email (optional — auto-scans site if blank)" class="rounded-xl border border-stone-300 px-3 py-2">
+        <input type="text" id="add-sector" value="B2B SaaS" placeholder="Sector / Category" class="rounded-xl border border-stone-300 px-3 py-2">
+        <select id="add-track" class="rounded-xl border border-stone-300 px-3 py-2 bg-white">
+          <option value="accelerator">Accelerator Partnerships</option>
+          <option value="sales">Commercial Sales</option>
         </select>
-        <input type="text" id="add-owner" value="Panagiotis Dimitrelis" placeholder="Assigned Owner" class="rounded-xl border border-slate-300 px-3 py-2">
+        <input type="text" id="add-owner" value="Panagiotis Dimitrelis" placeholder="Assigned Owner" class="rounded-xl border border-stone-300 px-3 py-2">
       </div>
-      <textarea id="add-notes" rows="2" placeholder="Enrichment notes / trigger signal..." class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea>
-      <button type="button" onclick="submitAddProspect()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">Save &amp; Check HubSpot Duplicates</button>
+      <textarea id="add-notes" rows="2" placeholder="Optional context or notes..." class="w-full rounded-xl border border-stone-300 px-3 py-2"></textarea>
+      <button type="button" onclick="submitAddProspect()" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold cursor-pointer">Save &amp; Check HubSpot Duplicates</button>
     </div>
   </div>
 
-  <!-- MODAL: SIMULATE PROSPECT REPLY -->
-  <div id="modal-sim-reply" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl space-y-3 text-xs">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-        <h3 class="font-display font-bold text-base">Ingest / Simulate Prospect Reply</h3>
-        <button type="button" onclick="closeModal('modal-sim-reply')" class="text-slate-400 hover:text-slate-800 cursor-pointer">✕</button>
+  <!-- MODAL: CSV IMPORT -->
+  <div id="modal-csv" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 border border-stone-200 shadow-2xl space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+        <h3 class="font-editorial text-xl">Import Real Prospects from CSV</h3>
+        <button type="button" onclick="closeModal('modal-csv')" class="text-stone-400 hover:text-zinc-900 cursor-pointer">✕</button>
       </div>
-      <select id="sim-prospect" class="w-full rounded-xl border border-slate-300 px-3 py-2"></select>
-      <select id="sim-channel" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      <p class="text-stone-500">Paste CSV with headers: <span class="font-mono-code">company,domain,contact_name,email,role,sector</span></p>
+      <textarea id="csv-input" rows="5" placeholder="company,domain,contact_name,email,role,sector" class="w-full rounded-xl border border-stone-300 p-3 font-mono-code"></textarea>
+      <select id="csv-track" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-white">
+        <option value="sales">Commercial Sales</option>
+        <option value="accelerator">Accelerator Partnerships</option>
+      </select>
+      <button type="button" onclick="submitCsvImport()" class="w-full py-2.5 rounded-xl bg-zinc-900 text-white font-semibold cursor-pointer">Import &amp; Deduplicate</button>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG PROSPECT REPLY -->
+  <div id="modal-log-reply" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 border border-stone-200 shadow-2xl space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+        <h3 class="font-editorial text-xl">Log Inbound Prospect Reply</h3>
+        <button type="button" onclick="closeModal('modal-log-reply')" class="text-stone-400 hover:text-zinc-900 cursor-pointer">✕</button>
+      </div>
+      <select id="log-prospect" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-white"></select>
+      <select id="log-channel" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-white">
         <option value="email">Email</option>
         <option value="linkedin">LinkedIn</option>
         <option value="whatsapp">WhatsApp</option>
       </select>
-      <textarea id="sim-body" rows="4" class="w-full rounded-xl border border-slate-300 px-3 py-2">Hi, thanks for reaching out — could you share a few time slots next Tuesday afternoon GMT to discuss?</textarea>
-      <button type="button" onclick="submitSimulatedReply()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer">Run AI Triage &amp; Auto-Pause Cadence</button>
+      <textarea id="log-body" rows="4" placeholder="Paste the reply message received from the prospect..." class="w-full rounded-xl border border-stone-300 px-3 py-2"></textarea>
+      <button type="button" onclick="submitLoggedReply()" class="w-full py-2.5 rounded-xl bg-zinc-900 text-white font-semibold cursor-pointer">Save Reply &amp; Pause Follow-Ups</button>
     </div>
   </div>
 
   <!-- MODAL: CONFIGURE INTEGRATION -->
-  <div id="modal-integration" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-3 text-xs">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-        <h3 id="int-title" class="font-display font-bold text-base">Configure Integration</h3>
-        <button type="button" onclick="closeModal('modal-integration')" class="text-slate-400 hover:text-slate-800 cursor-pointer">✕</button>
+  <div id="modal-integration" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-stone-200 shadow-2xl space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+        <h3 id="int-title" class="font-editorial text-xl">Configure Integration</h3>
+        <button type="button" onclick="closeModal('modal-integration')" class="text-stone-400 hover:text-zinc-900 cursor-pointer">✕</button>
       </div>
       <input type="hidden" id="int-key">
       <div>
-        <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Provider</label>
-        <input type="text" id="int-provider" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        <label class="block text-[11px] font-medium text-stone-500 mb-1">Provider / Label</label>
+        <input type="text" id="int-provider" class="w-full rounded-xl border border-stone-300 px-3 py-2">
       </div>
       <div>
-        <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Endpoint / Host / Calendar URL</label>
-        <input type="text" id="int-endpoint" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        <label class="block text-[11px] font-medium text-stone-500 mb-1">Endpoint / Host / Calendar URL</label>
+        <input type="text" id="int-endpoint" class="w-full rounded-xl border border-stone-300 px-3 py-2">
       </div>
       <div>
-        <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">API Key / Private App Token / App Password (leave blank to keep existing)</label>
-        <input type="password" id="int-secret" placeholder="Enter new token..." class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        <label class="block text-[11px] font-medium text-stone-500 mb-1">Token / App Password (leave blank to keep existing)</label>
+        <input type="password" id="int-secret" placeholder="Paste token or password..." class="w-full rounded-xl border border-stone-300 px-3 py-2">
       </div>
-      <button type="button" onclick="saveIntegration()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">Save &amp; Test Connection</button>
+      <button type="button" onclick="saveIntegration()" class="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold cursor-pointer">Save &amp; Test Connection</button>
     </div>
   </div>
 
   <script>
     let currentRoom = 'overview';
     let currentTeam = 'all';
+    let prospectQualFilter = 'all';
+    let prospectPage = 1;
     let selectedProspectIds = new Set();
     let selectedSequenceIds = new Set();
     let outboxStatusFilter = 'all';
     let cachedProspects = [];
     let cachedIntegrations = [];
+    let searchTimer = null;
 
     function escapeHtml(s) {
       return String(s == null ? '' : s)
@@ -423,36 +607,26 @@
       const box = document.getElementById('toast-box');
       box.innerText = msg;
       box.classList.remove('hidden');
-      setTimeout(() => box.classList.add('hidden'), 3600);
+      setTimeout(() => box.classList.add('hidden'), 3800);
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
     }
 
-    const ROOM_TITLES = {
-      overview: 'Command Overview',
-      prospecting: 'AI Prospecting & Enrichment',
-      outbox: 'Outbox & Multi-Channel Sequences',
-      inbox: 'Unified Inbox & Reply Triage',
-      meetings: 'Meetings & Advisor Handoff',
-      hubspot: 'HubSpot CRM & Connected Tools'
-    };
-
     function switchRoom(room) {
       currentRoom = room;
       document.querySelectorAll('.room-panel').forEach(el => el.classList.add('hidden'));
       document.getElementById('room-' + room).classList.remove('hidden');
-      document.getElementById('room-title').innerText = ROOM_TITLES[room] || room;
 
       document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.remove('bg-slate-900', 'text-white');
-        b.classList.add('text-slate-600', 'hover:bg-slate-100');
+        b.classList.remove('bg-zinc-900', 'text-white');
+        b.classList.add('text-stone-600', 'hover:bg-stone-100');
       });
       const activeBtn = document.getElementById('nav-' + room);
       if (activeBtn) {
-        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-        activeBtn.classList.add('bg-slate-900', 'text-white');
+        activeBtn.classList.remove('text-stone-600', 'hover:bg-stone-100');
+        activeBtn.classList.add('bg-zinc-900', 'text-white');
       }
 
       if (room === 'overview') loadOverview();
@@ -463,8 +637,33 @@
       else if (room === 'hubspot') loadHubSpotRoom();
     }
 
+    function handleGlobalSearch(val) {
+      document.getElementById('global-search-clear').classList.toggle('hidden', !val.trim());
+      document.getElementById('prospect-search').value = val;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        if (currentRoom !== 'prospecting' && val.trim().length > 0) {
+          switchRoom('prospecting');
+        } else if (currentRoom === 'prospecting') {
+          prospectPage = 1;
+          loadProspects();
+        }
+      }, 220);
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('prospect-search').value = '';
+      document.getElementById('global-search-clear').classList.add('hidden');
+      if (currentRoom === 'prospecting') {
+        prospectPage = 1;
+        loadProspects();
+      }
+    }
+
     function handleTeamChange(val) {
       currentTeam = val || 'all';
+      prospectPage = 1;
       switchRoom(currentRoom);
     }
 
@@ -473,96 +672,181 @@
       const d = await res.json();
       const m = d.metrics || {};
       document.getElementById('kpi-total').innerText = m.total_prospects ?? 0;
+      document.getElementById('kpi-qualified').innerText = m.qualified_count ?? 0;
+      document.getElementById('kpi-emails').innerText = m.with_email ?? 0;
       document.getElementById('kpi-pending').innerText = m.pending_approvals ?? 0;
       document.getElementById('kpi-sent').innerText = m.sent_outreach ?? 0;
-      document.getElementById('kpi-replies').innerText = m.pending_replies ?? 0;
       document.getElementById('kpi-meetings').innerText = m.meetings_booked ?? 0;
-      document.getElementById('kpi-hubspot').innerText = m.hubspot_synced ?? 0;
 
       document.getElementById('badge-prospects').innerText = m.total_prospects ?? 0;
       document.getElementById('badge-outbox').innerText = m.pending_approvals ?? 0;
       document.getElementById('badge-inbox').innerText = m.pending_replies ?? 0;
       document.getElementById('badge-meetings').innerText = m.meetings_booked ?? 0;
 
-      const hs = d.hubspot_status || {};
-      const pill = document.getElementById('hubspot-pill');
-      if (hs.connected) {
-        pill.className = 'px-2.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-mono text-emerald-900';
-        pill.innerText = 'HubSpot: Live API v3 Connected';
+      const st = d.storage || {};
+      const stPill = document.getElementById('storage-pill');
+      if (st.postgres_connected) {
+        stPill.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-mono-code';
+        stPill.innerText = `SQL: PostgreSQL (${st.schema})`;
       } else {
-        pill.className = 'px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-mono text-amber-900';
-        pill.innerText = 'HubSpot: Sandbox Preview Mode';
+        stPill.className = 'px-2.5 py-1.5 rounded-lg bg-stone-100 border border-stone-200 text-stone-700 font-mono-code';
+        stPill.innerText = 'SQL: Local SQLite';
       }
 
-      const stageOrder = ['Prospected', 'Qualified & Enriched', 'Draft Pending Approval', 'Outreach Active', 'Engaged / Ready to Book', 'Meeting Booked', 'Opted Out'];
+      const hs = d.hubspot_status || {};
+      const hsPill = document.getElementById('hubspot-pill');
+      if (hs.connected) {
+        hsPill.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-mono-code';
+        hsPill.innerText = 'HubSpot: Live Connected';
+      } else {
+        hsPill.className = 'px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-mono-code';
+        hsPill.innerText = 'HubSpot: Token Pending';
+      }
+
+      const srcEntries = Object.entries(d.source_counts || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
+      document.getElementById('overview-source-summary').innerText = srcEntries || 'No synced sources yet';
+
+      const stageOrder = ['New Synced', 'Qualified', 'Contact Verified', 'Outreach Drafted', 'Outreach Active', 'Replied', 'Meeting Booked', 'Opted Out'];
       const totalP = Math.max(1, m.total_prospects || 1);
       const sc = d.stage_counts || {};
-      document.getElementById('funnel-bars').innerHTML = stageOrder.map(st => {
-        const cnt = sc[st] || 0;
+      document.getElementById('funnel-bars').innerHTML = stageOrder.map(stName => {
+        const cnt = sc[stName] || 0;
         const pct = Math.round((cnt / totalP) * 100);
         return `
           <div>
             <div class="flex justify-between text-xs mb-1">
-              <span class="font-medium text-slate-700">${escapeHtml(st)}</span>
-              <span class="font-mono text-slate-600">${cnt} (${pct}%)</span>
+              <span class="font-medium text-zinc-800">${escapeHtml(stName)}</span>
+              <span class="font-mono-code text-stone-600">${cnt} (${pct}%)</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full bg-slate-900 rounded-full" style="width:${pct}%"></div>
+            <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-900 rounded-full" style="width:${pct}%"></div>
             </div>
           </div>
         `;
       }).join('');
 
       document.getElementById('activity-feed').innerHTML = (d.activity_logs || []).map(l => `
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
-            <span class="font-bold text-slate-800">${escapeHtml(l.agent_name)}</span>
-            <span>${escapeHtml((l.created_at || '').slice(11, 19))}</span>
+        <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="flex items-center justify-between text-[10px] font-mono-code text-stone-500">
+            <span class="font-semibold text-zinc-900">${escapeHtml(l.actor_name)}</span>
+            <span>${escapeHtml((l.created_at || '').slice(5, 19))}</span>
           </div>
-          <p class="text-slate-700 mt-0.5 leading-snug">${escapeHtml(l.summary)}</p>
+          <p class="text-stone-700 mt-0.5 leading-snug">${escapeHtml(l.summary)}</p>
         </div>
-      `).join('');
+      `).join('') || '<p class="text-xs text-stone-500">No activity recorded yet.</p>';
+    }
+
+    function setQualFilter(qVal) {
+      prospectQualFilter = qVal;
+      prospectPage = 1;
+      loadProspects();
+    }
+
+    function resetProspectFilters() {
+      prospectQualFilter = 'all';
+      prospectPage = 1;
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('global-search-clear').classList.add('hidden');
+      document.getElementById('prospect-search').value = '';
+      document.getElementById('filter-source').value = 'all';
+      document.getElementById('filter-stage').value = 'all';
+      document.getElementById('filter-contact-ready').value = 'all';
+      document.getElementById('filter-listing-method').value = 'all';
+      document.getElementById('filter-owner').value = 'all';
+      document.getElementById('filter-min-score').value = '0';
+      document.getElementById('filter-sort').value = 'score_desc';
+      loadProspects();
     }
 
     async function loadProspects() {
-      const search = document.getElementById('prospect-search').value || '';
-      const stage = document.getElementById('prospect-stage-filter').value || 'all';
-      const res = await fetch(`/api/prospects?team_track=${encodeURIComponent(currentTeam)}&stage=${encodeURIComponent(stage)}&search=${encodeURIComponent(search)}`);
+      const q = document.getElementById('prospect-search').value || '';
+      const params = new URLSearchParams({
+        search: q,
+        source_system: document.getElementById('filter-source').value,
+        team_track: currentTeam,
+        portal_qualification: prospectQualFilter,
+        stage: document.getElementById('filter-stage').value,
+        listing_method: document.getElementById('filter-listing-method').value,
+        owner: document.getElementById('filter-owner').value,
+        contact_ready: document.getElementById('filter-contact-ready').value,
+        min_score: document.getElementById('filter-min-score').value,
+        sort_by: document.getElementById('filter-sort').value,
+        page: String(prospectPage),
+        limit: document.getElementById('prospect-limit').value
+      });
+      const res = await fetch(`/api/prospects?${params.toString()}`);
       const d = await res.json();
       cachedProspects = d.prospects || [];
+      const facets = d.facets || {};
+
+      // Qualification filter pills with real live counts
+      const qCounts = facets.qualifications || {};
+      const qualDefs = [
+        ['all', `All (${facets.total_all ?? d.total})`],
+        ['Qualified', `Qualified (${qCounts['Qualified'] || 0})`],
+        ['Under Review', `Under Review (${qCounts['Under Review'] || 0})`],
+        ['Needs Further Information', `Needs Info (${qCounts['Needs Further Information'] || 0})`],
+        ['Not Qualified', `Not Qualified (${qCounts['Not Qualified'] || 0})`]
+      ];
+      document.getElementById('qual-pills').innerHTML = qualDefs.map(([val, lbl]) => {
+        const active = prospectQualFilter === val;
+        return `<button type="button" onclick="setQualFilter('${escapeHtml(val)}')" class="px-3 py-1 rounded-lg border text-xs font-medium cursor-pointer ${active ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100'}">${escapeHtml(lbl)}</button>`;
+      }).join('');
+
+      // Sync owner & listing method dropdown options safely preserving current selection
+      const curLm = document.getElementById('filter-listing-method').value;
+      document.getElementById('filter-listing-method').innerHTML = '<option value="all">All Listing Options</option>' +
+        (facets.listing_methods || []).map(lm => `<option value="${escapeHtml(lm)}" ${lm === curLm ? 'selected' : ''}>${escapeHtml(lm)}</option>`).join('');
+
+      const curOwn = document.getElementById('filter-owner').value;
+      document.getElementById('filter-owner').innerHTML = '<option value="all">All Owners</option><option value="__unassigned__"' + (curOwn === '__unassigned__' ? ' selected' : '') + '>Unassigned</option>' +
+        (facets.owners || []).map(o => `<option value="${escapeHtml(o)}" ${o === curOwn ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('');
+
+      document.getElementById('prospects-count-label').innerText = `Showing ${cachedProspects.length} of ${d.total} records`;
+      document.getElementById('prospect-page-info').innerText = `Page ${d.page} of ${d.total_pages}`;
+      document.getElementById('p-prev-btn').disabled = d.page <= 1;
+      document.getElementById('p-next-btn').disabled = d.page >= d.total_pages;
+
       document.getElementById('prospects-tbody').innerHTML = cachedProspects.map(p => {
         const chk = selectedProspectIds.has(p.id) ? 'checked' : '';
-        const trackBadge = p.team_track === 'accelerator'
-          ? '<span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-mono text-[10px]">Accelerator</span>'
-          : '<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono text-[10px]">Sales</span>';
+        const qualCls = p.portal_qualification_status === 'Qualified'
+          ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+          : (p.portal_qualification_status === 'Not Qualified' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-amber-50 text-amber-900 border-amber-200');
         return `
-          <tr class="hover:bg-slate-50">
+          <tr class="hover:bg-stone-50/70">
             <td class="p-3"><input type="checkbox" ${chk} onchange="toggleProspectSel(${p.id}, this.checked)"></td>
             <td class="p-3">
-              <button type="button" onclick="openProspectDetail(${p.id})" class="font-semibold text-slate-900 hover:underline text-left cursor-pointer">${escapeHtml(p.company_name)}</button>
-              <div class="text-[11px] text-slate-500">${escapeHtml(p.contact_name)} · ${escapeHtml(p.contact_role)} · ${escapeHtml(p.email)}</div>
+              <button type="button" onclick="openProspectDetail(${p.id})" class="font-semibold text-zinc-900 hover:underline text-left cursor-pointer">${escapeHtml(p.company_name)}</button>
+              <div class="text-[11px] text-stone-500">${escapeHtml(p.domain)} · ${escapeHtml(p.sector)}</div>
             </td>
             <td class="p-3 space-y-1">
-              ${trackBadge}
-              <div class="text-[11px] font-mono text-slate-700">ICP: <strong>${p.icp_score}/100</strong></div>
+              <span class="inline-block px-2 py-0.5 rounded border text-[10px] font-medium ${qualCls}">${escapeHtml(p.portal_qualification_status)}</span>
+              <div class="text-[10px] font-mono-code text-stone-500">${escapeHtml(p.source_system)} · Fit ${p.fit_score}</div>
             </td>
             <td class="p-3">
-              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 font-mono text-[10px] font-semibold">${escapeHtml(p.pipeline_stage)}</span>
-              ${p.outreach_paused ? `<div class="text-[10px] text-amber-700 mt-0.5">${escapeHtml(p.pause_reason || 'Paused')}</div>` : ''}
+              ${p.email
+                ? `<div class="font-mono-code text-[11px] text-zinc-900">${escapeHtml(p.email)}</div>`
+                : `<button type="button" onclick="scanProspectContact(${p.id})" class="px-2 py-0.5 rounded border border-stone-300 bg-white hover:bg-stone-100 text-[11px] text-stone-700 cursor-pointer">Scan Website Email</button>`}
+              <div class="text-[10px] text-stone-500 mt-0.5 truncate max-w-[200px]">${escapeHtml(p.listing_method || 'Website')}</div>
             </td>
-            <td class="p-3 text-[11px] font-mono text-slate-700">
-              <div>${escapeHtml(p.hubspot_sync_status)}</div>
-              ${p.hubspot_contact_id ? `<div class="text-[10px] text-slate-400">${escapeHtml(p.hubspot_contact_id)}</div>` : ''}
+            <td class="p-3">
+              <span class="px-2 py-0.5 rounded-full bg-stone-100 text-zinc-800 font-mono-code text-[10px] font-medium">${escapeHtml(p.pipeline_stage)}</span>
+              ${p.outreach_paused ? `<div class="text-[10px] text-amber-800 mt-0.5">${escapeHtml(p.pause_reason || 'Paused')}</div>` : ''}
             </td>
-            <td class="p-3 text-[11px] text-slate-700">${escapeHtml(p.assigned_owner)}</td>
-            <td class="p-3 text-right space-x-1">
-              <button type="button" onclick="generateForProspect(${p.id})" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-semibold cursor-pointer">Draft Seq</button>
-              <a href="/book/${escapeHtml(p.booking_token)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">Book Link</a>
+            <td class="p-3 text-[11px] text-stone-700">${escapeHtml(p.assigned_owner || 'Unassigned')}</td>
+            <td class="p-3 text-right space-x-1 whitespace-nowrap">
+              <button type="button" onclick="generateForProspect(${p.id})" class="px-2.5 py-1 rounded-lg bg-zinc-900 text-white text-[11px] font-semibold cursor-pointer">Draft Outreach</button>
+              <a href="/book/${escapeHtml(p.booking_token)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-zinc-800 text-[11px] font-medium">Book Link</a>
             </td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-500">No prospects match current filter.</td></tr>';
+      }).join('') || '<tr><td colspan="7" class="p-8 text-center text-stone-500">No records match these filters. Try syncing from Eupnea Portal or resetting filters.</td></tr>';
       updateBulkBarVisibility();
+    }
+
+    function changeProspectPage(delta) {
+      prospectPage = Math.max(1, prospectPage + delta);
+      loadProspects();
     }
 
     function toggleProspectSel(id, checked) {
@@ -582,32 +866,89 @@
     function updateBulkBarVisibility() {
       const bar = document.getElementById('prospect-bulk-bar');
       document.getElementById('prospect-sel-count').innerText = selectedProspectIds.size;
-      if (selectedProspectIds.size > 0) bar.classList.remove('hidden');
-      else bar.classList.add('hidden');
+      bar.classList.toggle('hidden', selectedProspectIds.size === 0);
     }
 
-    async function discoverProspects() {
-      const btn = document.getElementById('btn-discover');
+    async function syncFromPortalQuick() {
+      const btn = document.getElementById('btn-header-sync');
       btn.disabled = true;
-      btn.innerText = 'Discovering & Deduping...';
+      btn.innerText = 'Syncing Portal...';
       try {
-        const res = await fetch('/api/prospects/discover', {
+        const res = await fetch('/api/sync/eupnea-portal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ qualification_filter: 'all', limit: 100, min_score: 60, only_created_profiles: false })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || 'Portal sync error');
+        showToast(`Synced ${d.inserted} new & updated ${d.updated} real records from Eupnea Portal.`);
+        switchRoom(currentRoom);
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Sync from Eupnea Portal';
+      }
+    }
+
+    async function syncFromPortalCustom() {
+      const btn = document.getElementById('btn-portal-sync');
+      btn.disabled = true;
+      btn.innerText = 'Syncing...';
+      try {
+        const res = await fetch('/api/sync/eupnea-portal', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            icp_query: document.getElementById('discover-icp-input').value,
-            team_track: document.getElementById('discover-track-select').value,
-            target_count: parseInt(document.getElementById('discover-count-select').value, 10)
+            qualification_filter: document.getElementById('sync-qual-select').value,
+            min_score: parseInt(document.getElementById('sync-minscore-select').value, 10),
+            limit: parseInt(document.getElementById('sync-limit-select').value, 10),
+            only_created_profiles: document.getElementById('sync-created-only').checked
           })
         });
         const d = await res.json();
-        showToast(`Added ${d.discovered_count} deduped prospect(s); skipped ${d.skipped_duplicates.length} duplicate(s).`);
+        if (!res.ok) throw new Error(d.detail || 'Portal sync failed');
+        showToast(`Portal sync complete: +${d.inserted} new, ${d.updated} updated.`);
         loadProspects();
         loadOverview();
+      } catch (e) {
+        showToast(e.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = 'Discover & Dedupe vs HubSpot';
+        btn.innerText = 'Pull Live from Portal';
       }
+    }
+
+    async function syncFromInvestorDiscovery() {
+      const btn = document.getElementById('btn-investor-sync');
+      btn.disabled = true;
+      btn.innerText = 'Syncing Investors...';
+      try {
+        const res = await fetch('/api/sync/investor-discovery?limit=30', { method: 'POST' });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || 'Investor sync failed');
+        showToast(`Imported ${d.inserted} net-new records from Eupnea Investor Discovery.`);
+        loadProspects();
+        loadOverview();
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '+ Sync Investor Network';
+      }
+    }
+
+    async function scanProspectContact(pid) {
+      showToast('Scanning live website for public contact email...');
+      const res = await fetch(`/api/prospects/${pid}/scan-contact`, { method: 'POST' });
+      const d = await res.json();
+      if (!res.ok) {
+        showToast(d.detail || 'Scan failed');
+        return;
+      }
+      const em = d.scan?.email;
+      showToast(em ? `Found contact email: ${em}` : `Website checked (HTTP ${d.scan?.http_status || 0}); use web form.`);
+      loadProspects();
     }
 
     async function bulkProspectAction(action) {
@@ -620,7 +961,7 @@
       });
       const d = await res.json();
       selectedProspectIds.clear();
-      showToast(`Processed ${d.processed} prospect(s).`);
+      showToast(`Completed action on ${d.processed} organization(s).`);
       loadProspects();
       loadOverview();
     }
@@ -629,10 +970,10 @@
       const res = await fetch('/api/outbox/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prospect_id: pid, channels: ['email', 'linkedin', 'whatsapp'] })
+        body: JSON.stringify({ prospect_id: pid, channels: ['email', 'linkedin'] })
       });
       const d = await res.json();
-      showToast(`Created ${d.created_count} outreach sequence draft(s).`);
+      showToast(`Prepared ${d.created_count} outreach step(s) in Outreach Queue.`);
       loadProspects();
       loadOverview();
     }
@@ -640,18 +981,21 @@
     function openProspectDetail(pid) {
       const p = cachedProspects.find(x => x.id === pid);
       if (!p) return;
-      document.getElementById('mp-title').innerText = `${p.company_name} (${p.contact_name})`;
-      document.getElementById('mp-sub').innerText = `${p.contact_role} · ${p.email} · ${p.location} · Track: ${p.team_track}`;
-      document.getElementById('mp-enrich').innerText = p.enrichment_summary || 'No enrichment note yet.';
-      const bUrl = `${window.location.origin}/book/${p.booking_token}`;
-      document.getElementById('mp-book-url').value = bUrl;
+      document.getElementById('mp-title').innerText = p.company_name;
+      document.getElementById('mp-sub').innerText = `${p.domain} · ${p.portal_qualification_status} · Source: ${p.source_system} · Fit ${p.fit_score}`;
+      document.getElementById('mp-enrich').innerText = p.enrichment_summary || p.draft_pitch_seed || 'Synced organization record.';
+      const formLink = document.getElementById('mp-form-link');
+      const fUrl = p.form_url || p.website_url || '';
+      formLink.innerText = fUrl;
+      formLink.href = fUrl;
+      document.getElementById('mp-book-url').value = `${window.location.origin}/book/${p.booking_token}`;
       document.getElementById('mp-book-open').href = `/book/${p.booking_token}`;
-      document.getElementById('mp-memory').innerHTML = (p.episodic_memory || []).map(m => `
-        <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="font-mono text-[10px] text-slate-500"><strong>${escapeHtml(m.agent)}</strong> · ${escapeHtml(m.at)}</div>
-          <div class="text-slate-800">${escapeHtml(m.note)}</div>
+      document.getElementById('mp-memory').innerHTML = (p.timeline || []).map(m => `
+        <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
+          <div class="font-mono-code text-[10px] text-stone-500"><strong>${escapeHtml(m.actor)}</strong> · ${escapeHtml(m.at)}</div>
+          <div class="text-zinc-800">${escapeHtml(m.note)}</div>
         </div>
-      `).join('') || '<div class="text-slate-500">No memory notes yet.</div>';
+      `).join('') || '<div class="text-stone-500">No timeline entries yet.</div>';
       document.getElementById('modal-prospect').classList.remove('hidden');
     }
 
@@ -671,8 +1015,8 @@
         assigned_owner: document.getElementById('add-owner').value.trim(),
         enrichment_summary: document.getElementById('add-notes').value.trim()
       };
-      if (!payload.company_name || !payload.domain || !payload.contact_name || !payload.email) {
-        alert('Please fill Company, Domain, Contact Name, and Work Email.');
+      if (!payload.company_name || !payload.domain) {
+        alert('Please provide Company Name and Domain.');
         return;
       }
       const res = await fetch('/api/prospects/add', {
@@ -682,11 +1026,29 @@
       });
       const d = await res.json();
       if (!res.ok) {
-        showToast(d.detail || 'Could not add prospect.');
+        showToast(d.detail || 'Could not add record.');
         return;
       }
       closeModal('modal-add-prospect');
-      showToast(`Added ${d.prospect.company_name} & verified net-new in HubSpot.`);
+      showToast(`Added ${d.prospect.company_name}.`);
+      switchRoom('prospecting');
+    }
+
+    function openCsvModal() {
+      document.getElementById('modal-csv').classList.remove('hidden');
+    }
+
+    async function submitCsvImport() {
+      const csvText = document.getElementById('csv-input').value.trim();
+      if (!csvText) return;
+      const res = await fetch('/api/prospects/import-csv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ csv_text: csvText, team_track: document.getElementById('csv-track').value })
+      });
+      const d = await res.json();
+      closeModal('modal-csv');
+      showToast(`Imported ${d.added} prospects (skipped ${d.skipped}).`);
       switchRoom('prospecting');
     }
 
@@ -694,40 +1056,42 @@
       outboxStatusFilter = st;
       document.querySelectorAll('.outbox-tab').forEach(btn => {
         if (btn.dataset.st === st) {
-          btn.classList.add('bg-slate-900', 'text-white');
-          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          btn.classList.add('bg-zinc-900', 'text-white');
+          btn.classList.remove('bg-stone-100', 'text-stone-700');
         } else {
-          btn.classList.remove('bg-slate-900', 'text-white');
-          btn.classList.add('bg-slate-100', 'text-slate-700');
+          btn.classList.remove('bg-zinc-900', 'text-white');
+          btn.classList.add('bg-stone-100', 'text-stone-700');
         }
       });
       loadOutbox();
     }
 
     async function loadOutbox() {
-      const res = await fetch(`/api/outbox?status=${encodeURIComponent(outboxStatusFilter)}`);
+      const ch = document.getElementById('outbox-channel-filter').value;
+      const q = document.getElementById('outbox-search').value || '';
+      const res = await fetch(`/api/outbox?status=${encodeURIComponent(outboxStatusFilter)}&channel=${encodeURIComponent(ch)}&search=${encodeURIComponent(q)}`);
       const d = await res.json();
       const seqs = d.sequences || [];
       document.getElementById('outbox-list').innerHTML = seqs.map(s => {
         const disabled = s.status === 'sent' || s.outreach_paused;
         const chk = selectedSequenceIds.has(s.id) ? 'checked' : '';
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+          <div class="card-surface p-4 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <input type="checkbox" ${disabled ? 'disabled' : ''} ${chk} onchange="toggleSeqSel(${s.id}, this.checked)">
-                <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] uppercase">${escapeHtml(s.channel)} · Step ${s.step_number}</span>
-                <strong class="text-xs text-slate-900">${escapeHtml(s.company_name)}</strong>
-                <span class="text-xs text-slate-500">(${escapeHtml(s.contact_name)} &lt;${escapeHtml(s.email)}&gt;)</span>
+                <span class="px-2 py-0.5 rounded bg-zinc-900 text-white font-mono-code text-[10px] uppercase">${escapeHtml(s.channel)} · Step ${s.step_number}</span>
+                <strong class="text-xs text-zinc-900">${escapeHtml(s.company_name)}</strong>
+                <span class="text-xs text-stone-500">${escapeHtml(s.email || s.form_url || '')}</span>
               </div>
-              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono text-[10px]">${escapeHtml(s.status)} · Due ${escapeHtml(s.scheduled_for)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-mono-code text-[10px]">${escapeHtml(s.status)} · ${escapeHtml(s.scheduled_for)}</span>
             </div>
-            <div class="text-xs font-semibold text-slate-800">${escapeHtml(s.subject)}</div>
-            <pre class="text-xs text-slate-600 whitespace-pre-wrap font-sans bg-slate-50 p-3 rounded-xl border border-slate-200">${escapeHtml(s.body)}</pre>
-            ${!disabled ? `<div class="flex justify-end"><button type="button" onclick="approveSingleSeq(${s.id})" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Approve &amp; Dispatch</button></div>` : ''}
+            <div class="text-xs font-semibold text-zinc-800">${escapeHtml(s.subject)}</div>
+            <pre class="text-xs text-stone-700 whitespace-pre-wrap font-sans bg-stone-50 p-3 rounded-xl border border-stone-200">${escapeHtml(s.body)}</pre>
+            ${!disabled ? `<div class="flex justify-end"><button type="button" onclick="approveSingleSeq(${s.id})" class="px-3.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">Approve &amp; Dispatch</button></div>` : ''}
           </div>
         `;
-      }).join('') || '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">No sequences in this filter.</div>';
+      }).join('') || '<div class="card-surface p-8 text-center text-xs text-stone-500">No outreach sequences yet. Select organizations in Prospects &amp; Portal Sync and click Draft Outreach.</div>';
     }
 
     function toggleSeqSel(id, checked) {
@@ -741,7 +1105,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sequence_ids: [id] })
       });
-      showToast('Step dispatched & synced to HubSpot.');
+      showToast('Step logged & synced.');
       loadOutbox();
       loadOverview();
     }
@@ -749,7 +1113,7 @@
     async function approveSelectedSequences() {
       const ids = Array.from(selectedSequenceIds);
       if (!ids.length) {
-        showToast('Select at least one pending step first.');
+        showToast('Select at least one pending draft.');
         return;
       }
       const res = await fetch('/api/outbox/approve-send', {
@@ -765,87 +1129,93 @@
     }
 
     async function loadInbox() {
-      const res = await fetch('/api/inbox');
+      const q = document.getElementById('inbox-search').value || '';
+      const intent = document.getElementById('inbox-intent-filter').value;
+      const ch = document.getElementById('inbox-channel-filter').value;
+      const res = await fetch(`/api/inbox?search=${encodeURIComponent(q)}&intent=${encodeURIComponent(intent)}&channel=${encodeURIComponent(ch)}`);
       const d = await res.json();
       document.getElementById('inbox-list').innerHTML = (d.messages || []).map(m => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+        <div class="card-surface p-4 space-y-3 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="px-2 py-0.5 rounded font-mono text-[10px] uppercase ${m.direction === 'inbound' ? 'bg-indigo-100 text-indigo-900' : 'bg-slate-100 text-slate-700'}">${escapeHtml(m.direction)} · ${escapeHtml(m.channel)}</span>
-              <strong class="ml-1.5 text-slate-900">${escapeHtml(m.company_name)}</strong>
-              <span class="text-slate-500">· ${escapeHtml(m.sender_label)}</span>
+              <span class="px-2 py-0.5 rounded font-mono-code text-[10px] uppercase ${m.direction === 'inbound' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-stone-100 text-stone-700'}">${escapeHtml(m.direction)} · ${escapeHtml(m.channel)}</span>
+              <strong class="ml-1.5 text-zinc-900">${escapeHtml(m.company_name)}</strong>
+              <span class="text-stone-500">· ${escapeHtml(m.sender_label)}</span>
             </div>
-            ${m.ai_intent ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[10px]">AI Intent: ${escapeHtml(m.ai_intent)} (${m.ai_confidence || 90}%)</span>` : ''}
+            ${m.reply_intent ? `<span class="px-2.5 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-zinc-800 font-mono-code text-[10px]">${escapeHtml(m.reply_intent)}</span>` : ''}
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 whitespace-pre-wrap text-slate-800">${escapeHtml(m.body)}</div>
+          <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 whitespace-pre-wrap text-zinc-800">${escapeHtml(m.body)}</div>
           ${m.direction === 'inbound' && m.status === 'pending_review' ? `
-            <div class="space-y-2 border-t border-slate-100 pt-3">
-              <label class="block text-[10px] font-mono uppercase text-slate-500 font-bold">AI Suggested Reply (with Meeting Slots)</label>
-              <textarea id="reply-box-${m.id}" rows="4" class="w-full rounded-xl border border-indigo-200 bg-indigo-50/30 p-3 text-xs">${escapeHtml(m.suggested_reply || '')}</textarea>
+            <div class="space-y-2 border-t border-stone-100 pt-3">
+              <label class="block text-[11px] font-semibold text-stone-600">Prepared Reply (editable before sending)</label>
+              <textarea id="reply-box-${m.id}" rows="4" class="w-full rounded-xl border border-stone-300 bg-white p-3 text-xs">${escapeHtml(m.suggested_reply || '')}</textarea>
               <div class="flex flex-wrap items-center justify-end gap-2">
-                <a href="/book/${escapeHtml(m.booking_token)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 font-semibold">Preview Booking Link</a>
-                <button type="button" onclick="sendTriageReply(${m.id})" class="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">Approve &amp; Send Reply</button>
+                <a href="/book/${escapeHtml(m.booking_token)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-zinc-800 font-semibold">Open Booking Page</a>
+                <button type="button" onclick="sendReply(${m.id})" class="px-4 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-semibold cursor-pointer">Send Reply</button>
               </div>
             </div>
           ` : ''}
         </div>
-      `).join('') || '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">No messages logged yet.</div>';
+      `).join('') || '<div class="card-surface p-8 text-center text-xs text-stone-500">No conversations logged yet. When outreach is sent or an inbound reply is logged, threads appear here.</div>';
     }
 
-    async function openSimulateReplyModal() {
-      const res = await fetch('/api/prospects');
+    async function openLogReplyModal() {
+      const res = await fetch('/api/prospects?limit=100');
       const d = await res.json();
-      document.getElementById('sim-prospect').innerHTML = (d.prospects || []).map(p => `<option value="${p.id}">${escapeHtml(p.company_name)} (${escapeHtml(p.contact_name)})</option>`).join('');
-      document.getElementById('modal-sim-reply').classList.remove('hidden');
+      document.getElementById('log-prospect').innerHTML = (d.prospects || []).map(p => `<option value="${p.id}">${escapeHtml(p.company_name)} (${escapeHtml(p.domain)})</option>`).join('');
+      document.getElementById('modal-log-reply').classList.remove('hidden');
     }
 
-    async function submitSimulatedReply() {
-      const res = await fetch('/api/inbox/simulate-reply', {
+    async function submitLoggedReply() {
+      const txt = document.getElementById('log-body').value.trim();
+      if (!txt) return;
+      const res = await fetch('/api/inbox/log-reply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          prospect_id: parseInt(document.getElementById('sim-prospect').value, 10),
-          channel: document.getElementById('sim-channel').value,
-          reply_text: document.getElementById('sim-body').value
+          prospect_id: parseInt(document.getElementById('log-prospect').value, 10),
+          channel: document.getElementById('log-channel').value,
+          reply_text: txt
         })
       });
       const d = await res.json();
-      closeModal('modal-sim-reply');
-      showToast(`Reply triaged (${d.message.ai_intent}); automated follow-ups paused.`);
+      closeModal('modal-log-reply');
+      showToast(`Reply logged (${d.message.reply_intent}); follow-ups paused.`);
       loadInbox();
       loadOverview();
     }
 
-    async function sendTriageReply(msgId) {
+    async function sendReply(msgId) {
       const txt = document.getElementById('reply-box-' + msgId).value;
       await fetch('/api/inbox/send-reply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message_id: msgId, reply_text: txt })
       });
-      showToast('Reply sent & logged to HubSpot.');
+      showToast('Reply sent & synced.');
       loadInbox();
       loadOverview();
     }
 
     async function loadMeetings() {
-      const res = await fetch('/api/meetings');
+      const q = document.getElementById('meetings-search').value || '';
+      const res = await fetch(`/api/meetings?search=${encodeURIComponent(q)}`);
       const d = await res.json();
-      document.getElementById('book-prospect-select').innerHTML = (d.prospects || []).map(p => `<option value="${p.id}">${escapeHtml(p.company_name)} — ${escapeHtml(p.contact_name)}</option>`).join('');
+      document.getElementById('book-prospect-select').innerHTML = (d.prospects || []).map(p => `<option value="${p.id}">${escapeHtml(p.company_name)}</option>`).join('');
       document.getElementById('book-slot-select').innerHTML = (d.slots || []).map(s => `<option value="${escapeHtml(s.slot_start)}">${escapeHtml(s.label)}</option>`).join('');
       document.getElementById('meetings-list').innerHTML = (d.meetings || []).map(m => `
         <div class="rounded-xl border border-emerald-200 bg-emerald-50/30 p-4 space-y-2 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <strong class="text-sm text-slate-900">${escapeHtml(m.company_name)}</strong>
-              <span class="text-slate-600">· ${escapeHtml(m.prospect_name)} (${escapeHtml(m.prospect_email)})</span>
+              <strong class="text-sm text-zinc-900">${escapeHtml(m.company_name)}</strong>
+              <span class="text-stone-600">· ${escapeHtml(m.prospect_name)}</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-mono text-[10px] font-bold">${escapeHtml(m.slot_start)} (${escapeHtml(m.timezone)})</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-mono-code text-[10px] font-semibold">${escapeHtml(m.slot_start)} (${escapeHtml(m.timezone)})</span>
           </div>
-          <div class="text-[11px] font-mono text-slate-600">Advisor: <strong>${escapeHtml(m.host_owner)}</strong> · HubSpot Meeting: ${escapeHtml(m.hubspot_meeting_id || 'Pending')}</div>
-          <pre class="text-xs text-slate-700 whitespace-pre-wrap font-sans bg-white p-3 rounded-xl border border-slate-200">${escapeHtml(m.handoff_brief)}</pre>
+          <div class="text-[11px] font-mono-code text-stone-600">Host: <strong>${escapeHtml(m.host_owner)}</strong> · HubSpot: ${escapeHtml(m.hubspot_meeting_id || 'Pending')}</div>
+          <pre class="text-xs text-stone-700 whitespace-pre-wrap font-sans bg-white p-3 rounded-xl border border-stone-200">${escapeHtml(m.handoff_brief)}</pre>
         </div>
-      `).join('') || '<div class="text-xs text-slate-500">No booked meetings yet.</div>';
+      `).join('') || '<div class="text-xs text-stone-500 p-4 border border-dashed border-stone-300 rounded-xl text-center">No meetings booked yet. Book one on the left or share a prospect booking link.</div>';
     }
 
     async function bookMeetingFromUi() {
@@ -860,7 +1230,7 @@
         })
       });
       const d = await res.json();
-      showToast(`Booked meeting for ${d.meeting.company_name} & created Advisor Handoff Brief.`);
+      showToast(`Confirmed meeting for ${d.meeting.company_name}.`);
       loadMeetings();
       loadOverview();
     }
@@ -872,25 +1242,25 @@
       cachedIntegrations = intData.integrations || [];
 
       document.getElementById('integrations-grid').innerHTML = cachedIntegrations.map(i => `
-        <div class="rounded-xl border border-slate-200 p-4 space-y-2 text-xs bg-slate-50/50">
+        <div class="card-surface p-4 space-y-2 text-xs">
           <div class="flex items-center justify-between gap-2">
-            <strong class="text-slate-900">${escapeHtml(i.label)}</strong>
-            <span class="px-2 py-0.5 rounded font-mono text-[10px] ${i.status === 'connected_live' || i.status === 'active' || i.status === 'ready' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">${escapeHtml(i.status)}</span>
+            <strong class="text-zinc-900">${escapeHtml(i.label)}</strong>
+            <span class="px-2 py-0.5 rounded font-mono-code text-[10px] ${i.status.includes('connect') || i.status === 'ready' || i.status === 'configured' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">${escapeHtml(i.status)}</span>
           </div>
-          <div class="text-[11px] text-slate-600">${escapeHtml(i.provider_name)}</div>
-          <div class="text-[10px] font-mono text-slate-500 truncate">${escapeHtml(i.endpoint_url || '')}</div>
-          <div class="text-[10px] font-mono text-slate-500">Secret: ${escapeHtml(i.secret_masked || 'Not configured (Sandbox Ready)')}</div>
-          <button type="button" onclick="openIntegrationModal('${escapeHtml(i.key)}')" class="w-full py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-semibold cursor-pointer">Configure</button>
+          <div class="text-[11px] text-stone-600">${escapeHtml(i.provider_name)}</div>
+          <div class="text-[10px] font-mono-code text-stone-500 truncate">${escapeHtml(i.endpoint_url || '')}</div>
+          <div class="text-[10px] font-mono-code text-stone-500">Credential: ${escapeHtml(i.secret_masked || 'Not configured')}</div>
+          <button type="button" onclick="openIntegrationModal('${escapeHtml(i.key)}')" class="w-full py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 font-semibold cursor-pointer">Configure</button>
         </div>
       `).join('');
 
       document.getElementById('hubspot-ledger-tbody').innerHTML = (hsData.records || []).map(r => `
         <tr>
-          <td class="p-3 font-medium text-slate-900">${escapeHtml(r.company_name)}</td>
-          <td class="p-3 font-mono text-[11px]">${escapeHtml(r.pipeline_stage)}</td>
-          <td class="p-3 font-mono text-[11px]">${escapeHtml(r.hubspot_contact_id || '-')}</td>
-          <td class="p-3 font-mono text-[11px]">${escapeHtml(r.hubspot_deal_id || '-')}</td>
-          <td class="p-3 font-mono text-[11px] text-emerald-700">${escapeHtml(r.hubspot_sync_status)}</td>
+          <td class="p-3 font-medium text-zinc-900">${escapeHtml(r.company_name)}</td>
+          <td class="p-3 font-mono-code text-[11px]">${escapeHtml(r.pipeline_stage)}</td>
+          <td class="p-3 font-mono-code text-[11px]">${escapeHtml(r.hubspot_contact_id || '-')}</td>
+          <td class="p-3 font-mono-code text-[11px]">${escapeHtml(r.hubspot_deal_id || '-')}</td>
+          <td class="p-3 font-mono-code text-[11px] text-emerald-800">${escapeHtml(r.hubspot_sync_status)}</td>
         </tr>
       `).join('');
     }
@@ -918,7 +1288,15 @@
         })
       });
       closeModal('modal-integration');
-      showToast('Integration settings saved & tested.');
+      showToast('Integration settings saved.');
+      loadHubSpotRoom();
+      loadOverview();
+    }
+
+    async function pullFromHubSpot() {
+      const res = await fetch('/api/sync/hubspot-pull', { method: 'POST' });
+      const d = await res.json();
+      showToast(d.message || `Imported ${d.imported} HubSpot contact(s).`);
       loadHubSpotRoom();
       loadOverview();
     }
@@ -926,29 +1304,28 @@
     async function syncAllHubSpot() {
       const res = await fetch('/api/hubspot/sync-all', { method: 'POST' });
       const d = await res.json();
-      showToast(`Synced ${d.synced_count} records to HubSpot.`);
+      showToast(`Processed ${d.synced_count} records for HubSpot sync.`);
       loadHubSpotRoom();
       loadOverview();
     }
 
-    async function runAutonomousCycle() {
-      const btn = document.getElementById('btn-run-cycle');
+    async function runDailySyncAndQueue() {
+      const btn = document.getElementById('btn-daily-run');
       btn.disabled = true;
-      btn.innerText = 'Running 5-Agent Cycle...';
+      btn.innerText = 'Syncing...';
       try {
-        const res = await fetch(`/api/agents/run-cycle?team_track=${encodeURIComponent(currentTeam)}`, { method: 'POST' });
+        const res = await fetch(`/api/sync/daily-run?team_track=${encodeURIComponent(currentTeam)}`, { method: 'POST' });
         const d = await res.json();
-        showToast(`Cycle done: ${d.drafts_created_for.length} new draft(s), ${d.hubspot_synced} HubSpot sync(s).`);
-        switchRoom(currentRoom);
+        const ps = d.portal_sync || {};
+        showToast(`Synced +${ps.inserted || 0} new (${ps.updated || 0} updated) from Eupnea Portal; drafted ${d.drafted_for.length} Qualified queue(s).`);
+        loadOverview();
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Run AI Cycle</span>';
-        lucide.createIcons();
+        btn.innerText = 'Refresh Portal & Draft Qualified';
       }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
       loadOverview();
     });
   </script>

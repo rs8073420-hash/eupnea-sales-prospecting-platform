@@ -1,12 +1,16 @@
 """
-Project 5: Eupnea AI Sales, Prospecting & Meeting-Booking Platform
-Covers end-to-end Accelerator & Commercial Sales prospecting until a meeting is booked,
-with HubSpot CRM as the system of record and pluggable existing-tools integrations.
+Project 5: Eupnea Growth & Partnerships Desk
+Connects directly to Eupnea Accelerator Portal, Investor Discovery, and HubSpot CRM
+with permanent PostgreSQL SQL storage, multi-facet search/filters, real contact extraction,
+outreach queue, reply triage, and UK meeting scheduling (/book/<token>).
 """
 
+import csv
+import io
 import json
 import os
 import re
+import threading
 import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -19,14 +23,14 @@ from pydantic import BaseModel, Field
 
 import db_store
 from agents import sales_agents
-from integrations import hubspot_connector, tools_connector
+from integrations import eupnea_sync, hubspot_connector, tools_connector
 
 BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 app = FastAPI(
-    title="Eupnea AI Sales, Prospecting & Meeting-Booking Platform",
-    version="1.0.0",
+    title="Eupnea Growth & Partnerships Desk",
+    version="2.0.0",
 )
 
 app.add_middleware(
@@ -46,48 +50,72 @@ async def add_api_no_cache_headers(request: Request, call_next):
     return resp
 
 
-@app.on_event("startup")
-def startup_init():
+def _startup_bootstrap() -> None:
     db_store.init_schema()
-    restored = db_store.restore_snapshot_from_postgres()
-    if not restored:
-        db_store.seed_initial_workspace()
-    else:
-        db_store.seed_initial_workspace()
+    db_store.ensure_default_campaigns_and_integrations()
+    if os.environ.get("SKIP_STARTUP_SYNC") == "1":
+        return
+    db = db_store.get_db()
+    try:
+        cnt = int((db.query_one("SELECT COUNT(*) AS c FROM prospects") or {}).get("c") or 0)
+    finally:
+        db.close()
+    if cnt == 0:
+        def _bg_initial_portal_sync():
+            try:
+                eupnea_sync.sync_from_eupnea_portal(qualification_filter="Qualified", limit=50, min_score=0)
+                eupnea_sync.sync_from_eupnea_portal(qualification_filter="all", limit=50, min_score=75)
+            except Exception as exc:
+                db_store.log_activity("Startup Sync", "portal_sync", f"Initial sync deferred: {str(exc)[:100]}", status="warning")
+
+        threading.Thread(target=_bg_initial_portal_sync, daemon=True).start()
 
 
-# Initialize synchronously at import as well for TestClient / fast startup
-db_store.init_schema()
-if not db_store.restore_snapshot_from_postgres():
-    db_store.seed_initial_workspace()
-else:
-    db_store.seed_initial_workspace()
+@app.on_event("startup")
+def on_startup():
+    _startup_bootstrap()
 
 
-class DiscoverRequest(BaseModel):
-    icp_query: str = "UK Seed SaaS & Enterprise Growth"
-    team_track: str = "accelerator"
-    target_count: int = Field(default=3, ge=1, le=10)
+_startup_bootstrap()
+
+
+def _render_html(template_name: str, request: Request, **ctx: Any) -> HTMLResponse:
+    html = templates.get_template(template_name).render({"request": request, **ctx})
+    return HTMLResponse(html)
+
+
+class PortalSyncRequest(BaseModel):
+    qualification_filter: str = "all"
+    limit: int = Field(default=100, ge=1, le=250)
+    min_score: int = Field(default=50, ge=0, le=100)
+    only_created_profiles: bool = False
 
 
 class AddProspectRequest(BaseModel):
     company_name: str
     domain: str
-    contact_name: str
+    contact_name: str = ""
     contact_role: str = "Founder & CEO"
-    email: str
+    email: str = ""
     linkedin_url: str = ""
-    location: str = "London, UK"
+    location: str = "UK / Global"
     sector: str = "B2B SaaS"
-    team_track: str = "accelerator"
-    icp_score: int = Field(default=85, ge=1, le=100)
+    team_track: str = "sales"
+    fit_score: int = Field(default=85, ge=0, le=100)
     enrichment_summary: str = ""
+    assigned_owner: str = "Panagiotis Dimitrelis"
+    listing_method: str = "Email enquiry"
+
+
+class CsvImportRequest(BaseModel):
+    csv_text: str
+    team_track: str = "sales"
     assigned_owner: str = "Panagiotis Dimitrelis"
 
 
 class GenerateOutboxRequest(BaseModel):
     prospect_id: int
-    channels: List[str] = ["email", "linkedin", "whatsapp"]
+    channels: List[str] = ["email", "linkedin"]
 
 
 class UpdateSequenceRequest(BaseModel):
@@ -100,10 +128,10 @@ class ApproveSequenceRequest(BaseModel):
     sequence_ids: List[int]
 
 
-class SimulateReplyRequest(BaseModel):
+class LogReplyRequest(BaseModel):
     prospect_id: int
     channel: str = "email"
-    subject: str = "Re: Quick intro"
+    subject: str = "Re: Intro"
     reply_text: str
 
 
@@ -129,13 +157,7 @@ class SaveIntegrationRequest(BaseModel):
 
 class BulkProspectActionRequest(BaseModel):
     prospect_ids: List[int]
-    action: str  # "generate_sequences", "sync_hubspot", "pause", "resume"
-
-
-def _render_html(template_name: str, request: Request, **ctx: Any) -> HTMLResponse:
-    """Renders Jinja2 templates compatibly across Starlette 0.x and 1.0+."""
-    html = templates.get_template(template_name).render({"request": request, **ctx})
-    return HTMLResponse(html)
+    action: str  # "generate_sequences", "scan_contacts", "sync_hubspot", "pause", "resume"
 
 
 @app.get("/favicon.ico")
@@ -150,21 +172,15 @@ def index(request: Request):
 
 @app.get("/book/{booking_token}", response_class=HTMLResponse)
 def public_booking_page(request: Request, booking_token: str):
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        p = conn.execute("SELECT * FROM prospects WHERE booking_token = ?", (booking_token,)).fetchone()
+        p = db.query_one("SELECT * FROM prospects WHERE booking_token = ?", (booking_token,))
     finally:
-        conn.close()
+        db.close()
     if not p:
         return HTMLResponse("<h2>Booking link not found or expired.</h2>", status_code=404)
     slots = tools_connector.generate_uk_booking_slots()
-    return _render_html(
-        "book_meeting.html",
-        request,
-        prospect=dict(p),
-        slots=slots,
-        token=booking_token,
-    )
+    return _render_html("book_meeting.html", request, prospect=p, slots=slots, token=booking_token)
 
 
 @app.post("/api/public/book/{booking_token}")
@@ -172,48 +188,60 @@ def submit_public_booking(booking_token: str, payload: Dict[str, Any]):
     slot_start = (payload.get("slot_start") or "").strip()
     notes = (payload.get("notes") or "").strip()
     if not slot_start:
-        raise HTTPException(status_code=400, detail="Please select a meeting slot.")
-    conn = db_store.get_db()
+        raise HTTPException(status_code=400, detail="Please choose a meeting slot.")
+    db = db_store.get_db()
     try:
-        p = conn.execute("SELECT * FROM prospects WHERE booking_token = ?", (booking_token,)).fetchone()
+        p = db.query_one("SELECT * FROM prospects WHERE booking_token = ?", (booking_token,))
     finally:
-        conn.close()
+        db.close()
     if not p:
         raise HTTPException(status_code=404, detail="Invalid booking link.")
-    res = sales_agents.run_meeting_booker_agent(p["id"], slot_start, host_owner=p["assigned_owner"], notes=notes)
+    res = sales_agents.book_meeting(p["id"], slot_start, host_owner=p["assigned_owner"], notes=notes)
     return {"status": "booked", "meeting": res["meeting"]}
+
+
+@app.get("/api/system/storage")
+def storage_status():
+    return db_store.get_storage_info()
 
 
 @app.get("/api/overview")
 def get_overview(team_track: str = Query("all")):
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
         where = ""
         params: List[Any] = []
         if team_track in ("accelerator", "sales"):
             where = "WHERE team_track = ?"
             params.append(team_track)
+        prospects = db.query_all(f"SELECT pipeline_stage, portal_qualification_status, source_system, email, hubspot_contact_id FROM prospects {where}", params)
 
-        prospects = [dict(r) for r in conn.execute(f"SELECT * FROM prospects {where}", params).fetchall()]
         stage_counts: Dict[str, int] = {}
+        qual_counts: Dict[str, int] = {}
+        source_counts: Dict[str, int] = {}
         for p in prospects:
             st = p["pipeline_stage"]
             stage_counts[st] = stage_counts.get(st, 0) + 1
+            ql = p["portal_qualification_status"] or "Under Review"
+            qual_counts[ql] = qual_counts.get(ql, 0) + 1
+            sr = p["source_system"] or "manual"
+            source_counts[sr] = source_counts.get(sr, 0) + 1
 
-        pending_approvals = conn.execute("SELECT COUNT(*) FROM outreach_sequences WHERE status = 'draft_pending_approval'").fetchone()[0]
-        sent_outreach = conn.execute("SELECT COUNT(*) FROM outreach_sequences WHERE status = 'sent'").fetchone()[0]
-        pending_replies = conn.execute("SELECT COUNT(*) FROM conversation_messages WHERE direction = 'inbound' AND status = 'pending_review'").fetchone()[0]
-        meetings_booked = conn.execute("SELECT COUNT(*) FROM meetings WHERE status = 'scheduled'").fetchone()[0]
+        pending_approvals = int((db.query_one("SELECT COUNT(*) AS c FROM outreach_sequences WHERE status = 'draft_pending_approval'") or {}).get("c") or 0)
+        sent_outreach = int((db.query_one("SELECT COUNT(*) AS c FROM outreach_sequences WHERE status = 'sent'") or {}).get("c") or 0)
+        pending_replies = int((db.query_one("SELECT COUNT(*) AS c FROM conversation_messages WHERE direction = 'inbound' AND status = 'pending_review'") or {}).get("c") or 0)
+        meetings_booked = int((db.query_one("SELECT COUNT(*) AS c FROM meetings WHERE status = 'scheduled'") or {}).get("c") or 0)
         hubspot_synced = sum(1 for p in prospects if (p.get("hubspot_contact_id") or "").strip())
-        logs = [dict(r) for r in conn.execute("SELECT * FROM agent_activity_logs ORDER BY id DESC LIMIT 18").fetchall()]
-        campaigns = [dict(r) for r in conn.execute("SELECT * FROM campaigns ORDER BY id").fetchall()]
+        with_email = sum(1 for p in prospects if (p.get("email") or "").strip())
+        logs = db.query_all("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 20")
     finally:
-        conn.close()
+        db.close()
 
-    hs_conn = hubspot_connector.test_hubspot_connection()
     return {
         "metrics": {
             "total_prospects": len(prospects),
+            "qualified_count": qual_counts.get("Qualified", 0),
+            "with_email": with_email,
             "pending_approvals": pending_approvals,
             "sent_outreach": sent_outreach,
             "pending_replies": pending_replies,
@@ -221,48 +249,167 @@ def get_overview(team_track: str = Query("all")):
             "hubspot_synced": hubspot_synced,
         },
         "stage_counts": stage_counts,
-        "hubspot_status": hs_conn,
-        "postgres_connected": db_store.is_postgres_enabled(),
-        "campaigns": campaigns,
+        "qualification_counts": qual_counts,
+        "source_counts": source_counts,
+        "hubspot_status": hubspot_connector.test_hubspot_connection(),
+        "storage": db_store.get_storage_info(),
         "activity_logs": logs,
     }
 
 
 @app.get("/api/prospects")
 def list_prospects(
-    team_track: str = Query("all"),
-    stage: str = Query("all"),
     search: str = Query(""),
+    source_system: str = Query("all"),
+    team_track: str = Query("all"),
+    portal_qualification: str = Query("all"),
+    stage: str = Query("all"),
+    listing_method: str = Query("all"),
+    owner: str = Query("all"),
+    contact_ready: str = Query("all"),
+    min_score: int = Query(0),
+    sort_by: str = Query("score_desc"),
+    page: int = Query(1, ge=1),
+    limit: int = Query(25, ge=1, le=250),
 ):
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        q = "SELECT * FROM prospects WHERE 1=1"
-        params: List[Any] = []
-        if team_track in ("accelerator", "sales"):
-            q += " AND team_track = ?"
-            params.append(team_track)
-        if stage and stage != "all":
-            q += " AND pipeline_stage = ?"
-            params.append(stage)
-        if search.strip():
-            s = f"%{search.strip()}%"
-            q += " AND (company_name LIKE ? OR domain LIKE ? OR contact_name LIKE ? OR email LIKE ? OR sector LIKE ? OR assigned_owner LIKE ?)"
-            params.extend([s, s, s, s, s, s])
-        q += " ORDER BY icp_score DESC, id DESC"
-        rows = [dict(r) for r in conn.execute(q, params).fetchall()]
-        for r in rows:
-            try:
-                r["episodic_memory"] = json.loads(r.get("episodic_memory_json") or "[]")
-            except Exception:
-                r["episodic_memory"] = []
+        all_rows = db.query_all("SELECT * FROM prospects")
     finally:
-        conn.close()
-    return {"total": len(rows), "prospects": rows}
+        db.close()
+
+    # Compute facet counts across full dataset first
+    facets = {
+        "total_all": len(all_rows),
+        "sources": {},
+        "qualifications": {},
+        "stages": {},
+        "owners": sorted({(r.get("assigned_owner") or "").strip() for r in all_rows if (r.get("assigned_owner") or "").strip()}),
+        "listing_methods": sorted({(r.get("listing_method") or "").strip() for r in all_rows if (r.get("listing_method") or "").strip()}),
+    }
+    for r in all_rows:
+        sr = r.get("source_system") or "manual"
+        facets["sources"][sr] = facets["sources"].get(sr, 0) + 1
+        ql = r.get("portal_qualification_status") or "Under Review"
+        facets["qualifications"][ql] = facets["qualifications"].get(ql, 0) + 1
+        st = r.get("pipeline_stage") or "New Synced"
+        facets["stages"][st] = facets["stages"].get(st, 0) + 1
+
+    # Filter & rank cleanly
+    q_low = search.strip().lower()
+    filtered = []
+    for r in all_rows:
+        if source_system != "all" and r.get("source_system") != source_system:
+            continue
+        if team_track in ("accelerator", "sales") and r.get("team_track") != team_track:
+            continue
+        if portal_qualification != "all" and (r.get("portal_qualification_status") or "Under Review") != portal_qualification:
+            continue
+        if stage != "all" and r.get("pipeline_stage") != stage:
+            continue
+        if listing_method != "all" and (r.get("listing_method") or "") != listing_method:
+            continue
+        if owner == "__unassigned__" and (r.get("assigned_owner") or "").strip() != "":
+            continue
+        elif owner not in ("all", "__unassigned__") and (r.get("assigned_owner") or "").strip() != owner:
+            continue
+        if contact_ready == "has_email" and not (r.get("email") or "").strip():
+            continue
+        elif contact_ready == "form_only" and (r.get("email") or "").strip():
+            continue
+        elif contact_ready == "hubspot_synced" and not (r.get("hubspot_contact_id") or "").strip():
+            continue
+        elif contact_ready == "not_synced" and (r.get("hubspot_contact_id") or "").strip():
+            continue
+        if int(r.get("fit_score") or 0) < min_score:
+            continue
+
+        rel = 0
+        if q_low:
+            name_l = (r.get("company_name") or "").lower()
+            dom_l = (r.get("domain") or "").lower()
+            hay = " ".join([
+                name_l, dom_l, (r.get("contact_name") or "").lower(), (r.get("email") or "").lower(),
+                (r.get("sector") or "").lower(), (r.get("assigned_owner") or "").lower(),
+                (r.get("enrichment_summary") or "").lower(), (r.get("hubspot_contact_id") or "").lower(),
+                (r.get("external_id") or "").lower(),
+            ])
+            tokens = [t for t in q_low.split() if t]
+            if not all(t in hay for t in tokens):
+                continue
+            if name_l.startswith(q_low) or dom_l.startswith(q_low):
+                rel = 3
+            elif q_low in name_l or q_low in dom_l:
+                rel = 2
+            else:
+                rel = 1
+        r_copy = dict(r)
+        r_copy["_rel"] = rel
+        try:
+            r_copy["timeline"] = json.loads(r.get("notes_timeline_json") or "[]")
+        except Exception:
+            r_copy["timeline"] = []
+        filtered.append(r_copy)
+
+    if q_low:
+        filtered.sort(key=lambda x: (-x["_rel"], -int(x.get("fit_score") or 0), -int(x["id"])))
+    elif sort_by == "name_asc":
+        filtered.sort(key=lambda x: (x.get("company_name") or "").lower())
+    elif sort_by == "updated_desc":
+        filtered.sort(key=lambda x: (x.get("updated_at") or "", int(x["id"])), reverse=True)
+    elif sort_by == "newest_desc":
+        filtered.sort(key=lambda x: int(x["id"]), reverse=True)
+    else:
+        filtered.sort(key=lambda x: (-int(x.get("fit_score") or 0), -int(x["id"])))
+
+    total = len(filtered)
+    start = (page - 1) * limit
+    page_items = filtered[start:start + limit]
+    for it in page_items:
+        it.pop("_rel", None)
+
+    return {
+        "total": total,
+        "page": page,
+        "limit": limit,
+        "total_pages": max(1, (total + limit - 1) // limit),
+        "facets": facets,
+        "prospects": page_items,
+    }
 
 
-@app.post("/api/prospects/discover")
-def discover_prospects(req: DiscoverRequest):
-    return sales_agents.run_prospector_agent(req.icp_query, req.team_track, req.target_count)
+@app.post("/api/sync/eupnea-portal")
+def sync_portal_endpoint(req: PortalSyncRequest):
+    try:
+        return eupnea_sync.sync_from_eupnea_portal(
+            qualification_filter=req.qualification_filter,
+            limit=req.limit,
+            min_score=req.min_score,
+            only_created_profiles=req.only_created_profiles,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Could not reach Eupnea Accelerator Portal: {exc}")
+
+
+@app.post("/api/sync/investor-discovery")
+def sync_investor_endpoint(limit: int = Query(40, ge=1, le=100)):
+    try:
+        return eupnea_sync.sync_from_investor_discovery(limit=limit)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Could not reach Investor Discovery: {exc}")
+
+
+@app.post("/api/sync/hubspot-pull")
+def sync_hubspot_pull():
+    return hubspot_connector.pull_contacts_from_hubspot(limit=30)
+
+
+@app.post("/api/prospects/{prospect_id}/scan-contact")
+def scan_prospect_contact(prospect_id: int):
+    try:
+        return sales_agents.enrich_prospect_contact(prospect_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
 
 
 @app.post("/api/prospects/add")
@@ -272,136 +419,187 @@ def add_prospect_manual(req: AddProspectRequest):
     if dup.get("duplicate"):
         raise HTTPException(status_code=409, detail=f"Duplicate guarded: {dup.get('reason')}")
 
-    live_enrich = req.enrichment_summary.strip() or sales_agents._inspect_domain_live(dom)
+    website_url = f"https://{dom}"
+    scan = eupnea_sync.scan_live_website_contact(website_url) if not req.enrichment_summary.strip() else {}
+    real_email = req.email.strip() or (scan.get("email") or "").strip()
+    enrich = req.enrichment_summary.strip() or (f"Live site HTTP {scan.get('http_status')}: {scan.get('page_title') or dom}" if scan else "")
     now_s = db_store.utc_now_str()
     tok = uuid.uuid4().hex[:12]
     track = "sales" if req.team_track == "sales" else "accelerator"
-    mem = json.dumps([{"at": now_s, "agent": "Manual Entry + Enricher", "note": f"Added manually & passed HubSpot dedupe check. {live_enrich}"}])
+    timeline = json.dumps([{"at": now_s, "actor": "Manual Entry", "note": f"Added directly & checked against HubSpot duplicates."}])
 
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        camp = conn.execute("SELECT id FROM campaigns WHERE team_track = ? ORDER BY id LIMIT 1", (track,)).fetchone()
-        cur = conn.execute(
+        camp = db.query_one("SELECT id FROM campaigns WHERE team_track = ? ORDER BY id LIMIT 1", (track,))
+        pid = db.insert(
             """
             INSERT INTO prospects (
-                campaign_id, company_name, domain, contact_name, contact_role, email,
-                linkedin_url, location, sector, team_track, icp_score, enrichment_summary,
-                episodic_memory_json, pipeline_stage, assigned_owner, hubspot_sync_status,
-                booking_token, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Qualified & Enriched', ?, 'Deduped (New to HubSpot)', ?, ?, ?)
+                source_system, campaign_id, company_name, domain, website_url, form_url,
+                contact_name, contact_role, email, linkedin_url, location, sector,
+                team_track, fit_score, portal_qualification_status, listing_method,
+                enrichment_summary, notes_timeline_json, pipeline_stage, assigned_owner,
+                hubspot_sync_status, booking_token, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
-                camp["id"] if camp else None,
-                req.company_name.strip(),
-                dom,
-                req.contact_name.strip(),
-                req.contact_role.strip(),
-                req.email.strip(),
-                req.linkedin_url.strip(),
-                req.location.strip(),
-                req.sector.strip(),
-                track,
-                req.icp_score,
-                live_enrich,
-                mem,
-                req.assigned_owner.strip(),
-                tok,
-                now_s,
-                now_s,
+                "manual", camp["id"] if camp else None, req.company_name.strip(), dom, website_url, website_url,
+                req.contact_name.strip(), req.contact_role.strip(), real_email, req.linkedin_url.strip(),
+                req.location.strip(), req.sector.strip(), track, req.fit_score, "Qualified", req.listing_method.strip(),
+                enrich, timeline, "Contact Verified" if real_email else "Qualified", req.assigned_owner.strip(),
+                "Not Synced", tok, now_s, now_s,
             ),
         )
-        pid = cur.lastrowid
-        created = dict(conn.execute("SELECT * FROM prospects WHERE id = ?", (pid,)).fetchone())
-        conn.commit()
+        created = db.query_one("SELECT * FROM prospects WHERE id = ?", (pid,))
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
-    db_store.log_agent_activity("Prospector Agent", "manual_add", f"Added & enriched {created['company_name']} (HubSpot deduped).", prospect_id=pid)
-    db_store.sync_snapshot_to_postgres()
+    db_store.log_activity("Manual Entry", "manual_add", f"Added {created['company_name']} ({dom}).", prospect_id=pid)
     return {"status": "success", "prospect": created}
+
+
+@app.post("/api/prospects/import-csv")
+def import_prospects_csv(req: CsvImportRequest):
+    reader = csv.DictReader(io.StringIO(req.csv_text.strip()))
+    added = 0
+    skipped = 0
+    now_s = db_store.utc_now_str()
+    track = "sales" if req.team_track == "sales" else "accelerator"
+    db = db_store.get_db()
+    try:
+        camp = db.query_one("SELECT id FROM campaigns WHERE team_track = ? ORDER BY id LIMIT 1", (track,))
+        camp_id = camp["id"] if camp else None
+        for row in reader:
+            norm = {str(k).strip().lower(): str(v or "").strip() for k, v in row.items()}
+            comp = norm.get("company") or norm.get("company_name") or norm.get("name") or ""
+            dom = re.sub(r"^https?://", "", (norm.get("domain") or norm.get("website") or "")).replace("www.", "").split("/")[0]
+            email = norm.get("email") or ""
+            if not dom and "@" in email:
+                dom = email.split("@")[-1].lower()
+            if not comp or not dom:
+                skipped += 1
+                continue
+            dup = hubspot_connector.check_duplicate_in_hubspot(email, dom)
+            if dup.get("duplicate"):
+                skipped += 1
+                continue
+            tok = uuid.uuid4().hex[:12]
+            db.insert(
+                """
+                INSERT INTO prospects (
+                    source_system, campaign_id, company_name, domain, website_url, form_url,
+                    contact_name, contact_role, email, sector, team_track, fit_score,
+                    portal_qualification_status, listing_method, pipeline_stage, assigned_owner,
+                    hubspot_sync_status, booking_token, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    "csv_import", camp_id, comp, dom, f"https://{dom}", f"https://{dom}",
+                    norm.get("contact") or norm.get("contact_name") or "", norm.get("role") or "Decision Maker",
+                    email, norm.get("sector") or "B2B", track, 82, "Qualified", "Email enquiry",
+                    "Contact Verified" if email else "Qualified", norm.get("owner") or req.assigned_owner,
+                    "Not Synced", tok, now_s, now_s,
+                ),
+            )
+            added += 1
+        db.commit()
+    finally:
+        db.close()
+    db_store.log_activity("CSV Import", "csv_import", f"Imported {added} CSV prospects (skipped {skipped} duplicates/incomplete rows).")
+    return {"added": added, "skipped": skipped}
 
 
 @app.post("/api/prospects/bulk-action")
 def bulk_prospect_action(req: BulkProspectActionRequest):
     if not req.prospect_ids:
-        raise HTTPException(status_code=400, detail="Select at least one prospect.")
+        raise HTTPException(status_code=400, detail="Select at least one organization.")
     results = []
     for pid in req.prospect_ids:
         if req.action == "generate_sequences":
-            seqs = sales_agents.run_outreach_writer_agent(pid, ["email", "linkedin", "whatsapp"])
+            seqs = sales_agents.generate_outreach_sequence(pid, ["email", "linkedin"])
             results.append({"prospect_id": pid, "generated": len(seqs)})
+        elif req.action == "scan_contacts":
+            results.append(sales_agents.enrich_prospect_contact(pid))
         elif req.action == "sync_hubspot":
-            conn = db_store.get_db()
+            db = db_store.get_db()
             try:
-                p = conn.execute("SELECT * FROM prospects WHERE id = ?", (pid,)).fetchone()
+                p = db.query_one("SELECT * FROM prospects WHERE id = ?", (pid,))
             finally:
-                conn.close()
+                db.close()
             if p:
-                results.append(hubspot_connector.sync_prospect_to_hubspot(dict(p)))
+                results.append(hubspot_connector.sync_prospect_to_hubspot(p))
         elif req.action in ("pause", "resume"):
-            conn = db_store.get_db()
+            db = db_store.get_db()
             try:
-                conn.execute(
+                db.execute(
                     "UPDATE prospects SET outreach_paused = ?, pause_reason = ?, updated_at = ? WHERE id = ?",
-                    (1 if req.action == "pause" else 0, "Manually paused" if req.action == "pause" else "", db_store.utc_now_str(), pid),
+                    (1 if req.action == "pause" else 0, "Paused by team" if req.action == "pause" else "", db_store.utc_now_str(), pid),
                 )
-                conn.commit()
+                db.commit()
             finally:
-                conn.close()
+                db.close()
             results.append({"prospect_id": pid, "action": req.action})
-    db_store.sync_snapshot_to_postgres()
-    return {"status": "success", "processed": len(results), "results": results}
+    return {"status": "success", "processed": len(results)}
 
 
 @app.get("/api/outbox")
-def list_outbox(status: str = Query("all")):
-    conn = db_store.get_db()
+def list_outbox(status: str = Query("all"), channel: str = Query("all"), search: str = Query("")):
+    db = db_store.get_db()
     try:
-        q = """
-            SELECT s.*, p.company_name, p.contact_name, p.contact_role, p.email, p.sector, p.team_track, p.outreach_paused, p.booking_token
+        rows = db.query_all(
+            """
+            SELECT s.*, p.company_name, p.contact_name, p.email, p.form_url, p.website_url,
+                   p.sector, p.team_track, p.outreach_paused, p.booking_token
             FROM outreach_sequences s
             JOIN prospects p ON p.id = s.prospect_id
-        """
-        params: List[Any] = []
-        if status and status != "all":
-            q += " WHERE s.status = ?"
-            params.append(status)
-        q += " ORDER BY CASE s.status WHEN 'draft_pending_approval' THEN 0 WHEN 'scheduled_followup' THEN 1 WHEN 'sent' THEN 2 ELSE 3 END, s.step_number ASC, s.id DESC"
-        rows = [dict(r) for r in conn.execute(q, params).fetchall()]
+            ORDER BY CASE s.status WHEN 'draft_pending_approval' THEN 0 WHEN 'scheduled_followup' THEN 1 WHEN 'sent' THEN 2 ELSE 3 END, s.step_number ASC, s.id DESC
+            """
+        )
     finally:
-        conn.close()
-    return {"total": len(rows), "sequences": rows}
+        db.close()
+
+    q_low = search.strip().lower()
+    out = []
+    for r in rows:
+        if status != "all" and r.get("status") != status:
+            continue
+        if channel != "all" and r.get("channel") != channel:
+            continue
+        if q_low:
+            hay = f"{r.get('company_name','')} {r.get('email','')} {r.get('subject','')} {r.get('body','')}".lower()
+            if q_low not in hay:
+                continue
+        out.append(r)
+    return {"total": len(out), "sequences": out}
 
 
 @app.post("/api/outbox/generate")
 def generate_outbox(req: GenerateOutboxRequest):
-    seqs = sales_agents.run_outreach_writer_agent(req.prospect_id, req.channels)
+    seqs = sales_agents.generate_outreach_sequence(req.prospect_id, req.channels)
     return {"status": "success", "created_count": len(seqs), "sequences": seqs}
 
 
 @app.post("/api/outbox/update")
 def update_outbox_draft(req: UpdateSequenceRequest):
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        row = conn.execute("SELECT * FROM outreach_sequences WHERE id = ?", (req.sequence_id,)).fetchone()
+        row = db.query_one("SELECT * FROM outreach_sequences WHERE id = ?", (req.sequence_id,))
         if not row:
             raise HTTPException(status_code=404, detail="Sequence not found.")
         subj = row["subject"] if req.subject is None else req.subject.strip()
         body = row["body"] if req.body is None else req.body.strip()
-        conn.execute("UPDATE outreach_sequences SET subject = ?, body = ? WHERE id = ?", (subj, body, req.sequence_id))
-        conn.commit()
+        db.execute("UPDATE outreach_sequences SET subject = ?, body = ? WHERE id = ?", (subj, body, req.sequence_id))
+        db.commit()
     finally:
-        conn.close()
-    db_store.sync_snapshot_to_postgres()
+        db.close()
     return {"status": "success"}
 
 
 @app.post("/api/outbox/approve-send")
 def approve_and_send(req: ApproveSequenceRequest):
     if not req.sequence_ids:
-        raise HTTPException(status_code=400, detail="No sequence IDs selected.")
-    sent = []
-    errors = []
+        raise HTTPException(status_code=400, detail="Select at least one step.")
+    sent, errors = [], []
     for sid in req.sequence_ids:
         try:
             sent.append(sales_agents.approve_and_send_sequence(sid))
@@ -411,134 +609,146 @@ def approve_and_send(req: ApproveSequenceRequest):
 
 
 @app.get("/api/inbox")
-def list_inbox():
-    conn = db_store.get_db()
+def list_inbox(search: str = Query(""), intent: str = Query("all"), channel: str = Query("all")):
+    db = db_store.get_db()
     try:
-        rows = [
-            dict(r)
-            for r in conn.execute(
-                """
-                SELECT m.*, p.company_name, p.contact_name, p.email, p.team_track, p.pipeline_stage, p.booking_token, p.assigned_owner
-                FROM conversation_messages m
-                JOIN prospects p ON p.id = m.prospect_id
-                ORDER BY m.id DESC
-                """
-            ).fetchall()
-        ]
+        rows = db.query_all(
+            """
+            SELECT m.*, p.company_name, p.contact_name, p.email, p.team_track, p.pipeline_stage, p.booking_token, p.assigned_owner
+            FROM conversation_messages m
+            JOIN prospects p ON p.id = m.prospect_id
+            ORDER BY m.id DESC
+            """
+        )
     finally:
-        conn.close()
-    return {"total": len(rows), "messages": rows}
+        db.close()
+
+    q_low = search.strip().lower()
+    out = []
+    for r in rows:
+        if intent != "all" and (r.get("reply_intent") or "") != intent:
+            continue
+        if channel != "all" and r.get("channel") != channel:
+            continue
+        if q_low:
+            hay = f"{r.get('company_name','')} {r.get('sender_label','')} {r.get('subject','')} {r.get('body','')}".lower()
+            if q_low not in hay:
+                continue
+        out.append(r)
+    return {"total": len(out), "messages": out}
 
 
-@app.post("/api/inbox/simulate-reply")
-def simulate_or_ingest_reply(req: SimulateReplyRequest):
-    return sales_agents.run_reply_triage_agent(req.prospect_id, req.channel, req.reply_text, req.subject)
+@app.post("/api/inbox/log-reply")
+def log_reply(req: LogReplyRequest):
+    return sales_agents.log_and_triage_reply(req.prospect_id, req.channel, req.reply_text, req.subject)
 
 
 @app.post("/api/inbox/send-reply")
-def send_triage_reply(req: SendReplyRequest):
-    conn = db_store.get_db()
+def send_reply(req: SendReplyRequest):
+    db = db_store.get_db()
     try:
-        msg = conn.execute("SELECT * FROM conversation_messages WHERE id = ?", (req.message_id,)).fetchone()
+        msg = db.query_one("SELECT * FROM conversation_messages WHERE id = ?", (req.message_id,))
         if not msg:
-            raise HTTPException(status_code=404, detail="Conversation message not found.")
-        prospect = dict(conn.execute("SELECT * FROM prospects WHERE id = ?", (msg["prospect_id"],)).fetchone())
+            raise HTTPException(status_code=404, detail="Conversation not found.")
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (msg["prospect_id"],))
     finally:
-        conn.close()
+        db.close()
 
     dispatch_res = tools_connector.dispatch_outbound_message(prospect, msg["channel"], f"Re: {msg['subject']}", req.reply_text)
     now_s = db_store.utc_now_str()
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        conn.execute("UPDATE conversation_messages SET status = 'replied' WHERE id = ?", (req.message_id,))
-        conn.execute(
-            "INSERT INTO conversation_messages (prospect_id, direction, channel, sender_label, subject, body, ai_intent, status, created_at) VALUES (?, 'outbound', ?, ?, ?, ?, 'triage_reply', 'sent', ?)",
-            (prospect["id"], msg["channel"], prospect["assigned_owner"], f"Re: {msg['subject']}", req.reply_text, now_s),
+        db.execute("UPDATE conversation_messages SET status = 'replied' WHERE id = ?", (req.message_id,))
+        db.execute(
+            "INSERT INTO conversation_messages (prospect_id, direction, channel, sender_label, subject, body, reply_intent, status, created_at) VALUES (?, 'outbound', ?, ?, ?, ?, 'team_reply', 'sent', ?)",
+            (prospect["id"], msg["channel"], prospect["assigned_owner"] or "Eupnea Team", f"Re: {msg['subject']}", req.reply_text, now_s),
         )
-        conn.commit()
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
     hubspot_connector.sync_prospect_to_hubspot(prospect)
-    db_store.log_agent_activity("Reply Triage Agent", "send_reply", f"Sent AI-assisted reply to {prospect['company_name']} via {msg['channel']}.", prospect_id=prospect["id"])
-    db_store.sync_snapshot_to_postgres()
+    db_store.log_activity("Inbox Reply", "send_reply", f"Sent reply to {prospect['company_name']} via {msg['channel']}.", prospect_id=prospect["id"])
     return {"status": "success", "dispatch": dispatch_res}
 
 
 @app.get("/api/meetings")
-def list_meetings():
-    conn = db_store.get_db()
+def list_meetings(search: str = Query(""), host_owner: str = Query("all")):
+    db = db_store.get_db()
     try:
-        rows = [dict(r) for r in conn.execute("SELECT * FROM meetings ORDER BY slot_start ASC, id DESC").fetchall()]
-        prospects = [dict(r) for r in conn.execute("SELECT id, company_name, contact_name, email, assigned_owner, booking_token, pipeline_stage FROM prospects ORDER BY icp_score DESC").fetchall()]
+        rows = db.query_all("SELECT * FROM meetings ORDER BY slot_start ASC, id DESC")
+        prospects = db.query_all("SELECT id, company_name, contact_name, email, assigned_owner, booking_token, pipeline_stage FROM prospects ORDER BY fit_score DESC LIMIT 100")
     finally:
-        conn.close()
+        db.close()
+
+    q_low = search.strip().lower()
+    out = []
+    for m in rows:
+        if host_owner != "all" and m.get("host_owner") != host_owner:
+            continue
+        if q_low and q_low not in f"{m.get('company_name','')} {m.get('prospect_name','')} {m.get('host_owner','')}".lower():
+            continue
+        out.append(m)
+
     slots = tools_connector.generate_uk_booking_slots()
-    return {"meetings": rows, "slots": slots, "prospects": prospects}
+    return {"meetings": out, "slots": slots, "prospects": prospects}
 
 
 @app.post("/api/meetings/book")
-def book_meeting(req: BookMeetingRequest):
-    return sales_agents.run_meeting_booker_agent(req.prospect_id, req.slot_start, req.host_owner, req.notes)
+def book_meeting_endpoint(req: BookMeetingRequest):
+    return sales_agents.book_meeting(req.prospect_id, req.slot_start, req.host_owner, req.notes)
 
 
-@app.post("/api/agents/run-cycle")
-def run_agent_cycle(team_track: str = Query("all")):
-    return sales_agents.run_full_autonomous_cycle(team_track)
+@app.post("/api/sync/daily-run")
+def daily_sync_run(team_track: str = Query("all")):
+    return sales_agents.run_daily_sync_and_queue(team_track)
 
 
 @app.get("/api/hubspot/status")
 def get_hubspot_status():
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        synced_rows = [
-            dict(r)
-            for r in conn.execute(
-                "SELECT id, company_name, contact_name, email, team_track, pipeline_stage, hubspot_contact_id, hubspot_deal_id, hubspot_sync_status, hubspot_last_synced_at FROM prospects ORDER BY updated_at DESC"
-            ).fetchall()
-        ]
+        records = db.query_all(
+            "SELECT id, company_name, contact_name, email, team_track, pipeline_stage, hubspot_contact_id, hubspot_deal_id, hubspot_sync_status, hubspot_last_synced_at FROM prospects ORDER BY updated_at DESC LIMIT 100"
+        )
     finally:
-        conn.close()
-    return {"connection": hubspot_connector.test_hubspot_connection(), "records": synced_rows}
+        db.close()
+    return {"connection": hubspot_connector.test_hubspot_connection(), "records": records}
 
 
 @app.post("/api/hubspot/sync-all")
 def sync_all_hubspot():
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        prospects = [dict(r) for r in conn.execute("SELECT * FROM prospects").fetchall()]
+        prospects = db.query_all("SELECT * FROM prospects LIMIT 100")
     finally:
-        conn.close()
+        db.close()
     results = [hubspot_connector.sync_prospect_to_hubspot(p) for p in prospects]
-    db_store.sync_snapshot_to_postgres()
     return {"status": "success", "synced_count": len(results)}
 
 
 @app.get("/api/integrations")
 def list_integrations():
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        rows = []
-        for r in conn.execute("SELECT key, label, category, provider_name, status, endpoint_url, secret_masked, settings_json, last_tested_at, updated_at FROM integrations_config ORDER BY key").fetchall():
-            d = dict(r)
-            try:
-                d["settings"] = json.loads(d.get("settings_json") or "{}")
-            except Exception:
-                d["settings"] = {}
-            rows.append(d)
+        rows = db.query_all("SELECT key, label, category, provider_name, status, endpoint_url, secret_masked, settings_json, last_tested_at, updated_at FROM integrations_config ORDER BY key")
     finally:
-        conn.close()
+        db.close()
+    for d in rows:
+        try:
+            d["settings"] = json.loads(d.get("settings_json") or "{}")
+        except Exception:
+            d["settings"] = {}
     return {"integrations": rows}
 
 
 @app.post("/api/integrations/save")
 def save_integration(req: SaveIntegrationRequest):
-    conn = db_store.get_db()
+    db = db_store.get_db()
     try:
-        row = conn.execute("SELECT * FROM integrations_config WHERE key = ?", (req.key,)).fetchone()
-        if not row:
+        curr = db.query_one("SELECT * FROM integrations_config WHERE key = ?", (req.key,))
+        if not curr:
             raise HTTPException(status_code=404, detail="Integration key not found.")
-        curr = dict(row)
         prov = curr["provider_name"] if req.provider_name is None else req.provider_name.strip()
         ep = curr["endpoint_url"] if req.endpoint_url is None else req.endpoint_url.strip()
         sec_val = curr["secret_value"]
@@ -551,7 +761,7 @@ def save_integration(req: SaveIntegrationRequest):
             settings.update(req.settings)
         new_status = "configured" if sec_val else curr["status"]
         now_s = db_store.utc_now_str()
-        conn.execute(
+        db.execute(
             """
             UPDATE integrations_config
             SET provider_name = ?, endpoint_url = ?, secret_value = ?, secret_masked = ?,
@@ -560,20 +770,19 @@ def save_integration(req: SaveIntegrationRequest):
             """,
             (prov, ep, sec_val, sec_mask, json.dumps(settings), new_status, now_s, now_s, req.key),
         )
-        conn.commit()
+        db.commit()
     finally:
-        conn.close()
+        db.close()
 
     if req.key == "hubspot":
         test_res = hubspot_connector.test_hubspot_connection()
-        conn = db_store.get_db()
+        db = db_store.get_db()
         try:
-            conn.execute(
+            db.execute(
                 "UPDATE integrations_config SET status = ? WHERE key = 'hubspot'",
-                ("connected_live" if test_res.get("connected") else ("sandbox_ready" if test_res.get("mode") == "sandbox_preview" else "auth_error"),),
+                ("connected_live" if test_res.get("connected") else ("ready_to_connect" if test_res.get("mode") == "awaiting_token" else "auth_error"),),
             )
-            conn.commit()
+            db.commit()
         finally:
-            conn.close()
-    db_store.sync_snapshot_to_postgres()
+            db.close()
     return {"status": "success"}
