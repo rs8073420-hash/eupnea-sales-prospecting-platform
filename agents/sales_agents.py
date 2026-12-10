@@ -88,9 +88,14 @@ def enrich_prospect_contact(prospect_id: int) -> Dict[str, Any]:
     scan = eupnea_sync.scan_live_website_contact(row.get("website_url") or "", row.get("form_url") or "")
     now_s = db_store.utc_now_str()
     new_email = (row.get("email") or "").strip() or (scan.get("email") or "").strip()
-    summary_add = f"Live site scan HTTP {scan.get('http_status')}: {scan.get('page_title') or row['domain']}."
-    if scan.get("email"):
-        summary_add += f" Found public contact: {scan['email']}."
+    new_li = (row.get("linkedin_url") or "").strip() or (scan.get("linkedin_url") or "").strip()
+    extra_emails = scan.get("emails_found") or []
+    desc = scan.get("meta_description") or ""
+    summary_add = f"Live site HTTP {scan.get('http_status')}: {scan.get('page_title') or row['domain']}."
+    if desc:
+        summary_add += f" {desc}"
+    if extra_emails:
+        summary_add += f" Found public email(s): {', '.join(extra_emails[:3])}."
     else:
         summary_add += f" No direct public email found — use submission form ({row.get('form_url') or row.get('website_url')})."
 
@@ -98,12 +103,12 @@ def enrich_prospect_contact(prospect_id: int) -> Dict[str, Any]:
     if new_email and new_stage in ("New Synced", "Qualified"):
         new_stage = "Contact Verified"
 
-    merged_summary = (f"{summary_add} {row.get('enrichment_summary') or ''}").strip()[:650]
+    merged_summary = (f"{summary_add} {row.get('enrichment_summary') or ''}").strip()[:800]
     db = db_store.get_db()
     try:
         db.execute(
-            "UPDATE prospects SET email = ?, enrichment_summary = ?, pipeline_stage = ?, updated_at = ? WHERE id = ?",
-            (new_email, merged_summary, new_stage, now_s, prospect_id),
+            "UPDATE prospects SET email = ?, linkedin_url = ?, enrichment_summary = ?, pipeline_stage = ?, updated_at = ? WHERE id = ?",
+            (new_email, new_li, merged_summary, new_stage, now_s, prospect_id),
         )
         db.commit()
         updated = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
@@ -111,8 +116,47 @@ def enrich_prospect_contact(prospect_id: int) -> Dict[str, Any]:
         db.close()
 
     _append_timeline(prospect_id, "Website Contact Scanner", summary_add)
-    db_store.log_activity("Contact Scanner", "website_scan", f"{row['company_name']}: {summary_add}", prospect_id=prospect_id)
+    db_store.log_activity("Contact Scanner", "website_scan", f"{row['company_name']}: {summary_add[:160]}", prospect_id=prospect_id)
     return {"scan": scan, "prospect": updated}
+
+
+def update_prospect_details(prospect_id: int, fields: Dict[str, Any]) -> Dict[str, Any]:
+    """Updates prospect contact, assignment, stage, and notes cleanly and appends timeline audit."""
+    allowed = (
+        "contact_name", "contact_role", "email", "phone", "linkedin_url",
+        "assigned_owner", "team_track", "pipeline_stage", "enrichment_summary",
+        "listing_method", "outreach_paused", "pause_reason",
+    )
+    db = db_store.get_db()
+    try:
+        curr = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        if not curr:
+            raise ValueError("Prospect not found")
+        sets = []
+        vals = []
+        changed_labels = []
+        for k in allowed:
+            if k in fields and fields[k] is not None:
+                v = int(bool(fields[k])) if k == "outreach_paused" else str(fields[k]).strip()
+                if v != curr.get(k):
+                    sets.append(f"{k} = ?")
+                    vals.append(v)
+                    changed_labels.append(k)
+        if not sets:
+            return curr
+        now_s = db_store.utc_now_str()
+        sets.append("updated_at = ?")
+        vals.append(now_s)
+        vals.append(prospect_id)
+        db.execute(f"UPDATE prospects SET {', '.join(sets)} WHERE id = ?", vals)
+        db.commit()
+        updated = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+    finally:
+        db.close()
+
+    _append_timeline(prospect_id, "Team Edit", f"Updated {', '.join(changed_labels)}.")
+    db_store.log_activity("Record Updated", "prospect_edit", f"Updated {updated['company_name']}: {', '.join(changed_labels)}.", prospect_id=prospect_id)
+    return updated
 
 
 def _build_real_outreach_draft(prospect: Dict[str, Any], step_number: int, channel: str) -> DraftOutputSchema:

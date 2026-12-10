@@ -27,30 +27,44 @@ def _clean_domain(raw_domain: str, raw_url: str = "") -> str:
     return cand.split("/")[0].split("?")[0]
 
 
-def _extract_email_from_text(text: str) -> str:
+def _extract_emails_from_text(text: str) -> List[str]:
     if not text:
-        return ""
+        return []
     matches = re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text)
+    found: List[str] = []
+    seen = set()
     for m in matches:
         ml = m.lower()
-        if not any(skip in ml for skip in ("example.com", "sentry.io", "wixpress", "noreply", "no-reply", "your@")):
-            return m
-    return ""
+        if any(ml.endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".css", ".js")):
+            continue
+        if any(skip in ml for skip in ("example.com", "sentry.io", "wixpress", "noreply", "no-reply", "your@", "username@")):
+            continue
+        if ml not in seen:
+            seen.add(ml)
+            found.append(m)
+    return found
+
+
+def _extract_email_from_text(text: str) -> str:
+    emails = _extract_emails_from_text(text)
+    return emails[0] if emails else ""
 
 
 def scan_live_website_contact(website_url: str, form_url: str = "") -> Dict[str, Any]:
-    """Visits the organization's real live website to find public contact email & page title."""
+    """Visits the organization's real live website to extract public emails, title, meta summary & LinkedIn."""
     targets = [u for u in (form_url, website_url) if (u or "").strip().startswith("http")]
     if website_url and website_url.startswith("http"):
         base = website_url.rstrip("/")
-        targets.extend([f"{base}/contact", f"{base}/contact-us"])
+        targets.extend([f"{base}/contact", f"{base}/contact-us", f"{base}/about"])
 
-    found_email = ""
+    emails_found: List[str] = []
     page_title = ""
+    meta_description = ""
+    linkedin_url = ""
     checked_url = ""
     http_status = 0
 
-    for url in targets[:3]:
+    for url in targets[:4]:
         try:
             with httpx.Client(timeout=6.0, follow_redirects=True) as client:
                 r = client.get(url, headers={"User-Agent": "EupneaPartnershipsDesk/1.0"})
@@ -61,21 +75,31 @@ def scan_live_website_contact(website_url: str, form_url: str = "") -> Dict[str,
                         tm = re.search(r"<title[^>]*>(.*?)</title>", r.text, re.IGNORECASE | re.DOTALL)
                         if tm:
                             page_title = re.sub(r"\s+", " ", tm.group(1)).strip()[:140]
-                    # Prefer explicit mailto links first
-                    mailto = re.search(r'mailto:([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})', r.text, re.IGNORECASE)
-                    if mailto:
-                        found_email = mailto.group(1).strip()
-                        break
-                    txt_email = _extract_email_from_text(r.text)
-                    if txt_email:
-                        found_email = txt_email
+                    if not meta_description:
+                        mm = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']', r.text, re.IGNORECASE)
+                        if mm:
+                            meta_description = re.sub(r"\s+", " ", mm.group(1)).strip()[:240]
+                    if not linkedin_url:
+                        lm = re.search(r'https?://(?:www\.)?linkedin\.com/(?:company|in)/[A-Za-z0-9._-]+/?', r.text, re.IGNORECASE)
+                        if lm:
+                            linkedin_url = lm.group(0).strip()
+                    for mailto in re.findall(r'mailto:([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})', r.text, re.IGNORECASE):
+                        if mailto.lower() not in {x.lower() for x in emails_found}:
+                            emails_found.append(mailto.strip())
+                    for em in _extract_emails_from_text(r.text):
+                        if em.lower() not in {x.lower() for x in emails_found}:
+                            emails_found.append(em)
+                    if emails_found and linkedin_url:
                         break
         except Exception:
             continue
 
     return {
-        "email": found_email,
+        "email": emails_found[0] if emails_found else "",
+        "emails_found": emails_found[:6],
         "page_title": page_title,
+        "meta_description": meta_description,
+        "linkedin_url": linkedin_url,
         "checked_url": checked_url,
         "http_status": http_status,
     }

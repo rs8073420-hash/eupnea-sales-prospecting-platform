@@ -107,30 +107,30 @@
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-3">
-          <div class="card-surface p-4">
-            <span class="text-[11px] font-medium text-stone-500">Tracked Organizations</span>
+          <button type="button" onclick="openOverviewTarget('all_prospects')" class="card-surface p-4 text-left hover:border-zinc-900 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-stone-500">Tracked Organizations</span><span class="text-[10px] text-stone-400 group-hover:text-zinc-900">View &rarr;</span></div>
             <div id="kpi-total" class="font-editorial text-3xl text-zinc-900 mt-1">0</div>
-          </div>
-          <div class="card-surface p-4">
-            <span class="text-[11px] font-medium text-emerald-800">Portal Qualified</span>
+          </button>
+          <button type="button" onclick="openOverviewTarget('qualified')" class="card-surface p-4 text-left hover:border-emerald-800 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-emerald-800">Portal Qualified</span><span class="text-[10px] text-emerald-600 group-hover:text-emerald-900">Filter &rarr;</span></div>
             <div id="kpi-qualified" class="font-editorial text-3xl text-emerald-900 mt-1">0</div>
-          </div>
-          <div class="card-surface p-4">
-            <span class="text-[11px] font-medium text-stone-500">Verified Emails</span>
+          </button>
+          <button type="button" onclick="openOverviewTarget('has_email')" class="card-surface p-4 text-left hover:border-zinc-900 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-stone-500">Verified Emails</span><span class="text-[10px] text-stone-400 group-hover:text-zinc-900">Filter &rarr;</span></div>
             <div id="kpi-emails" class="font-editorial text-3xl text-zinc-900 mt-1">0</div>
-          </div>
-          <div class="card-surface p-4">
-            <span class="text-[11px] font-medium text-amber-800">Drafts Pending Review</span>
+          </button>
+          <button type="button" onclick="openOverviewTarget('drafts')" class="card-surface p-4 text-left hover:border-amber-700 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-amber-800">Drafts Pending Review</span><span class="text-[10px] text-amber-600 group-hover:text-amber-900">Queue &rarr;</span></div>
             <div id="kpi-pending" class="font-editorial text-3xl text-amber-800 mt-1">0</div>
-          </div>
-          <div class="card-surface p-4">
-            <span class="text-[11px] font-medium text-stone-500">Sent Touches</span>
+          </button>
+          <button type="button" onclick="openOverviewTarget('sent')" class="card-surface p-4 text-left hover:border-zinc-900 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-stone-500">Sent Touches</span><span class="text-[10px] text-stone-400 group-hover:text-zinc-900">Sent &rarr;</span></div>
             <div id="kpi-sent" class="font-editorial text-3xl text-zinc-900 mt-1">0</div>
-          </div>
-          <div class="card-surface p-4 bg-emerald-50/40 border-emerald-200">
-            <span class="text-[11px] font-medium text-emerald-900">Meetings Booked</span>
+          </button>
+          <button type="button" onclick="openOverviewTarget('meetings')" class="card-surface p-4 bg-emerald-50/40 border-emerald-200 text-left hover:border-emerald-800 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-emerald-900">Meetings Booked</span><span class="text-[10px] text-emerald-700 group-hover:text-emerald-950">View &rarr;</span></div>
             <div id="kpi-meetings" class="font-editorial text-3xl text-emerald-900 mt-1">0</div>
-          </div>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -199,6 +199,9 @@
           </button>
           <button type="button" onclick="syncFromInvestorDiscovery()" id="btn-investor-sync" class="px-3.5 py-1.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold text-zinc-800 cursor-pointer">
             + Sync Investor Network
+          </button>
+          <button type="button" onclick="bulkScanMissingEmails()" id="btn-bulk-scan" class="px-3.5 py-1.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold text-zinc-800 cursor-pointer">
+            Scan Missing Emails (8)
           </button>
         </div>
 
@@ -465,34 +468,144 @@
     </main>
   </div>
 
-  <!-- MODAL: ORGANIZATION DETAIL & RECORD TIMELINE -->
-  <div id="modal-prospect" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex items-start justify-between gap-2 border-b border-stone-200 pb-3">
-        <div>
-          <h3 id="mp-title" class="font-editorial text-2xl text-zinc-900"></h3>
-          <p id="mp-sub" class="text-xs text-stone-500 mt-0.5"></p>
-        </div>
-        <button type="button" onclick="closeModal('modal-prospect')" class="text-stone-400 hover:text-zinc-900 px-2 py-1 cursor-pointer">✕</button>
-      </div>
-      <div class="text-xs space-y-3">
-        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-stone-700 leading-relaxed" id="mp-enrich"></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <span class="text-[11px] font-semibold text-stone-500 block mb-1">Website / Application Form</span>
-            <a id="mp-form-link" href="#" target="_blank" rel="noopener" class="text-emerald-800 hover:underline font-mono-code break-all"></a>
+  <!-- SLIDE-OVER 4-TAB DEEP INSPECTOR DRAWER -->
+  <div id="modal-prospect" class="hidden fixed inset-0 z-50 bg-zinc-900/40 backdrop-blur-xs flex justify-end">
+    <div class="fixed inset-0" onclick="closeModal('modal-prospect')"></div>
+    <div class="relative z-10 bg-white max-w-3xl w-full h-full border-l border-stone-200 shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 sm:p-6 border-b border-stone-200 bg-stone-50/70 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="mp-qual-pill" class="px-2 py-0.5 rounded border text-[10px] font-semibold"></span>
+              <span id="mp-stage-pill" class="px-2 py-0.5 rounded-full bg-zinc-900 text-white font-mono-code text-[10px]"></span>
+              <span id="mp-source-pill" class="text-[11px] font-mono-code text-stone-500"></span>
+            </div>
+            <h3 id="mp-title" class="font-editorial text-2xl text-zinc-900 mt-1.5 leading-tight"></h3>
+            <div id="mp-sub" class="text-xs text-stone-500 mt-0.5"></div>
           </div>
-          <div>
-            <span class="text-[11px] font-semibold text-stone-500 block mb-1">Personal Booking Page</span>
-            <div class="flex items-center gap-2">
-              <input type="text" id="mp-book-url" readonly class="flex-1 rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 font-mono-code text-[11px]">
-              <a id="mp-book-open" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-900 text-white font-semibold">Open</a>
+          <button type="button" onclick="closeModal('modal-prospect')" class="text-stone-400 hover:text-zinc-900 px-2.5 py-1 rounded-lg hover:bg-stone-200/60 text-sm cursor-pointer">✕</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" onclick="switchDrawerTab('profile')" class="drawer-tab px-3 py-1.5 rounded-lg font-semibold bg-zinc-900 text-white cursor-pointer" data-tab="profile">1. Profile &amp; Contact</button>
+            <button type="button" onclick="switchDrawerTab('sequences')" class="drawer-tab px-3 py-1.5 rounded-lg font-semibold bg-white border border-stone-300 text-stone-700 cursor-pointer" data-tab="sequences">2. Outreach Drafts (<span id="dt-seq-cnt">0</span>)</button>
+            <button type="button" onclick="switchDrawerTab('messages')" class="drawer-tab px-3 py-1.5 rounded-lg font-semibold bg-white border border-stone-300 text-stone-700 cursor-pointer" data-tab="messages">3. Conversations (<span id="dt-msg-cnt">0</span>)</button>
+            <button type="button" onclick="switchDrawerTab('meetings')" class="drawer-tab px-3 py-1.5 rounded-lg font-semibold bg-white border border-stone-300 text-stone-700 cursor-pointer" data-tab="meetings">4. Meetings &amp; Timeline</button>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" onclick="scanInsideDrawer()" id="mp-scan-btn" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 font-semibold text-zinc-800 cursor-pointer">Scan Website Email</button>
+            <a id="mp-book-open" href="#" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white font-semibold">Booking Link &nearr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 text-xs space-y-5">
+        <!-- TAB 1: PROFILE & EDITABLE CRM -->
+        <div id="dtab-profile" class="drawer-panel space-y-4">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-semibold text-zinc-900">Portal Context &amp; Links</span>
+              <span id="mp-hs-status" class="font-mono-code text-[11px] text-emerald-800"></span>
+            </div>
+            <p id="mp-enrich" class="text-stone-700 leading-relaxed"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-stone-200">
+              <div><span class="text-stone-500 block text-[10px]">Website / Portal Form</span><a id="mp-form-link" href="#" target="_blank" rel="noopener" class="text-emerald-800 hover:underline font-mono-code break-all"></a></div>
+              <div><span class="text-stone-500 block text-[10px]">Prospect Scheduling URL</span><input type="text" id="mp-book-url" readonly class="w-full mt-0.5 rounded border border-stone-300 bg-white px-2 py-1 font-mono-code text-[11px]"></div>
+            </div>
+            <div id="mp-seed-box" class="hidden pt-2 border-t border-stone-200">
+              <span class="text-stone-500 block text-[10px] mb-0.5">Synced Portal Pitch / Rationale</span>
+              <p id="mp-seed-text" class="text-stone-700 italic"></p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="font-semibold text-sm text-zinc-900">Edit Contact, Assignment &amp; Stage</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[11px] text-stone-500 mb-1">Contact Name</label><input type="text" id="ed-contact-name" class="w-full rounded-xl border border-stone-300 px-3 py-2"></div>
+              <div><label class="block text-[11px] text-stone-500 mb-1">Role / Title</label><input type="text" id="ed-contact-role" class="w-full rounded-xl border border-stone-300 px-3 py-2"></div>
+              <div><label class="block text-[11px] text-stone-500 mb-1">Direct Contact Email</label><input type="email" id="ed-email" class="w-full rounded-xl border border-stone-300 px-3 py-2 font-mono-code"></div>
+              <div><label class="block text-[11px] text-stone-500 mb-1">Phone</label><input type="text" id="ed-phone" class="w-full rounded-xl border border-stone-300 px-3 py-2"></div>
+              <div><label class="block text-[11px] text-stone-500 mb-1">LinkedIn URL</label><input type="text" id="ed-linkedin" class="w-full rounded-xl border border-stone-300 px-3 py-2"></div>
+              <div><label class="block text-[11px] text-stone-500 mb-1">Assigned Owner</label><input type="text" id="ed-owner" class="w-full rounded-xl border border-stone-300 px-3 py-2"></div>
+              <div>
+                <label class="block text-[11px] text-stone-500 mb-1">Team Track</label>
+                <select id="ed-track" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-white">
+                  <option value="accelerator">Accelerator Partnerships</option>
+                  <option value="sales">Commercial Sales</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-stone-500 mb-1">Pipeline Stage</label>
+                <select id="ed-stage" class="w-full rounded-xl border border-stone-300 px-3 py-2 bg-white">
+                  <option value="New Synced">New Synced</option>
+                  <option value="Qualified">Qualified</option>
+                  <option value="Contact Verified">Contact Verified</option>
+                  <option value="Outreach Drafted">Outreach Drafted</option>
+                  <option value="Outreach Active">Outreach Active</option>
+                  <option value="Replied">Replied</option>
+                  <option value="Meeting Booked">Meeting Booked</option>
+                  <option value="Opted Out">Opted Out</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-500 mb-1">Notes &amp; Qualification Summary</label>
+              <textarea id="ed-summary" rows="3" class="w-full rounded-xl border border-stone-300 px-3 py-2"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="syncSingleHubSpotFromDrawer()" class="px-3.5 py-2 rounded-xl border border-orange-300 bg-orange-50 text-orange-900 font-semibold cursor-pointer">Sync to HubSpot</button>
+              <button type="button" onclick="saveProspectEdits()" class="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold cursor-pointer">Save Changes</button>
             </div>
           </div>
         </div>
-        <div>
-          <span class="text-[11px] font-semibold text-stone-500 block mb-1">Record Timeline &amp; Notes</span>
-          <div id="mp-memory" class="space-y-1.5"></div>
+
+        <!-- TAB 2: SEQUENCES & INLINE EDIT -->
+        <div id="dtab-sequences" class="drawer-panel hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm text-zinc-900">Outreach Drafts &amp; Dispatched Steps</span>
+            <button type="button" onclick="generateInsideDrawer()" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-semibold cursor-pointer">+ Draft Multi-Step Sequence</button>
+          </div>
+          <div id="drawer-seq-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 3: CONVERSATIONS -->
+        <div id="dtab-messages" class="drawer-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+            <div class="font-semibold text-zinc-900">Log Inbound Reply from Organization</div>
+            <div class="flex gap-2">
+              <select id="d-reply-ch" class="rounded-lg border border-stone-300 px-2.5 py-1.5 bg-white">
+                <option value="email">Email</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+              <input type="text" id="d-reply-txt" placeholder="Paste prospect reply here (e.g. Yes, let's speak next week)..." class="flex-1 rounded-lg border border-stone-300 px-3 py-1.5 bg-white">
+              <button type="button" onclick="logReplyInsideDrawer()" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 text-white font-semibold cursor-pointer">Save Reply</button>
+            </div>
+          </div>
+          <div id="drawer-msg-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 4: MEETINGS & TIMELINE -->
+        <div id="dtab-meetings" class="drawer-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-2.5">
+            <div class="font-semibold text-zinc-900">Quick Book Discovery Call</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="d-book-slot" class="rounded-lg border border-stone-300 px-2.5 py-1.5 bg-white"></select>
+              <input type="text" id="d-book-host" placeholder="Host advisor" class="rounded-lg border border-stone-300 px-2.5 py-1.5 bg-white">
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="d-book-notes" placeholder="Meeting agenda / handoff notes..." class="flex-1 rounded-lg border border-stone-300 px-2.5 py-1.5 bg-white">
+              <button type="button" onclick="bookMeetingInsideDrawer()" class="px-4 py-1.5 rounded-lg bg-emerald-900 text-white font-semibold cursor-pointer">Confirm Call</button>
+            </div>
+          </div>
+          <div id="drawer-mtg-list" class="space-y-3"></div>
+          <div>
+            <span class="text-[11px] font-semibold text-stone-500 block mb-1.5">Record Activity Timeline</span>
+            <div id="mp-memory" class="space-y-1.5"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -592,7 +705,40 @@
     let outboxStatusFilter = 'all';
     let cachedProspects = [];
     let cachedIntegrations = [];
+    let activeDrawerData = null;
+    let activeDrawerTab = 'profile';
     let searchTimer = null;
+
+    function openOverviewTarget(target) {
+      if (target === 'all_prospects') {
+        resetProspectFilters();
+        switchRoom('prospecting');
+      } else if (target === 'qualified') {
+        resetProspectFilters();
+        prospectQualFilter = 'Qualified';
+        switchRoom('prospecting');
+      } else if (target === 'has_email') {
+        resetProspectFilters();
+        document.getElementById('filter-contact-ready').value = 'has_email';
+        switchRoom('prospecting');
+      } else if (target === 'drafts') {
+        outboxStatusFilter = 'draft_pending_approval';
+        switchRoom('outbox');
+        setOutboxFilter('draft_pending_approval');
+      } else if (target === 'sent') {
+        outboxStatusFilter = 'sent';
+        switchRoom('outbox');
+        setOutboxFilter('sent');
+      } else if (target === 'meetings') {
+        switchRoom('meetings');
+      }
+    }
+
+    function openStageFromOverview(stName) {
+      resetProspectFilters();
+      document.getElementById('filter-stage').value = stName;
+      switchRoom('prospecting');
+    }
 
     function escapeHtml(s) {
       return String(s == null ? '' : s)
@@ -713,27 +859,30 @@
         const cnt = sc[stName] || 0;
         const pct = Math.round((cnt / totalP) * 100);
         return `
-          <div>
+          <button type="button" onclick="openStageFromOverview('${escapeHtml(stName)}')" class="w-full text-left group cursor-pointer block rounded-lg p-1.5 -mx-1.5 hover:bg-stone-50 transition-colors">
             <div class="flex justify-between text-xs mb-1">
-              <span class="font-medium text-zinc-800">${escapeHtml(stName)}</span>
+              <span class="font-medium text-zinc-800 group-hover:underline">${escapeHtml(stName)}</span>
               <span class="font-mono-code text-stone-600">${cnt} (${pct}%)</span>
             </div>
             <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
               <div class="h-full bg-emerald-900 rounded-full" style="width:${pct}%"></div>
             </div>
-          </div>
+          </button>
         `;
       }).join('');
 
-      document.getElementById('activity-feed').innerHTML = (d.activity_logs || []).map(l => `
-        <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-          <div class="flex items-center justify-between text-[10px] font-mono-code text-stone-500">
-            <span class="font-semibold text-zinc-900">${escapeHtml(l.actor_name)}</span>
-            <span>${escapeHtml((l.created_at || '').slice(5, 19))}</span>
+      document.getElementById('activity-feed').innerHTML = (d.activity_logs || []).map(l => {
+        const clickable = Number(l.prospect_id || 0) > 0;
+        return `
+          <div ${clickable ? `onclick="openProspectDetail(${l.prospect_id})"` : ''} class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 ${clickable ? 'hover:border-zinc-900 cursor-pointer' : ''}">
+            <div class="flex items-center justify-between text-[10px] font-mono-code text-stone-500">
+              <span class="font-semibold text-zinc-900">${escapeHtml(l.actor_name)}</span>
+              <span>${escapeHtml((l.created_at || '').slice(5, 19))}</span>
+            </div>
+            <p class="text-stone-700 mt-0.5 leading-snug">${escapeHtml(l.summary)}</p>
           </div>
-          <p class="text-stone-700 mt-0.5 leading-snug">${escapeHtml(l.summary)}</p>
-        </div>
-      `).join('') || '<p class="text-xs text-stone-500">No activity recorded yet.</p>';
+        `;
+      }).join('') || '<p class="text-xs text-stone-500">No activity recorded yet.</p>';
     }
 
     function setQualFilter(qVal) {
@@ -978,25 +1127,287 @@
       loadOverview();
     }
 
-    function openProspectDetail(pid) {
-      const p = cachedProspects.find(x => x.id === pid);
-      if (!p) return;
+    async function bulkScanMissingEmails() {
+      const btn = document.getElementById('btn-bulk-scan');
+      btn.disabled = true;
+      btn.innerText = 'Scanning Websites...';
+      try {
+        const res = await fetch('/api/prospects/bulk-scan?limit=8', { method: 'POST' });
+        const d = await res.json();
+        showToast(`Scanned ${d.scanned} website(s) — found ${d.emails_found} public contact email(s).`);
+        loadProspects();
+        loadOverview();
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Scan Missing Emails (8)';
+      }
+    }
+
+    function switchDrawerTab(tab) {
+      activeDrawerTab = tab;
+      document.querySelectorAll('.drawer-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('dtab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.drawer-tab').forEach(b => {
+        if (b.dataset.tab === tab) {
+          b.className = 'drawer-tab px-3 py-1.5 rounded-lg font-semibold bg-zinc-900 text-white cursor-pointer';
+        } else {
+          b.className = 'drawer-tab px-3 py-1.5 rounded-lg font-semibold bg-white border border-stone-300 text-stone-700 cursor-pointer';
+        }
+      });
+    }
+
+    async function openProspectDetail(pid, defaultTab = 'profile') {
+      const res = await fetch(`/api/prospects/${pid}/full`);
+      if (!res.ok) {
+        showToast('Could not load organization details.');
+        return;
+      }
+      const d = await res.json();
+      activeDrawerData = d;
+      const p = d.prospect;
+
+      const qCls = p.portal_qualification_status === 'Qualified'
+        ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+        : (p.portal_qualification_status === 'Not Qualified' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-amber-50 text-amber-900 border-amber-200');
+      document.getElementById('mp-qual-pill').className = `px-2 py-0.5 rounded border text-[10px] font-semibold ${qCls}`;
+      document.getElementById('mp-qual-pill').innerText = p.portal_qualification_status || 'Under Review';
+      document.getElementById('mp-stage-pill').innerText = p.pipeline_stage || 'New Synced';
+      document.getElementById('mp-source-pill').innerText = `${p.source_system}${p.external_id ? ' #' + p.external_id : ''} · Fit ${p.fit_score}`;
+
       document.getElementById('mp-title').innerText = p.company_name;
-      document.getElementById('mp-sub').innerText = `${p.domain} · ${p.portal_qualification_status} · Source: ${p.source_system} · Fit ${p.fit_score}`;
-      document.getElementById('mp-enrich').innerText = p.enrichment_summary || p.draft_pitch_seed || 'Synced organization record.';
+      document.getElementById('mp-sub').innerText = `${p.domain} · ${p.sector || 'Partnerships'} · Track: ${p.team_track}`;
+      document.getElementById('mp-hs-status').innerText = p.hubspot_contact_id ? `HubSpot Contact ${p.hubspot_contact_id}` : p.hubspot_sync_status;
+      document.getElementById('mp-enrich').innerText = p.enrichment_summary || 'No enrichment notes added yet.';
+
       const formLink = document.getElementById('mp-form-link');
       const fUrl = p.form_url || p.website_url || '';
       formLink.innerText = fUrl;
       formLink.href = fUrl;
       document.getElementById('mp-book-url').value = `${window.location.origin}/book/${p.booking_token}`;
       document.getElementById('mp-book-open').href = `/book/${p.booking_token}`;
-      document.getElementById('mp-memory').innerHTML = (p.timeline || []).map(m => `
+
+      if ((p.draft_pitch_seed || '').trim()) {
+        document.getElementById('mp-seed-box').classList.remove('hidden');
+        document.getElementById('mp-seed-text').innerText = p.draft_pitch_seed;
+      } else {
+        document.getElementById('mp-seed-box').classList.add('hidden');
+      }
+
+      document.getElementById('ed-contact-name').value = p.contact_name || '';
+      document.getElementById('ed-contact-role').value = p.contact_role || '';
+      document.getElementById('ed-email').value = p.email || '';
+      document.getElementById('ed-phone').value = p.phone || '';
+      document.getElementById('ed-linkedin').value = p.linkedin_url || '';
+      document.getElementById('ed-owner').value = p.assigned_owner || '';
+      document.getElementById('ed-track').value = p.team_track || 'accelerator';
+      document.getElementById('ed-stage').value = p.pipeline_stage || 'New Synced';
+      document.getElementById('ed-summary').value = p.enrichment_summary || '';
+
+      const seqs = d.sequences || [];
+      document.getElementById('dt-seq-cnt').innerText = seqs.length;
+      document.getElementById('drawer-seq-list').innerHTML = seqs.map(s => {
+        const disabled = s.status === 'sent' || s.outreach_paused;
+        return `
+          <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50/50 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-zinc-900 text-white font-mono-code text-[10px] uppercase">${escapeHtml(s.channel)} · Step ${s.step_number}</span>
+              <span class="font-mono-code text-[10px] text-stone-600">${escapeHtml(s.status)} · Due ${escapeHtml(s.scheduled_for)}</span>
+            </div>
+            <input type="text" id="dseq-sub-${s.id}" value="${escapeHtml(s.subject)}" ${disabled ? 'disabled' : ''} class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-zinc-900">
+            <textarea id="dseq-body-${s.id}" rows="4" ${disabled ? 'disabled' : ''} class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-stone-700">${escapeHtml(s.body)}</textarea>
+            ${!disabled ? `
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="saveDrawerSeq(${s.id})" class="px-3 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 font-semibold cursor-pointer">Save Draft</button>
+                <button type="button" onclick="dispatchFromDrawer(${s.id})" class="px-3 py-1 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white font-semibold cursor-pointer">Approve &amp; Dispatch</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('') || '<div class="p-4 rounded-xl border border-dashed border-stone-300 text-center text-stone-500">No outreach sequence drafted yet. Click "+ Draft Multi-Step Sequence" above.</div>';
+
+      const msgs = d.messages || [];
+      document.getElementById('dt-msg-cnt').innerText = msgs.length;
+      document.getElementById('drawer-msg-list').innerHTML = msgs.map(m => `
+        <div class="p-3.5 rounded-xl border border-stone-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded font-mono-code text-[10px] uppercase ${m.direction === 'inbound' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-stone-100 text-stone-700'}">${escapeHtml(m.direction)} · ${escapeHtml(m.channel)}</span>
+            <span class="font-mono-code text-[10px] text-stone-500">${escapeHtml(m.created_at)}</span>
+          </div>
+          <div class="whitespace-pre-wrap text-zinc-800 bg-stone-50 p-2.5 rounded-lg border border-stone-200">${escapeHtml(m.body)}</div>
+          ${m.direction === 'inbound' && m.status === 'pending_review' ? `
+            <textarea id="d-rep-send-${m.id}" rows="3" class="w-full rounded-lg border border-stone-300 p-2">${escapeHtml(m.suggested_reply || '')}</textarea>
+            <div class="flex justify-end"><button type="button" onclick="sendReplyFromDrawer(${m.id})" class="px-3 py-1 rounded-lg bg-zinc-900 text-white font-semibold cursor-pointer">Send Reply</button></div>
+          ` : ''}
+        </div>
+      `).join('') || '<div class="text-stone-500 text-center p-4">No conversation messages yet.</div>';
+
+      document.getElementById('d-book-slot').innerHTML = (d.slots || []).map(s => `<option value="${escapeHtml(s.slot_start)}">${escapeHtml(s.label)}</option>`).join('');
+      document.getElementById('d-book-host').value = p.assigned_owner || 'Panagiotis Dimitrelis';
+      const mtgs = d.meetings || [];
+      document.getElementById('drawer-mtg-list').innerHTML = mtgs.map(m => `
+        <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-1.5">
+          <div class="flex justify-between font-semibold text-emerald-950">
+            <span>${escapeHtml(m.slot_start)} (${escapeHtml(m.timezone)})</span>
+            <span>Host: ${escapeHtml(m.host_owner)}</span>
+          </div>
+          <pre class="text-xs whitespace-pre-wrap font-sans bg-white p-2.5 rounded-lg border border-stone-200 text-stone-700">${escapeHtml(m.handoff_brief)}</pre>
+        </div>
+      `).join('') || '<div class="text-stone-500">No calls booked yet.</div>';
+
+      document.getElementById('mp-memory').innerHTML = (p.timeline || []).slice().reverse().map(m => `
         <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
           <div class="font-mono-code text-[10px] text-stone-500"><strong>${escapeHtml(m.actor)}</strong> · ${escapeHtml(m.at)}</div>
           <div class="text-zinc-800">${escapeHtml(m.note)}</div>
         </div>
       `).join('') || '<div class="text-stone-500">No timeline entries yet.</div>';
+
+      switchDrawerTab(defaultTab);
       document.getElementById('modal-prospect').classList.remove('hidden');
+    }
+
+    async function saveProspectEdits() {
+      if (!activeDrawerData) return;
+      const pid = activeDrawerData.prospect.id;
+      const res = await fetch(`/api/prospects/${pid}/update`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contact_name: document.getElementById('ed-contact-name').value,
+          contact_role: document.getElementById('ed-contact-role').value,
+          email: document.getElementById('ed-email').value,
+          phone: document.getElementById('ed-phone').value,
+          linkedin_url: document.getElementById('ed-linkedin').value,
+          assigned_owner: document.getElementById('ed-owner').value,
+          team_track: document.getElementById('ed-track').value,
+          pipeline_stage: document.getElementById('ed-stage').value,
+          enrichment_summary: document.getElementById('ed-summary').value
+        })
+      });
+      if (!res.ok) {
+        showToast('Failed saving contact edits.');
+        return;
+      }
+      showToast('Organization profile saved permanently.');
+      await openProspectDetail(pid, 'profile');
+      if (currentRoom === 'prospecting') loadProspects();
+      loadOverview();
+    }
+
+    async function scanInsideDrawer() {
+      if (!activeDrawerData) return;
+      const pid = activeDrawerData.prospect.id;
+      const btn = document.getElementById('mp-scan-btn');
+      btn.disabled = true;
+      btn.innerText = 'Scanning...';
+      try {
+        const res = await fetch(`/api/prospects/${pid}/scan-contact`, { method: 'POST' });
+        const d = await res.json();
+        showToast(d.scan?.email ? `Found email: ${d.scan.email}` : `Checked HTTP ${d.scan?.http_status || 0}`);
+        await openProspectDetail(pid, 'profile');
+        if (currentRoom === 'prospecting') loadProspects();
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Scan Website Email';
+      }
+    }
+
+    async function generateInsideDrawer() {
+      if (!activeDrawerData) return;
+      const pid = activeDrawerData.prospect.id;
+      await fetch('/api/outbox/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prospect_id: pid, channels: ['email', 'linkedin'] })
+      });
+      showToast('Drafted outreach sequence.');
+      await openProspectDetail(pid, 'sequences');
+      loadOverview();
+    }
+
+    async function saveDrawerSeq(seqId) {
+      await fetch('/api/outbox/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sequence_id: seqId,
+          subject: document.getElementById(`dseq-sub-${seqId}`).value,
+          body: document.getElementById(`dseq-body-${seqId}`).value
+        })
+      });
+      showToast('Draft updated.');
+    }
+
+    async function dispatchFromDrawer(seqId) {
+      await saveDrawerSeq(seqId);
+      await fetch('/api/outbox/approve-send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sequence_ids: [seqId] })
+      });
+      showToast('Outreach step dispatched.');
+      await openProspectDetail(activeDrawerData.prospect.id, 'sequences');
+      loadOverview();
+    }
+
+    async function logReplyInsideDrawer() {
+      const txt = document.getElementById('d-reply-txt').value.trim();
+      if (!txt || !activeDrawerData) return;
+      const pid = activeDrawerData.prospect.id;
+      await fetch('/api/inbox/log-reply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prospect_id: pid,
+          channel: document.getElementById('d-reply-ch').value,
+          reply_text: txt
+        })
+      });
+      document.getElementById('d-reply-txt').value = '';
+      showToast('Reply logged & follow-ups paused.');
+      await openProspectDetail(pid, 'messages');
+      loadOverview();
+    }
+
+    async function sendReplyFromDrawer(msgId) {
+      const txt = document.getElementById(`d-rep-send-${msgId}`).value;
+      await fetch('/api/inbox/send-reply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message_id: msgId, reply_text: txt })
+      });
+      showToast('Reply dispatched.');
+      await openProspectDetail(activeDrawerData.prospect.id, 'messages');
+      loadOverview();
+    }
+
+    async function bookMeetingInsideDrawer() {
+      if (!activeDrawerData) return;
+      const pid = activeDrawerData.prospect.id;
+      await fetch('/api/meetings/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prospect_id: pid,
+          slot_start: document.getElementById('d-book-slot').value,
+          host_owner: document.getElementById('d-book-host').value,
+          notes: document.getElementById('d-book-notes').value
+        })
+      });
+      showToast('Meeting confirmed & logged.');
+      await openProspectDetail(pid, 'meetings');
+      loadOverview();
+    }
+
+    async function syncSingleHubSpotFromDrawer() {
+      if (!activeDrawerData) return;
+      const pid = activeDrawerData.prospect.id;
+      await fetch('/api/prospects/bulk-action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prospect_ids: [pid], action: 'sync_hubspot' })
+      });
+      showToast('HubSpot sync executed.');
+      await openProspectDetail(pid, 'profile');
     }
 
     function openAddProspectModal() {
@@ -1076,22 +1487,58 @@
         const disabled = s.status === 'sent' || s.outreach_paused;
         const chk = selectedSequenceIds.has(s.id) ? 'checked' : '';
         return `
-          <div class="card-surface p-4 space-y-2">
+          <div class="card-surface p-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <input type="checkbox" ${disabled ? 'disabled' : ''} ${chk} onchange="toggleSeqSel(${s.id}, this.checked)">
                 <span class="px-2 py-0.5 rounded bg-zinc-900 text-white font-mono-code text-[10px] uppercase">${escapeHtml(s.channel)} · Step ${s.step_number}</span>
-                <strong class="text-xs text-zinc-900">${escapeHtml(s.company_name)}</strong>
+                <button type="button" onclick="openProspectDetail(${s.prospect_id}, 'sequences')" class="font-semibold text-xs text-zinc-900 hover:underline cursor-pointer">${escapeHtml(s.company_name)}</button>
                 <span class="text-xs text-stone-500">${escapeHtml(s.email || s.form_url || '')}</span>
               </div>
               <span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-mono-code text-[10px]">${escapeHtml(s.status)} · ${escapeHtml(s.scheduled_for)}</span>
             </div>
-            <div class="text-xs font-semibold text-zinc-800">${escapeHtml(s.subject)}</div>
-            <pre class="text-xs text-stone-700 whitespace-pre-wrap font-sans bg-stone-50 p-3 rounded-xl border border-stone-200">${escapeHtml(s.body)}</pre>
-            ${!disabled ? `<div class="flex justify-end"><button type="button" onclick="approveSingleSeq(${s.id})" class="px-3.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">Approve &amp; Dispatch</button></div>` : ''}
+            <div id="ob-view-${s.id}" class="space-y-1.5">
+              <div class="text-xs font-semibold text-zinc-800">${escapeHtml(s.subject)}</div>
+              <pre class="text-xs text-stone-700 whitespace-pre-wrap font-sans bg-stone-50 p-3 rounded-xl border border-stone-200">${escapeHtml(s.body)}</pre>
+            </div>
+            <div id="ob-edit-${s.id}" class="hidden space-y-2">
+              <input type="text" id="ob-sub-${s.id}" value="${escapeHtml(s.subject)}" class="w-full rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold">
+              <textarea id="ob-body-${s.id}" rows="5" class="w-full rounded-lg border border-stone-300 p-3 text-xs">${escapeHtml(s.body)}</textarea>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleOutboxEdit(${s.id}, false)" class="px-3 py-1 rounded-lg border border-stone-300 text-xs cursor-pointer">Cancel</button>
+                <button type="button" onclick="saveOutboxEdit(${s.id})" class="px-3 py-1 rounded-lg bg-zinc-900 text-white text-xs font-semibold cursor-pointer">Save Draft</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="openProspectDetail(${s.prospect_id}, 'profile')" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-[11px] font-medium cursor-pointer">Inspect Organization</button>
+                ${s.form_url ? `<a href="${escapeHtml(s.form_url)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-[11px] font-medium">Open Form &nearr;</a>` : ''}
+                ${!disabled ? `<button type="button" onclick="toggleOutboxEdit(${s.id}, true)" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-[11px] font-medium cursor-pointer">Edit Draft</button>` : ''}
+              </div>
+              ${!disabled ? `<button type="button" onclick="approveSingleSeq(${s.id})" class="px-3.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">Approve &amp; Dispatch</button>` : ''}
+            </div>
           </div>
         `;
       }).join('') || '<div class="card-surface p-8 text-center text-xs text-stone-500">No outreach sequences yet. Select organizations in Prospects &amp; Portal Sync and click Draft Outreach.</div>';
+    }
+
+    function toggleOutboxEdit(id, editing) {
+      document.getElementById(`ob-view-${id}`).classList.toggle('hidden', editing);
+      document.getElementById(`ob-edit-${id}`).classList.toggle('hidden', !editing);
+    }
+
+    async function saveOutboxEdit(id) {
+      await fetch('/api/outbox/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sequence_id: id,
+          subject: document.getElementById(`ob-sub-${id}`).value,
+          body: document.getElementById(`ob-body-${id}`).value
+        })
+      });
+      showToast('Outreach draft updated.');
+      loadOutbox();
     }
 
     function toggleSeqSel(id, checked) {
@@ -1255,8 +1702,8 @@
       `).join('');
 
       document.getElementById('hubspot-ledger-tbody').innerHTML = (hsData.records || []).map(r => `
-        <tr>
-          <td class="p-3 font-medium text-zinc-900">${escapeHtml(r.company_name)}</td>
+        <tr class="hover:bg-stone-50/80">
+          <td class="p-3 font-medium text-zinc-900"><button type="button" onclick="openProspectDetail(${r.id})" class="hover:underline text-left cursor-pointer font-semibold">${escapeHtml(r.company_name)}</button></td>
           <td class="p-3 font-mono-code text-[11px]">${escapeHtml(r.pipeline_stage)}</td>
           <td class="p-3 font-mono-code text-[11px]">${escapeHtml(r.hubspot_contact_id || '-')}</td>
           <td class="p-3 font-mono-code text-[11px]">${escapeHtml(r.hubspot_deal_id || '-')}</td>

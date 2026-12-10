@@ -12,6 +12,7 @@ import os
 import re
 import threading
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -158,6 +159,21 @@ class SaveIntegrationRequest(BaseModel):
 class BulkProspectActionRequest(BaseModel):
     prospect_ids: List[int]
     action: str  # "generate_sequences", "scan_contacts", "sync_hubspot", "pause", "resume"
+
+
+class UpdateProspectRequest(BaseModel):
+    contact_name: Optional[str] = None
+    contact_role: Optional[str] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    linkedin_url: Optional[str] = None
+    assigned_owner: Optional[str] = None
+    team_track: Optional[str] = None
+    pipeline_stage: Optional[str] = None
+    enrichment_summary: Optional[str] = None
+    listing_method: Optional[str] = None
+    outreach_paused: Optional[bool] = None
+    pause_reason: Optional[str] = None
 
 
 @app.get("/favicon.ico")
@@ -402,6 +418,60 @@ def sync_investor_endpoint(limit: int = Query(40, ge=1, le=100)):
 @app.post("/api/sync/hubspot-pull")
 def sync_hubspot_pull():
     return hubspot_connector.pull_contacts_from_hubspot(limit=30)
+
+
+@app.get("/api/prospects/{prospect_id}/full")
+def get_prospect_full(prospect_id: int):
+    db = db_store.get_db()
+    try:
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        if not prospect:
+            raise HTTPException(status_code=404, detail="Prospect not found")
+        sequences = db.query_all("SELECT * FROM outreach_sequences WHERE prospect_id = ? ORDER BY step_number ASC, id DESC", (prospect_id,))
+        messages = db.query_all("SELECT * FROM conversation_messages WHERE prospect_id = ? ORDER BY id DESC", (prospect_id,))
+        meetings = db.query_all("SELECT * FROM meetings WHERE prospect_id = ? ORDER BY slot_start ASC", (prospect_id,))
+    finally:
+        db.close()
+    try:
+        prospect["timeline"] = json.loads(prospect.get("notes_timeline_json") or "[]")
+    except Exception:
+        prospect["timeline"] = []
+    return {
+        "prospect": prospect,
+        "sequences": sequences,
+        "messages": messages,
+        "meetings": meetings,
+        "slots": tools_connector.generate_uk_booking_slots()[:8],
+    }
+
+
+@app.post("/api/prospects/{prospect_id}/update")
+def update_prospect_endpoint(prospect_id: int, req: UpdateProspectRequest):
+    try:
+        updated = sales_agents.update_prospect_details(prospect_id, req.model_dump(exclude_unset=True))
+        return {"status": "success", "prospect": updated}
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/prospects/bulk-scan")
+def bulk_scan_missing_contacts(limit: int = Query(8, ge=1, le=15)):
+    db = db_store.get_db()
+    try:
+        rows = db.query_all(
+            "SELECT id FROM prospects WHERE COALESCE(email, '') = '' ORDER BY fit_score DESC, id ASC LIMIT ?",
+            (limit,),
+        )
+    finally:
+        db.close()
+    pids = [int(r["id"]) for r in rows]
+    if not pids:
+        return {"scanned": 0, "emails_found": 0}
+    results = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(sales_agents.enrich_prospect_contact, pids))
+    found = sum(1 for res in results if (res.get("scan") or {}).get("email"))
+    return {"scanned": len(results), "emails_found": found}
 
 
 @app.post("/api/prospects/{prospect_id}/scan-contact")
