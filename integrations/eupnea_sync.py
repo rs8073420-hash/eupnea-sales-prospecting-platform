@@ -9,6 +9,7 @@ Zero fabricated data: only genuine records from Eupnea systems, HubSpot, CSV, or
 import json
 import os
 import re
+import time
 import uuid
 from typing import Any, Dict, List, Optional
 
@@ -137,12 +138,26 @@ def sync_from_eupnea_portal(
     if only_created_profiles:
         params["has_created_profile"] = "true"
 
-    with httpx.Client(timeout=45.0) as client:
-        r = client.get(f"{PORTAL_API_BASE}/api/platforms", params=params, headers={"Cache-Control": "no-cache"})
-        r.raise_for_status()
-        payload = r.json()
+    payload = None
+    last_exc = None
+    for attempt in range(2):
+        try:
+            with httpx.Client(timeout=24.0) as client:
+                r = client.get(f"{PORTAL_API_BASE}/api/platforms", params=params, headers={"Cache-Control": "no-cache"})
+                if r.status_code >= 500 and attempt == 0:
+                    time.sleep(2)
+                    continue
+                r.raise_for_status()
+                payload = r.json()
+                break
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(2)
+                continue
+            raise last_exc
 
-    items = payload.get("platforms") or []
+    items = (payload or {}).get("platforms") or []
     inserted = 0
     updated = 0
     now_s = db_store.utc_now_str()
@@ -151,6 +166,9 @@ def sync_from_eupnea_portal(
     try:
         camp_acc = db.query_one("SELECT id FROM campaigns WHERE team_track = 'accelerator' ORDER BY id LIMIT 1")
         camp_sales = db.query_one("SELECT id FROM campaigns WHERE team_track = 'sales' ORDER BY id LIMIT 1")
+        existing_rows = db.query_all("SELECT id, source_system, external_id, domain, pipeline_stage FROM prospects")
+        by_ext = {str(r["external_id"]): r for r in existing_rows if r.get("source_system") == "eupnea_portal" and r.get("external_id")}
+        by_dom = {str(r["domain"]).lower(): r for r in existing_rows if r.get("domain")}
 
         for item in items:
             ext_id = str(item.get("id") or "")
@@ -176,10 +194,7 @@ def sync_from_eupnea_portal(
             track = "sales" if "investor" in sector.lower() or "venture" in sector.lower() else "accelerator"
             camp_id = (camp_sales["id"] if track == "sales" and camp_sales else (camp_acc["id"] if camp_acc else None))
 
-            existing = db.query_one(
-                "SELECT * FROM prospects WHERE (source_system = 'eupnea_portal' AND external_id = ?) OR LOWER(domain) = ?",
-                (ext_id, dom),
-            )
+            existing = by_ext.get(ext_id) or by_dom.get(dom)
             enrich_parts = [x for x in (reasons, crm_notes, f"Benefit: {benefit}" if benefit else "") if x]
             enrich_txt = " · ".join(enrich_parts)[:600]
 
@@ -215,7 +230,7 @@ def sync_from_eupnea_portal(
                         "note": f"Synced from Eupnea Accelerator Portal (ID #{ext_id}, Qualification: {qual_st}, Score: {fit_score}).",
                     }
                 ])
-                db.insert(
+                new_pid = db.insert(
                     """
                     INSERT INTO prospects (
                         source_system, external_id, campaign_id, company_name, domain, website_url, form_url,
@@ -233,6 +248,8 @@ def sync_from_eupnea_portal(
                         owner, "Not Synced", tok, now_s, now_s,
                     ),
                 )
+                by_ext[ext_id] = {"id": new_pid, "pipeline_stage": _map_portal_stage(item)}
+                by_dom[dom] = by_ext[ext_id]
                 inserted += 1
 
         db.execute(

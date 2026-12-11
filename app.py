@@ -181,7 +181,7 @@ def favicon():
     return Response(status_code=204)
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def index(request: Request):
     return _render_html("sales_platform.html", request)
 
