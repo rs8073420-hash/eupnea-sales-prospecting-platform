@@ -20,7 +20,7 @@
 <body class="min-h-screen flex flex-col lg:flex-row">
 
   <!-- LEFT NAVIGATION RAIL -->
-  <aside class="w-full lg:w-68 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-stone-200 flex flex-col">
+  <aside class="w-full lg:w-64 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-stone-200 flex flex-col">
     <div class="px-5 py-4 border-b border-stone-200">
       <div class="flex items-center justify-between">
         <div class="font-editorial text-2xl font-semibold tracking-tight text-zinc-900 leading-none">Eupnea</div>
@@ -170,7 +170,7 @@
 
         <!-- TEAM TRACK COMPARISON + ACTION QUEUE -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="card-surface p-5 space-y-4">
+          <div class="card-surface min-w-0 p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
               <h2 class="font-semibold text-sm text-zinc-900">Team Coverage Breakdown</h2>
               <span class="text-[11px] font-mono-code text-stone-500">2 Tracks</span>
@@ -178,11 +178,11 @@
             <div id="overview-team-tracks" class="space-y-3"></div>
             <div class="pt-2 border-t border-stone-100">
               <h3 class="font-semibold text-xs text-zinc-900 mb-2">Connected Integrations</h3>
-              <div id="overview-integrations-pills" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+              <div id="overview-integrations-pills" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
             </div>
           </div>
 
-          <div class="card-surface p-5 space-y-3">
+          <div class="card-surface min-w-0 p-5 space-y-3">
             <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
               <h2 class="font-semibold text-sm text-zinc-900">Priority Action Queue</h2>
               <span class="text-[11px] font-mono-code text-amber-800">Needs Team Attention</span>
@@ -190,7 +190,7 @@
             <div id="overview-action-queue" class="space-y-2 max-h-96 overflow-y-auto text-xs"></div>
           </div>
 
-          <div class="card-surface p-5 space-y-3">
+          <div class="card-surface min-w-0 p-5 space-y-3">
             <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
               <h2 class="font-semibold text-sm text-zinc-900">Pipeline Breakdown &amp; Activity</h2>
               <button type="button" onclick="loadOverview()" class="text-[11px] text-stone-500 hover:text-zinc-900 cursor-pointer">Refresh</button>
@@ -1100,9 +1100,9 @@
         renderTrack('Commercial Sales & Investors', 'sales', 'sales');
 
       document.getElementById('overview-integrations-pills').innerHTML = (d.integrations_summary || []).map(i => `
-        <button type="button" onclick="switchRoom('hubspot')" class="px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-left hover:border-zinc-900 cursor-pointer truncate">
-          <div class="font-semibold text-zinc-900 truncate">${escapeHtml(i.label)}</div>
-          <div class="font-mono-code text-[9.5px] ${i.status.includes('connect') || i.status === 'ready' ? 'text-emerald-800' : 'text-amber-800'}">${escapeHtml(i.status)}</div>
+        <button type="button" onclick="switchRoom('hubspot')" class="min-w-0 px-2.5 py-2 rounded-lg border border-stone-200 bg-stone-50 text-left hover:border-zinc-900 cursor-pointer">
+          <div class="font-semibold text-zinc-900 leading-tight">${escapeHtml(i.label || i.key)}</div>
+          <div class="font-mono-code text-[9.5px] mt-0.5 ${(i.status || '').includes('connect') || i.status === 'ready' ? 'text-emerald-800' : 'text-amber-800'}">${escapeHtml(i.status || 'ready')}</div>
         </button>
       `).join('');
 
@@ -1181,7 +1181,12 @@
         portal_qualification: prospectQualFilter,
         stage: document.getElementById('filter-stage').value,
       });
-      window.open(`/api/prospects/export-csv?${qs.toString()}`, '_blank');
+      const a = document.createElement('a');
+      a.href = `/api/prospects/export-csv?${qs.toString()}`;
+      a.download = 'eupnea-pre-meeting-pipeline.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     async function loadProspects() {
