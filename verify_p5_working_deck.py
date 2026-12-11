@@ -8,11 +8,16 @@ sys.path.insert(0, str(ROOT))
 os.environ["SKIP_STARTUP_SYNC"] = "1"
 
 with tempfile.TemporaryDirectory() as tmpdir:
-    os.environ["P5_SQLITE_PATH"] = os.path.join(tmpdir, "test_p5.db")
+    os.environ["SALES_DB_PATH"] = os.path.join(tmpdir, "test_p5.db")
     os.environ.pop("P5_DATABASE_URL", None)
     os.environ.pop("DATABASE_URL", None)
+    os.environ.pop("POSTGRES_URL", None)
+    os.environ.pop("POSTGRESQL_URL", None)
+    os.environ.pop("NEON_DATABASE_URL", None)
+    os.environ.pop("SUPABASE_DB_URL", None)
 
     import db_store  # noqa: E402
+    db_store.DB_PATH = os.environ["SALES_DB_PATH"]
     from fastapi.testclient import TestClient  # noqa: E402
     from app import app  # noqa: E402
 

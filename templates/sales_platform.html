@@ -2410,14 +2410,14 @@
             const active = s.code === p5ActiveCode;
             return `
               <tr class="${active ? 'bg-blue-50/70' : 'hover:bg-stone-50'}">
-                <td class="p-3 font-semibold text-zinc-900 whitespace-nowrap">${escapeHtml(s.code)} · ${escapeHtml(s.name)}</td>
-                <td class="p-3 text-stone-700">${escapeHtml(s.sector_label)}</td>
-                <td class="p-3 text-stone-700">${escapeHtml(s.stage_summary)} — ${escapeHtml(s.traction_headline)}</td>
-                <td class="p-3 font-medium text-zinc-900 whitespace-nowrap">${escapeHtml(s.round_headline)}</td>
-                <td class="p-3 font-mono-code text-[11px] text-stone-700 whitespace-nowrap">${escapeHtml(s.corridor_headline)}</td>
-                <td class="p-3 font-mono-code text-[11px] text-stone-700 whitespace-nowrap">${rm.validated_count || 0} val · ${rm.shared_count || 0} shared · ${rm.speaking_slots_count || 0} spk</td>
-                <td class="p-3 text-right whitespace-nowrap">
-                  <button type="button" onclick="selectP5Startup('${escapeHtml(s.code)}')" class="px-3 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${active ? 'bg-zinc-900 text-white' : 'bg-white border border-stone-300 text-zinc-800 hover:bg-stone-100'}">
+                <td class="p-2.5 font-semibold text-zinc-900">${escapeHtml(s.code)} · ${escapeHtml(s.name)}</td>
+                <td class="p-2.5 text-stone-700">${escapeHtml(s.sector_label)}</td>
+                <td class="p-2.5 text-stone-700">${escapeHtml(s.stage_summary)} — ${escapeHtml(s.traction_headline)}</td>
+                <td class="p-2.5 font-medium text-zinc-900">${escapeHtml(s.round_headline)}</td>
+                <td class="p-2.5 font-mono-code text-[11px] text-stone-700">${escapeHtml(s.corridor_headline)}</td>
+                <td class="p-2.5 font-mono-code text-[11px] text-stone-700">${rm.validated_count || 0} val · ${rm.shared_count || 0} shared · ${rm.speaking_slots_count || 0} spk</td>
+                <td class="p-2.5 text-right whitespace-nowrap">
+                  <button type="button" onclick="selectP5Startup('${escapeHtml(s.code)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${active ? 'bg-zinc-900 text-white' : 'bg-white border border-stone-300 text-zinc-800 hover:bg-stone-100'}">
                     ${active ? 'Inspecting' : 'Inspect Dossier'}
                   </button>
                 </td>
@@ -2622,10 +2622,9 @@
                 <tr>
                   <th class="p-3">#</th>
                   <th class="p-3">Investor / Fund</th>
-                  <th class="p-3">1–5 Scores &amp; Fit</th>
-                  <th class="p-3">Matching Rationale &amp; Warm Intro Route (Step 04)</th>
-                  <th class="p-3">Validation (Step 03)</th>
-                  <th class="p-3">External Deck (Step 05) &amp; Speaker Slot (Step 06)</th>
+                  <th class="p-2.5">1–5 Scores &amp; Fit</th>
+                  <th class="p-2.5">Matching Rationale &amp; Warm Intro Route (Step 04)</th>
+                  <th class="p-2.5 w-48">Workflow Actions (Steps 03, 05, 06)</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-stone-100">
@@ -2638,46 +2637,44 @@
                   const safeWarm = escapeHtml(m.warm_intro_route_effective || '');
                   return `
                     <tr class="hover:bg-stone-50/70 align-top" data-startup-code="${safeCode}" data-inv-key="${safeKey}" data-inv-name="${safeName}" data-warm="${safeWarm}">
-                      <td class="p-3 font-mono-code font-semibold text-zinc-700">${m.rank}</td>
-                      <td class="p-3">
+                      <td class="p-2.5 font-mono-code font-semibold text-zinc-700">${m.rank}</td>
+                      <td class="p-2.5">
                         <div class="font-semibold text-zinc-900">${safeName}</div>
                         <div class="text-[11px] text-stone-500">${escapeHtml(m.category)} · ${escapeHtml(m.hq_location)}</div>
                         <div class="font-mono-code text-[10px] text-blue-800 mt-0.5">${escapeHtml(m.typical_check_range)}</div>
                         ${m.outreach_prospect_id ? `<div class="mt-1"><button type="button" onclick="openProspectDetail(${m.outreach_prospect_id})" class="text-[10px] font-semibold text-emerald-900 underline cursor-pointer">Open in CRM / HubSpot (${escapeHtml(m.hubspot_sync_status || 'Queued')})</button></div>` : ''}
                       </td>
-                      <td class="p-3 whitespace-nowrap">
+                      <td class="p-2.5 whitespace-nowrap">
                         <div class="text-sm font-mono-code font-bold text-emerald-900">${m.weighted_score}% <span class="text-[10px] text-stone-500 font-normal">(${m.raw_score_30}/30)</span></div>
-                        <div class="flex flex-wrap gap-1 mt-1 font-mono-code text-[10px]">
-                          <span title="1. Sector: ${escapeHtml(cr.sector_overlap || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">S:${cs.sector_overlap}</span>
-                          <span title="2. Stage/Cheque: ${escapeHtml(cr.stage_cheque_size || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">C:${cs.stage_cheque_size}</span>
-                          <span title="3. Geo: ${escapeHtml(cr.geography_access || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">G:${cs.geography_access}</span>
-                          <span title="4. Model: ${escapeHtml(cr.business_model_familiarity || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">M:${cs.business_model_familiarity}</span>
-                          <span title="5. Regulatory: ${escapeHtml(cr.regulatory_domain || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">R:${cs.regulatory_domain}</span>
-                          <span title="6. Value-Add: ${escapeHtml(cr.value_add || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">V:${cs.value_add}</span>
+                        <div class="grid grid-cols-3 gap-1 mt-1 font-mono-code text-[10px]">
+                          <span title="1. Sector: ${escapeHtml(cr.sector_overlap || '')}" class="px-1 py-0.5 rounded bg-stone-100 text-center">S:${cs.sector_overlap}</span>
+                          <span title="2. Stage/Cheque: ${escapeHtml(cr.stage_cheque_size || '')}" class="px-1 py-0.5 rounded bg-stone-100 text-center">C:${cs.stage_cheque_size}</span>
+                          <span title="3. Geo: ${escapeHtml(cr.geography_access || '')}" class="px-1 py-0.5 rounded bg-stone-100 text-center">G:${cs.geography_access}</span>
+                          <span title="4. Model: ${escapeHtml(cr.business_model_familiarity || '')}" class="px-1 py-0.5 rounded bg-stone-100 text-center">M:${cs.business_model_familiarity}</span>
+                          <span title="5. Regulatory: ${escapeHtml(cr.regulatory_domain || '')}" class="px-1 py-0.5 rounded bg-stone-100 text-center">R:${cs.regulatory_domain}</span>
+                          <span title="6. Value-Add: ${escapeHtml(cr.value_add || '')}" class="px-1 py-0.5 rounded bg-stone-100 text-center">V:${cs.value_add}</span>
                         </div>
                       </td>
-                      <td class="p-3 max-w-md space-y-1.5">
+                      <td class="p-2.5 space-y-1.5">
                         <div class="text-stone-700 leading-snug">${escapeHtml(m.matching_rationale)}</div>
-                        <div class="bg-blue-50/70 border border-blue-200 rounded-lg px-2.5 py-1.5 text-[11px] text-blue-950 flex items-start justify-between gap-2">
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-lg px-2 py-1 text-[11px] text-blue-950 flex items-start justify-between gap-2">
                           <span><strong>Warm Intro:</strong> ${safeWarm}</span>
                           <button type="button" onclick="editP5WarmIntroFromEl(this)" class="text-[10px] font-semibold underline shrink-0 cursor-pointer">Edit</button>
                         </div>
                       </td>
-                      <td class="p-3 whitespace-nowrap">
-                        <select onchange="updateP5MatchFromEl(this, {validation_status:this.value})" class="rounded-lg border border-stone-300 px-2 py-1 text-[11px] font-semibold bg-white cursor-pointer">
-                          <option value="pending" ${m.validation_status === 'pending' ? 'selected' : ''}>Pending Review</option>
-                          <option value="validated" ${m.validation_status === 'validated' ? 'selected' : ''}>Validated Top 20</option>
-                          <option value="hold" ${m.validation_status === 'hold' ? 'selected' : ''}>Hold / Replace</option>
+                      <td class="p-2.5 space-y-1.5 w-48">
+                        <select onchange="updateP5MatchFromEl(this, {validation_status:this.value})" class="w-full rounded-lg border border-stone-300 px-2 py-1 text-[11px] font-semibold bg-white cursor-pointer">
+                          <option value="pending" ${m.validation_status === 'pending' ? 'selected' : ''}>Step 03: Pending Review</option>
+                          <option value="validated" ${m.validation_status === 'validated' ? 'selected' : ''}>Step 03: Validated Top 20</option>
+                          <option value="hold" ${m.validation_status === 'hold' ? 'selected' : ''}>Step 03: Hold / Replace</option>
                         </select>
-                      </td>
-                      <td class="p-3 space-y-1.5 whitespace-nowrap">
                         <button type="button" onclick="shareP5ExternalOnePagerFromEl(this)" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer ${m.one_pager_shared ? 'bg-emerald-800 text-white' : 'bg-zinc-900 hover:bg-zinc-800 text-white'}">
                           ${m.one_pager_shared ? 'External One-Pager Queued' : 'Queue One-Pager Outreach'}
                         </button>
                         <select onchange="updateP5MatchFromEl(this, {speaking_slot_status:this.value,confirmed_interest:(this.value!=='none')})" class="w-full rounded-lg border border-stone-300 px-2 py-1 text-[11px] bg-white cursor-pointer">
-                          <option value="none" ${m.speaking_slot_status === 'none' ? 'selected' : ''}>Speaking Slot: None</option>
-                          <option value="offered" ${m.speaking_slot_status === 'offered' ? 'selected' : ''}>Speaking Slot: Offered</option>
-                          <option value="confirmed" ${m.speaking_slot_status === 'confirmed' ? 'selected' : ''}>Speaking Slot: Confirmed</option>
+                          <option value="none" ${m.speaking_slot_status === 'none' ? 'selected' : ''}>Speaker: None</option>
+                          <option value="offered" ${m.speaking_slot_status === 'offered' ? 'selected' : ''}>Speaker: Offered</option>
+                          <option value="confirmed" ${m.speaking_slot_status === 'confirmed' ? 'selected' : ''}>Speaker: Confirmed</option>
                         </select>
                       </td>
                     </tr>
