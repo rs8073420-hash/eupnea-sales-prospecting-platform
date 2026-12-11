@@ -260,6 +260,19 @@ def init_schema() -> None:
         ]
         for sql in statements:
             db.execute(sql)
+
+        def _ensure_col(table: str, col: str, pg_type: str, sqlite_type: str) -> None:
+            if db.is_pg:
+                db.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {col} {pg_type};")
+            else:
+                cols = {r["name"] for r in db.query_all(f"PRAGMA table_info({table})")}
+                if col not in cols:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {sqlite_type};")
+
+        _ensure_col("campaigns", "channels_json", "TEXT DEFAULT '[\"email\",\"linkedin\"]'", "TEXT DEFAULT '[\"email\",\"linkedin\"]'")
+        _ensure_col("campaigns", "follow_up_cadence", "TEXT DEFAULT 'Day 0 Intro · Day 2 LinkedIn · Day 5 Follow-up · Day 9 Check-in'", "TEXT DEFAULT 'Day 0 Intro · Day 2 LinkedIn · Day 5 Follow-up · Day 9 Check-in'")
+        _ensure_col("campaigns", "auto_pause_on_reply", "INTEGER DEFAULT 1", "INTEGER DEFAULT 1")
+        _ensure_col("campaigns", "playbook_notes", "TEXT DEFAULT ''", "TEXT DEFAULT ''")
         db.commit()
     finally:
         db.close()
@@ -285,12 +298,52 @@ def ensure_default_campaigns_and_integrations() -> None:
         cnt_c = db.query_one("SELECT COUNT(*) AS c FROM campaigns")
         if not cnt_c or int(cnt_c["c"]) == 0:
             db.execute(
-                "INSERT INTO campaigns (name, team_track, icp_description, approval_mode, daily_limit, sender_name, sender_email, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                ("UK Accelerator & Ecosystem Partnerships", "accelerator", "Qualified hubs, directories, founder networks, and institutional partners synced from Eupnea Accelerator Portal.", "human_approval", 50, "Panagiotis Dimitrelis", "", "active", now_s),
+                """
+                INSERT INTO campaigns (
+                    name, team_track, icp_description, approval_mode, daily_limit,
+                    sender_name, sender_email, channels_json, follow_up_cadence,
+                    auto_pause_on_reply, playbook_notes, status, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    "UK Accelerator & Ecosystem Partnerships",
+                    "accelerator",
+                    "Qualified hubs, directories, founder networks, and institutional partners synced from Eupnea Accelerator Portal.",
+                    "human_approval",
+                    50,
+                    "Panagiotis Dimitrelis",
+                    "",
+                    json.dumps(["email", "portal_form", "linkedin"]),
+                    "Day 0 Intro · Day 2 LinkedIn · Day 5 Follow-up · Day 9 Final Check-in",
+                    1,
+                    "Focus on co-referral partnerships, programme directory placement, and partner briefings before booking a 20-min call.",
+                    "active",
+                    now_s,
+                ),
             )
             db.execute(
-                "INSERT INTO campaigns (name, team_track, icp_description, approval_mode, daily_limit, sender_name, sender_email, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                ("Commercial Sales & Founder Outreach", "sales", "B2B startups, enterprise partners, and inbound/HubSpot-qualified sales targets up to booked meeting.", "human_approval", 60, "Sreelakshmi Ajith K", "", "active", now_s),
+                """
+                INSERT INTO campaigns (
+                    name, team_track, icp_description, approval_mode, daily_limit,
+                    sender_name, sender_email, channels_json, follow_up_cadence,
+                    auto_pause_on_reply, playbook_notes, status, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    "Commercial Sales & Founder Outreach",
+                    "sales",
+                    "B2B startups, enterprise partners, investors, and HubSpot-qualified sales targets up to booked meeting.",
+                    "human_approval",
+                    60,
+                    "Sreelakshmi Ajith K",
+                    "",
+                    json.dumps(["email", "linkedin", "whatsapp"]),
+                    "Day 0 Value Note · Day 2 LinkedIn · Day 4 WhatsApp · Day 7 Follow-up",
+                    1,
+                    "High-intent founder/investor qualification ending at a booked 30-min advisor call & HubSpot deal handoff.",
+                    "active",
+                    now_s,
+                ),
             )
 
         integrations = [

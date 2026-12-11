@@ -510,3 +510,315 @@ def run_daily_sync_and_queue(team_track: str = "all") -> Dict[str, Any]:
         f"Portal sync: +{portal_res.get('inserted', 0)} new, {portal_res.get('updated', 0)} updated; drafted outreach for {len(drafted_for)} Qualified record(s).",
     )
     return {"portal_sync": portal_res, "drafted_for": drafted_for}
+
+
+def run_agent_pipeline_for_prospect(prospect_id: int, channels: Optional[List[str]] = None) -> Dict[str, Any]:
+    """Runs Contact Enrichment -> Multi-Channel Outreach Drafting -> HubSpot Sync on one real organization."""
+    db = db_store.get_db()
+    try:
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+        if not prospect:
+            raise ValueError("Prospect not found")
+        existing_seqs = db.query_all("SELECT id FROM outreach_sequences WHERE prospect_id = ?", (prospect_id,))
+    finally:
+        db.close()
+
+    steps_trace: List[Dict[str, Any]] = []
+    if not (prospect.get("email") or "").strip():
+        scan_res = enrich_prospect_contact(prospect_id)
+        found_email = (scan_res.get("scan") or {}).get("email") or ""
+        steps_trace.append({
+            "agent": "Contact & Website Agent",
+            "status": "found_email" if found_email else "form_fallback",
+            "detail": f"Found {found_email}" if found_email else "Scanned site; no public email found — form channel ready.",
+        })
+    else:
+        steps_trace.append({
+            "agent": "Contact & Website Agent",
+            "status": "verified",
+            "detail": f"Verified contact: {prospect['email']}",
+        })
+
+    if not existing_seqs and not prospect.get("outreach_paused"):
+        ch_list = channels or ["email", "linkedin", "whatsapp"]
+        created = generate_outreach_sequence(prospect_id, ch_list)
+        steps_trace.append({
+            "agent": "Email & Messaging Agent",
+            "status": "drafted",
+            "detail": f"Drafted {len(created)} step(s) across {', '.join(ch_list)}.",
+        })
+    else:
+        steps_trace.append({
+            "agent": "Email & Messaging Agent",
+            "status": "skipped_existing",
+            "detail": f"Kept {len(existing_seqs)} existing sequence step(s).",
+        })
+
+    db = db_store.get_db()
+    try:
+        fresh = db.query_one("SELECT * FROM prospects WHERE id = ?", (prospect_id,))
+    finally:
+        db.close()
+    hs_res = hubspot_connector.sync_prospect_to_hubspot(fresh)
+    steps_trace.append({
+        "agent": "HubSpot Handoff Agent",
+        "status": hs_res.get("mode", "queued"),
+        "detail": hs_res.get("hubspot_sync_status", "Synced"),
+    })
+    db_store.log_activity("Pipeline Runner", "agent_pipeline", f"Ran full pre-meeting prep for {fresh['company_name']}.", prospect_id=prospect_id)
+    return {"prospect": fresh, "steps": steps_trace}
+
+
+def redraft_sequence_step(sequence_id: int, tone: str = "consultative", custom_angle: str = "") -> Dict[str, Any]:
+    """Rewrites a pending outreach draft using gemini-4-hydrogen (if configured) or UK B2B templates."""
+    db = db_store.get_db()
+    try:
+        seq = db.query_one("SELECT * FROM outreach_sequences WHERE id = ?", (sequence_id,))
+        if not seq:
+            raise ValueError("Outreach step not found")
+        if seq["status"] == "sent":
+            raise ValueError("Cannot rewrite an already dispatched touchpoint")
+        prospect = db.query_one("SELECT * FROM prospects WHERE id = ?", (seq["prospect_id"],))
+    finally:
+        db.close()
+
+    org = prospect.get("company_name") or prospect.get("domain")
+    first = ((prospect.get("contact_name") or "").strip().split(" ")[0] if prospect.get("contact_name") else "Team")
+    owner = prospect.get("assigned_owner") or "Panagiotis Dimitrelis"
+    book_link = f"/book/{prospect.get('booking_token')}"
+    sector = prospect.get("sector") or "growth startups"
+    tone_l = (tone or "consultative").strip().lower()
+
+    new_subj = seq["subject"]
+    new_body = seq["body"]
+
+    ai_txt = None
+    if os.environ.get("GEMINI_API_KEY"):
+        ai_txt = _call_gemini_hydrogen(
+            f"Rewrite this {seq['channel']} outreach step #{seq['step_number']} in a {tone_l} British B2B style "
+            f"for {first} at {org} ({sector}). Keep booking link {book_link} intact. "
+            f"Angle to emphasize: {custom_angle or prospect.get('draft_pitch_seed') or 'mutual cohort & partner value'}. "
+            f"Return line 1 as 'Subject: ...' then blank line then body."
+        )
+    if ai_txt and "Subject:" in ai_txt:
+        parts = ai_txt.split("\n", 1)
+        cand_s = parts[0].replace("Subject:", "").strip()
+        cand_b = parts[1].strip()
+        if len(cand_s) >= 3 and len(cand_b) >= 20:
+            new_subj, new_body = cand_s, cand_b
+    else:
+        angle_line = f"{custom_angle.strip()}\n\n" if custom_angle.strip() else ""
+        if tone_l == "concise":
+            new_subj = f"Quick question — Eupnea × {org}"
+            new_body = (
+                f"Hi {first},\n\n"
+                f"{angle_line}"
+                f"We collaborate with select {sector} hubs for the Eupnea UK Market Entry Accelerator and see strong alignment with {org}.\n\n"
+                f"Open to a brief 15-min intro this week? Pick a slot here: {book_link}\n\n"
+                f"Best regards,\n{owner}"
+            )
+        elif tone_l == "executive":
+            new_subj = f"Executive Partnership Brief: Eupnea × {org}"
+            new_body = (
+                f"Dear {first},\n\n"
+                f"{angle_line}"
+                f"Ahead of our upcoming cohort cycle, Eupnea is building direct strategic relationships with high-impact organisations across {sector}.\n\n"
+                f"If exploring co-hosted founder briefings or programme alignment is timely, you can reserve a 20-minute discussion directly here: {book_link}\n\n"
+                f"Kind regards,\n{owner}\nEupnea Consulting & Accelerator"
+            )
+        else:
+            new_subj = f"Eupnea UK Accelerator × {org}"
+            new_body = (
+                f"Dear {first},\n\n"
+                f"{angle_line}"
+                f"We run Eupnea's UK Market Entry Accelerator helping founders with go-to-market readiness and partner introductions across {sector}.\n\n"
+                f"I would welcome a short 20-minute call to explore how {org} and our team can work together: {book_link}\n\n"
+                f"Kind regards,\n{owner}"
+            )
+
+    db = db_store.get_db()
+    try:
+        db.execute("UPDATE outreach_sequences SET subject = ?, body = ? WHERE id = ?", (new_subj, new_body, sequence_id))
+        updated = db.query_one("SELECT * FROM outreach_sequences WHERE id = ?", (sequence_id,))
+        db.commit()
+    finally:
+        db.close()
+    db_store.log_activity("Outreach Writer", "redraft_step", f"Polished Step {seq['step_number']} ({tone_l}) for {org}.", prospect_id=prospect["id"])
+    return updated
+
+
+def process_followup_queue(team_track: str = "all") -> Dict[str, Any]:
+    """Checks non-paused organizations in active outreach and queues follow-up drafts if none pending."""
+    db = db_store.get_db()
+    try:
+        q = "SELECT * FROM prospects WHERE outreach_paused = 0 AND pipeline_stage IN ('Outreach Drafted', 'Outreach Active', 'Contact Verified')"
+        params: List[Any] = []
+        if team_track in ("accelerator", "sales"):
+            q += " AND team_track = ?"
+            params.append(team_track)
+        rows = db.query_all(q, params)
+    finally:
+        db.close()
+
+    queued_orgs: List[str] = []
+    promoted_followups = 0
+    for p in rows[:25]:
+        db = db_store.get_db()
+        try:
+            seqs = db.query_all("SELECT * FROM outreach_sequences WHERE prospect_id = ? ORDER BY step_number ASC", (p["id"],))
+            sent_cnt = sum(1 for s in seqs if s["status"] == "sent")
+            pending_cnt = sum(1 for s in seqs if s["status"] in ("draft_pending_approval", "scheduled_followup"))
+            if sent_cnt > 0 and pending_cnt > 0:
+                for s in seqs:
+                    if s["status"] == "draft_pending_approval" and int(s["step_number"]) > 1:
+                        db.execute("UPDATE outreach_sequences SET status = 'scheduled_followup' WHERE id = ?", (s["id"],))
+                        promoted_followups += 1
+                db.commit()
+        finally:
+            db.close()
+        if not seqs and p.get("email"):
+            generate_outreach_sequence(p["id"], ["email", "linkedin"])
+            queued_orgs.append(p["company_name"])
+
+    db_store.log_activity(
+        "Follow-Up Agent",
+        "followup_scan",
+        f"Checked cadence queue: prepared {len(queued_orgs)} new sequence(s), queued {promoted_followups} scheduled follow-up step(s).",
+    )
+    return {"checked": len(rows), "newly_drafted": len(queued_orgs), "promoted_followups": promoted_followups}
+
+
+def get_ai_agents_dashboard(team_track: str = "all") -> Dict[str, Any]:
+    """Returns real SQL telemetry for the 6 pre-meeting AI agents, campaigns, and agent run logs."""
+    db = db_store.get_db()
+    try:
+        where = ""
+        params: List[Any] = []
+        if team_track in ("accelerator", "sales"):
+            where = "WHERE team_track = ?"
+            params.append(team_track)
+        prospects = db.query_all(f"SELECT * FROM prospects {where}", params)
+        seqs = db.query_all("SELECT s.*, p.team_track FROM outreach_sequences s JOIN prospects p ON p.id = s.prospect_id")
+        if team_track in ("accelerator", "sales"):
+            seqs = [s for s in seqs if s.get("team_track") == team_track]
+        msgs = db.query_all("SELECT m.*, p.team_track FROM conversation_messages m JOIN prospects p ON p.id = m.prospect_id")
+        if team_track in ("accelerator", "sales"):
+            msgs = [m for m in msgs if m.get("team_track") == team_track]
+        mtgs = db.query_all("SELECT mt.*, p.team_track FROM meetings mt JOIN prospects p ON p.id = mt.prospect_id")
+        if team_track in ("accelerator", "sales"):
+            mtgs = [mt for mt in mtgs if mt.get("team_track") == team_track]
+        campaigns = db.query_all("SELECT * FROM campaigns ORDER BY id ASC")
+        logs = db.query_all("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 25")
+    finally:
+        db.close()
+
+    total_p = len(prospects)
+    qualified_p = sum(1 for p in prospects if p.get("portal_qualification_status") == "Qualified")
+    with_email = sum(1 for p in prospects if (p.get("email") or "").strip())
+    missing_email = total_p - with_email
+    pending_drafts = sum(1 for s in seqs if s.get("status") == "draft_pending_approval")
+    sched_followups = sum(1 for s in seqs if s.get("status") == "scheduled_followup")
+    sent_steps = sum(1 for s in seqs if s.get("status") == "sent")
+    paused_on_reply = sum(1 for s in seqs if (s.get("status") or "").startswith("cancelled_"))
+    inbound_replies = sum(1 for m in msgs if m.get("direction") == "inbound")
+    pending_triage = sum(1 for m in msgs if m.get("direction") == "inbound" and m.get("status") == "pending_review")
+    booked_cnt = sum(1 for mt in mtgs if mt.get("status") == "scheduled")
+    hs_synced = sum(1 for p in prospects if (p.get("hubspot_contact_id") or "").strip())
+
+    agents = [
+        {
+            "key": "prospecting",
+            "step": "01",
+            "name": "Prospecting & Deduplication Agent",
+            "role": "Discovers targets across Eupnea Portal, Investor Network, HubSpot & CSV and blocks duplicates.",
+            "guardrails": "Deduplicates against HubSpot Contact/Domain + local PostgreSQL `sales_p5` before ingest.",
+            "inputs": "Accelerator Portal (/api/platforms), Investor Discovery, HubSpot Contacts, CSV",
+            "outputs": "Scored organization records with track, fit score & listing method",
+            "metric_primary": f"{total_p} Total Synced",
+            "metric_secondary": f"{qualified_p} Portal Qualified",
+            "run_label": "Sync New Prospects Now",
+            "can_run": True,
+        },
+        {
+            "key": "enrichment",
+            "step": "02",
+            "name": "Contact & Website Intelligence Agent",
+            "role": "Visits live target websites (/contact, /about) to extract genuine public emails, LinkedIn URLs & listing forms.",
+            "guardrails": "Zero guessed/synthetic emails — only extracts verified public mailto/text or website form links.",
+            "inputs": "Website URL, Submission Form URL, Portal Notes",
+            "outputs": "Verified Email, LinkedIn Profile URL, Page Summary & Qualification Stage",
+            "metric_primary": f"{with_email} Verified Emails",
+            "metric_secondary": f"{missing_email} Missing / Form-Only",
+            "run_label": "Scan Next 8 Websites",
+            "can_run": True,
+        },
+        {
+            "key": "outreach_writer",
+            "step": "03",
+            "name": "Email & Multi-Channel Messaging Agent",
+            "role": "Writes personalised British B2B initial outreach across Email, LinkedIn, WhatsApp & Portal Forms.",
+            "guardrails": "Human-in-the-loop review queue before sending; injects personal `/book/<token>` calendar URL.",
+            "inputs": "Portal Pitch Seed, Listing Method, Track Playbook (`gemini-4-hydrogen` / UK Writer)",
+            "outputs": "Editable Step-1 Drafts queued cleanly in Outreach Queue",
+            "metric_primary": f"{pending_drafts} Drafts Pending",
+            "metric_secondary": f"{sent_steps} Dispatched Touches",
+            "run_label": "Draft Qualified Pending",
+            "can_run": True,
+        },
+        {
+            "key": "followup_cadence",
+            "step": "04",
+            "name": "Follow-Up Cadence & Safety Agent",
+            "role": "Schedules Day 2 / Day 5 / Day 9 follow-ups across Email, LinkedIn & WhatsApp until prospect replies.",
+            "guardrails": "Auto-pauses 100% of remaining steps immediately on reply, opt-out, or meeting confirmation.",
+            "inputs": "Active Dispatched Sequences & Playbook Daily Limits",
+            "outputs": "Scheduled Follow-Ups & Pause Lock State",
+            "metric_primary": f"{sched_followups} Follow-Ups Queued",
+            "metric_secondary": f"{paused_on_reply} Auto-Paused on Reply",
+            "run_label": "Check Due Follow-Ups",
+            "can_run": True,
+        },
+        {
+            "key": "reply_triage",
+            "step": "05",
+            "name": "Reply Triage & Objection Agent",
+            "role": "Classifies inbound prospect replies (Meeting Requested, Needs Info, Referral, Timing, Opt-Out) with confidence scores.",
+            "guardrails": "Never auto-replies unchecked; proposes slot-populated Europe/London reply for quick sign-off.",
+            "inputs": "Inbound Email, LinkedIn & WhatsApp Replies",
+            "outputs": "Intent Tag, Confidence %, Editable Reply & Slot Links",
+            "metric_primary": f"{pending_triage} Awaiting Review",
+            "metric_secondary": f"{inbound_replies} Total Replies Logged",
+            "run_label": "Open Conversations",
+            "can_run": False,
+        },
+        {
+            "key": "meeting_handoff",
+            "step": "06",
+            "name": "Meeting Booking & HubSpot Handoff Agent",
+            "role": "Books confirmed UK time slots, generates Advisor Pre-Call Briefs, and pushes Contacts, Deals & Meetings to HubSpot.",
+            "guardrails": "Prevents double-booking of Europe/London slots & syncs exact CRM stage cleanly.",
+            "inputs": "Self-Booking `/book/<token>` or Manual Slot Selection + Enrichment Memory",
+            "outputs": "Confirmed Meeting, `.ics` Calendar Invite, Handoff Dossier & HubSpot Sync",
+            "metric_primary": f"{booked_cnt} Meetings Booked",
+            "metric_secondary": f"{hs_synced} HubSpot Synced",
+            "run_label": "Push Updates to HubSpot",
+            "can_run": True,
+        },
+    ]
+
+    return {
+        "agents": agents,
+        "campaigns": campaigns,
+        "logs": logs,
+        "summary": {
+            "total_prospects": total_p,
+            "qualified": qualified_p,
+            "with_email": with_email,
+            "pending_approvals": pending_drafts,
+            "scheduled_followups": sched_followups,
+            "sent_steps": sent_steps,
+            "pending_triage": pending_triage,
+            "booked_meetings": booked_cnt,
+            "hubspot_synced": hs_synced,
+        },
+    }

@@ -84,3 +84,35 @@ def generate_uk_booking_slots(days_ahead: int = 7) -> List[Dict[str, str]]:
             if len(slots) >= 12:
                 break
     return slots
+
+
+def generate_meeting_ics(meeting: Dict[str, Any]) -> str:
+    """Builds an RFC 5545 .ics calendar invite for a booked meeting."""
+    def _fmt(dt_str: str) -> str:
+        clean = (dt_str or "").strip().replace("-", "").replace(":", "").replace(" ", "T")
+        if len(clean) == 13:
+            clean += "00"
+        return clean + "Z"
+
+    uid = f"eupnea-mtg-{meeting.get('id', '0')}@eupnea.co.uk"
+    start_ics = _fmt(meeting.get("slot_start") or "")
+    end_ics = _fmt(meeting.get("slot_end") or "")
+    summary = f"Eupnea Call — {meeting.get('company_name', 'Partner')} ({meeting.get('host_owner', 'Eupnea')})"
+    desc = (meeting.get("handoff_brief") or "").replace("\r", " ").replace("\n", "\\n")
+    loc = meeting.get("meeting_link") or "https://meetings.hubspot.com/eupnea/intro"
+    return "\r\n".join(
+        [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Eupnea Growth & Partnerships Desk//EN",
+            "BEGIN:VEVENT",
+            f"UID:{uid}",
+            f"DTSTART:{start_ics}",
+            f"DTEND:{end_ics}",
+            f"SUMMARY:{summary}",
+            f"LOCATION:{loc}",
+            f"DESCRIPTION:{desc}",
+            "END:VEVENT",
+            "END:VCALENDAR",
+        ]
+    )

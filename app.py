@@ -176,6 +176,32 @@ class UpdateProspectRequest(BaseModel):
     pause_reason: Optional[str] = None
 
 
+class SaveCampaignRequest(BaseModel):
+    id: Optional[int] = None
+    name: str
+    team_track: str = "accelerator"
+    icp_description: str = ""
+    approval_mode: str = "human_approval"
+    daily_limit: int = Field(default=50, ge=5, le=250)
+    sender_name: str = "Panagiotis Dimitrelis"
+    sender_email: str = ""
+    follow_up_cadence: str = "Day 0 Intro · Day 2 LinkedIn · Day 5 Follow-up · Day 9 Final Check-in"
+    channels: List[str] = ["email", "linkedin", "whatsapp"]
+    auto_pause_on_reply: bool = True
+    playbook_notes: str = ""
+    status: str = "active"
+
+
+class RedraftSequenceRequest(BaseModel):
+    sequence_id: int
+    tone: str = "consultative"
+    custom_angle: str = ""
+
+
+class RunPipelineRequest(BaseModel):
+    channels: List[str] = ["email", "linkedin", "whatsapp"]
+
+
 @app.get("/favicon.ico")
 def favicon():
     return Response(status_code=204)
@@ -230,7 +256,11 @@ def get_overview(team_track: str = Query("all")):
         if team_track in ("accelerator", "sales"):
             where = "WHERE team_track = ?"
             params.append(team_track)
-        prospects = db.query_all(f"SELECT pipeline_stage, portal_qualification_status, source_system, email, hubspot_contact_id FROM prospects {where}", params)
+        prospects = db.query_all(
+            f"SELECT id, company_name, domain, team_track, pipeline_stage, portal_qualification_status, source_system, email, fit_score, assigned_owner, hubspot_contact_id FROM prospects {where}",
+            params,
+        )
+        all_prospects = db.query_all("SELECT id, team_track, pipeline_stage, portal_qualification_status, email, hubspot_contact_id FROM prospects")
 
         stage_counts: Dict[str, int] = {}
         qual_counts: Dict[str, int] = {}
@@ -243,13 +273,69 @@ def get_overview(team_track: str = Query("all")):
             sr = p["source_system"] or "manual"
             source_counts[sr] = source_counts.get(sr, 0) + 1
 
+        def _track_stats(tr: str) -> Dict[str, int]:
+            sub = [r for r in all_prospects if r.get("team_track") == tr]
+            return {
+                "total": len(sub),
+                "qualified": sum(1 for r in sub if r.get("portal_qualification_status") == "Qualified"),
+                "with_email": sum(1 for r in sub if (r.get("email") or "").strip()),
+                "active_outreach": sum(1 for r in sub if r.get("pipeline_stage") in ("Outreach Drafted", "Outreach Active")),
+                "replied": sum(1 for r in sub if r.get("pipeline_stage") == "Replied"),
+                "booked": sum(1 for r in sub if r.get("pipeline_stage") == "Meeting Booked"),
+                "hubspot_synced": sum(1 for r in sub if (r.get("hubspot_contact_id") or "").strip()),
+            }
+
+        track_breakdown = {
+            "accelerator": _track_stats("accelerator"),
+            "sales": _track_stats("sales"),
+        }
+
+        all_seqs = db.query_all("SELECT id, prospect_id, status FROM outreach_sequences")
+        seq_pids = {int(s["prospect_id"]) for s in all_seqs}
+        pending_drafts_rows = db.query_all(
+            """
+            SELECT s.id, s.prospect_id, s.channel, s.step_number, s.subject, p.company_name, p.email
+            FROM outreach_sequences s
+            JOIN prospects p ON p.id = s.prospect_id
+            WHERE s.status IN ('draft_pending_approval', 'scheduled_followup')
+            ORDER BY s.id DESC LIMIT 6
+            """
+        )
+        pending_replies_rows = db.query_all(
+            """
+            SELECT m.id, m.prospect_id, m.channel, m.reply_intent, m.intent_confidence, p.company_name
+            FROM conversation_messages m
+            JOIN prospects p ON p.id = m.prospect_id
+            WHERE m.direction = 'inbound' AND m.status = 'pending_review'
+            ORDER BY m.id DESC LIMIT 6
+            """
+        )
+        upcoming_meetings_rows = db.query_all(
+            "SELECT id, prospect_id, company_name, slot_start, host_owner, meeting_link FROM meetings WHERE status = 'scheduled' ORDER BY slot_start ASC LIMIT 6"
+        )
+
+        ready_to_draft = [
+            {"id": p["id"], "company_name": p["company_name"], "domain": p["domain"], "fit_score": p["fit_score"], "email": p["email"]}
+            for p in prospects
+            if p.get("portal_qualification_status") == "Qualified" and int(p["id"]) not in seq_pids
+        ][:6]
+        missing_email_qualified = [
+            {"id": p["id"], "company_name": p["company_name"], "domain": p["domain"], "fit_score": p["fit_score"]}
+            for p in prospects
+            if p.get("portal_qualification_status") == "Qualified" and not (p.get("email") or "").strip()
+        ][:6]
+
         pending_approvals = int((db.query_one("SELECT COUNT(*) AS c FROM outreach_sequences WHERE status = 'draft_pending_approval'") or {}).get("c") or 0)
+        scheduled_followups = int((db.query_one("SELECT COUNT(*) AS c FROM outreach_sequences WHERE status = 'scheduled_followup'") or {}).get("c") or 0)
         sent_outreach = int((db.query_one("SELECT COUNT(*) AS c FROM outreach_sequences WHERE status = 'sent'") or {}).get("c") or 0)
         pending_replies = int((db.query_one("SELECT COUNT(*) AS c FROM conversation_messages WHERE direction = 'inbound' AND status = 'pending_review'") or {}).get("c") or 0)
+        total_replies = int((db.query_one("SELECT COUNT(*) AS c FROM conversation_messages WHERE direction = 'inbound'") or {}).get("c") or 0)
         meetings_booked = int((db.query_one("SELECT COUNT(*) AS c FROM meetings WHERE status = 'scheduled'") or {}).get("c") or 0)
+        campaigns_count = int((db.query_one("SELECT COUNT(*) AS c FROM campaigns WHERE status = 'active'") or {}).get("c") or 0)
+        integrations_summary = db.query_all("SELECT key, label, provider_name, status FROM integrations_config ORDER BY key")
         hubspot_synced = sum(1 for p in prospects if (p.get("hubspot_contact_id") or "").strip())
         with_email = sum(1 for p in prospects if (p.get("email") or "").strip())
-        logs = db.query_all("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 20")
+        logs = db.query_all("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 25")
     finally:
         db.close()
 
@@ -259,14 +345,26 @@ def get_overview(team_track: str = Query("all")):
             "qualified_count": qual_counts.get("Qualified", 0),
             "with_email": with_email,
             "pending_approvals": pending_approvals,
+            "scheduled_followups": scheduled_followups,
             "sent_outreach": sent_outreach,
             "pending_replies": pending_replies,
+            "total_replies": total_replies,
             "meetings_booked": meetings_booked,
             "hubspot_synced": hubspot_synced,
+            "active_campaigns": campaigns_count,
         },
         "stage_counts": stage_counts,
         "qualification_counts": qual_counts,
         "source_counts": source_counts,
+        "track_breakdown": track_breakdown,
+        "action_queue": {
+            "pending_drafts": pending_drafts_rows,
+            "pending_replies": pending_replies_rows,
+            "upcoming_meetings": upcoming_meetings_rows,
+            "ready_to_draft": ready_to_draft,
+            "missing_email_qualified": missing_email_qualified,
+        },
+        "integrations_summary": integrations_summary,
         "hubspot_status": hubspot_connector.test_hubspot_connection(),
         "storage": db_store.get_storage_info(),
         "activity_logs": logs,
@@ -291,8 +389,33 @@ def list_prospects(
     db = db_store.get_db()
     try:
         all_rows = db.query_all("SELECT * FROM prospects")
+        seq_rows = db.query_all("SELECT prospect_id, status FROM outreach_sequences")
+        msg_rows = db.query_all("SELECT prospect_id, direction FROM conversation_messages")
+        mtg_rows = db.query_all("SELECT prospect_id, status FROM meetings")
     finally:
         db.close()
+
+    seq_stats: Dict[int, Dict[str, int]] = {}
+    for s in seq_rows:
+        pid = int(s["prospect_id"])
+        st = seq_stats.setdefault(pid, {"total": 0, "pending": 0, "sent": 0})
+        st["total"] += 1
+        if s["status"] in ("draft_pending_approval", "scheduled_followup"):
+            st["pending"] += 1
+        elif s["status"] == "sent":
+            st["sent"] += 1
+
+    msg_stats: Dict[int, int] = {}
+    for m in msg_rows:
+        if m.get("direction") == "inbound":
+            pid = int(m["prospect_id"])
+            msg_stats[pid] = msg_stats.get(pid, 0) + 1
+
+    mtg_stats: Dict[int, int] = {}
+    for mt in mtg_rows:
+        if mt.get("status") == "scheduled":
+            pid = int(mt["prospect_id"])
+            mtg_stats[pid] = mtg_stats.get(pid, 0) + 1
 
     # Compute facet counts across full dataset first
     facets = {
@@ -383,6 +506,13 @@ def list_prospects(
     page_items = filtered[start:start + limit]
     for it in page_items:
         it.pop("_rel", None)
+        pid = int(it["id"])
+        sst = seq_stats.get(pid, {"total": 0, "pending": 0, "sent": 0})
+        it["seq_total"] = sst["total"]
+        it["seq_pending"] = sst["pending"]
+        it["seq_sent"] = sst["sent"]
+        it["inbound_replies_count"] = msg_stats.get(pid, 0)
+        it["meetings_count"] = mtg_stats.get(pid, 0)
 
     return {
         "total": total,
@@ -856,3 +986,185 @@ def save_integration(req: SaveIntegrationRequest):
         finally:
             db.close()
     return {"status": "success"}
+
+
+@app.get("/api/agents")
+def list_agents(team_track: str = Query("all")):
+    return sales_agents.get_ai_agents_dashboard(team_track)
+
+
+@app.post("/api/agents/{agent_key}/run")
+def run_agent_action(agent_key: str, team_track: str = Query("all")):
+    if agent_key == "prospecting":
+        res = eupnea_sync.sync_from_eupnea_portal(qualification_filter="all", limit=100, min_score=65)
+        return {"agent": agent_key, "summary": f"Synced +{res.get('inserted', 0)} new, {res.get('updated', 0)} updated from Portal.", "detail": res}
+    if agent_key == "enrichment":
+        res = bulk_scan_missing_contacts(limit=8)
+        return {"agent": agent_key, "summary": f"Scanned {res['scanned']} site(s), extracted {res['emails_found']} verified email(s).", "detail": res}
+    if agent_key == "outreach_writer":
+        res = sales_agents.run_daily_sync_and_queue(team_track)
+        return {"agent": agent_key, "summary": f"Drafted sequences for {len(res['drafted_for'])} Qualified organization(s).", "detail": res}
+    if agent_key == "followup_cadence":
+        res = sales_agents.process_followup_queue(team_track)
+        return {"agent": agent_key, "summary": f"Checked {res['checked']} active record(s); queued {res['promoted_followups']} follow-up step(s).", "detail": res}
+    if agent_key == "meeting_handoff":
+        res = sync_all_hubspot()
+        return {"agent": agent_key, "summary": f"Synchronized {res['synced_count']} records against HubSpot CRM.", "detail": res}
+    raise HTTPException(status_code=400, detail=f"Unsupported runnable agent key: {agent_key}")
+
+
+@app.get("/api/campaigns")
+def list_campaigns():
+    db = db_store.get_db()
+    try:
+        rows = db.query_all("SELECT * FROM campaigns ORDER BY id ASC")
+    finally:
+        db.close()
+    for r in rows:
+        try:
+            r["channels"] = json.loads(r.get("channels_json") or '["email","linkedin"]')
+        except Exception:
+            r["channels"] = ["email", "linkedin"]
+    return {"campaigns": rows}
+
+
+@app.post("/api/campaigns/save")
+def save_campaign(req: SaveCampaignRequest):
+    now_s = db_store.utc_now_str()
+    ch_json = json.dumps(req.channels or ["email", "linkedin"])
+    track = "sales" if req.team_track == "sales" else "accelerator"
+    db = db_store.get_db()
+    try:
+        if req.id:
+            db.execute(
+                """
+                UPDATE campaigns
+                SET name = ?, team_track = ?, icp_description = ?, approval_mode = ?,
+                    daily_limit = ?, sender_name = ?, sender_email = ?,
+                    follow_up_cadence = ?, channels_json = ?, auto_pause_on_reply = ?,
+                    playbook_notes = ?, status = ?
+                WHERE id = ?
+                """,
+                (
+                    req.name.strip(), track, req.icp_description.strip(), req.approval_mode.strip(),
+                    req.daily_limit, req.sender_name.strip(), req.sender_email.strip(),
+                    req.follow_up_cadence.strip(), ch_json, 1 if req.auto_pause_on_reply else 0,
+                    req.playbook_notes.strip(), req.status.strip(), req.id,
+                ),
+            )
+            cid = req.id
+        else:
+            cid = db.insert(
+                """
+                INSERT INTO campaigns (
+                    name, team_track, icp_description, approval_mode, daily_limit,
+                    sender_name, sender_email, channels_json, follow_up_cadence,
+                    auto_pause_on_reply, playbook_notes, status, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    req.name.strip(), track, req.icp_description.strip(), req.approval_mode.strip(),
+                    req.daily_limit, req.sender_name.strip(), req.sender_email.strip(), ch_json,
+                    req.follow_up_cadence.strip(), 1 if req.auto_pause_on_reply else 0,
+                    req.playbook_notes.strip(), req.status.strip(), now_s,
+                ),
+            )
+        row = db.query_one("SELECT * FROM campaigns WHERE id = ?", (cid,))
+        db.commit()
+    finally:
+        db.close()
+    db_store.log_activity("Playbook Manager", "save_campaign", f"Saved outreach playbook: {req.name.strip()} ({track}).")
+    return {"status": "success", "campaign": row}
+
+
+@app.post("/api/prospects/{prospect_id}/run-pipeline")
+def run_prospect_pipeline(prospect_id: int, req: RunPipelineRequest):
+    try:
+        return sales_agents.run_agent_pipeline_for_prospect(prospect_id, req.channels)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.get("/api/prospects/export-csv")
+def export_prospects_csv(team_track: str = Query("all"), portal_qualification: str = Query("all"), stage: str = Query("all")):
+    db = db_store.get_db()
+    try:
+        rows = db.query_all("SELECT * FROM prospects ORDER BY fit_score DESC, id ASC")
+    finally:
+        db.close()
+    filtered = [
+        r for r in rows
+        if (team_track == "all" or r.get("team_track") == team_track)
+        and (portal_qualification == "all" or r.get("portal_qualification_status") == portal_qualification)
+        and (stage == "all" or r.get("pipeline_stage") == stage)
+    ]
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "ID", "Company", "Domain", "Track", "Source", "Qualification", "Fit Score",
+        "Listing Method", "Email", "Website", "Pipeline Stage", "Owner", "HubSpot Sync", "Booking Path",
+    ])
+    for r in filtered:
+        writer.writerow([
+            r.get("id"), r.get("company_name"), r.get("domain"), r.get("team_track"),
+            r.get("source_system"), r.get("portal_qualification_status"), r.get("fit_score"),
+            r.get("listing_method"), r.get("email"), r.get("website_url"), r.get("pipeline_stage"),
+            r.get("assigned_owner"), r.get("hubspot_sync_status"), f"/book/{r.get('booking_token')}",
+        ])
+    return Response(
+        content=buf.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="eupnea-pre-meeting-pipeline.csv"'},
+    )
+
+
+@app.post("/api/outbox/redraft")
+def redraft_outbox_step(req: RedraftSequenceRequest):
+    try:
+        updated = sales_agents.redraft_sequence_step(req.sequence_id, req.tone, req.custom_angle)
+        return {"status": "success", "sequence": updated}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/outbox/process-followups")
+def process_outbox_followups(team_track: str = Query("all")):
+    return sales_agents.process_followup_queue(team_track)
+
+
+@app.get("/api/meetings/{meeting_id}/ics")
+def download_meeting_ics(meeting_id: int):
+    db = db_store.get_db()
+    try:
+        mtg = db.query_one("SELECT * FROM meetings WHERE id = ?", (meeting_id,))
+    finally:
+        db.close()
+    if not mtg:
+        raise HTTPException(status_code=404, detail="Meeting not found")
+    ics_text = tools_connector.generate_meeting_ics(mtg)
+    return Response(
+        content=ics_text,
+        media_type="text/calendar; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="eupnea-meeting-{meeting_id}.ics"'},
+    )
+
+
+@app.get("/api/architecture")
+def get_architecture_map():
+    return {
+        "hubspot_mapping": [
+            {"local_field": "company_name / domain", "hubspot_object": "Company", "hubspot_property": "name, domain", "direction": "Two-Way Sync"},
+            {"local_field": "email / contact_name / role / phone", "hubspot_object": "Contact", "hubspot_property": "email, firstname, lastname, jobtitle, phone", "direction": "Two-Way Sync & Dedupe"},
+            {"local_field": "pipeline_stage / team_track", "hubspot_object": "Deal", "hubspot_property": "dealname, dealstage (mapped stages)", "direction": "Push on Stage Change"},
+            {"local_field": "outreach_sequences + replies", "hubspot_object": "Engagement / Note", "hubspot_property": "hs_engagement_type, hs_timestamp", "direction": "Push on Dispatch / Reply"},
+            {"local_field": "meetings (slot_start, handoff_brief)", "hubspot_object": "Meeting", "hubspot_property": "hs_meeting_title, hs_meeting_body, SCHEDULED", "direction": "Push Immediately on Booking"},
+        ],
+        "workflow_stages": [
+            {"stage": "1. Prospecting", "owner": "Prospecting Agent", "sources": "Eupnea Accelerator Portal, Investor Discovery, HubSpot, CSV", "guardrail": "Domain + Email HubSpot Duplicate Guard"},
+            {"stage": "2. Contact & Research", "owner": "Website Intelligence Agent", "sources": "Live target website (/contact, /about)", "guardrail": "Public contacts & forms only — zero synthetic emails"},
+            {"stage": "3. Initial Outreach", "owner": "Email & Messaging Agent", "sources": "Outlook/Gmail SMTP, LinkedIn, WhatsApp, Portal Forms", "guardrail": "Human review approval gate + unique /book link"},
+            {"stage": "4. Follow-Up Cadence", "owner": "Follow-Up Cadence Agent", "sources": "Day 0 / Day 2 / Day 5 / Day 9 rules", "guardrail": "Auto-pauses immediately on any reply or opt-out"},
+            {"stage": "5. Reply Triage", "owner": "Reply Triage Agent", "sources": "Email, LinkedIn & WhatsApp replies", "guardrail": "Intent scoring + suggested Europe/London slot reply"},
+            {"stage": "6. Booking & Handoff", "owner": "Meeting Booker & HubSpot Agent", "sources": "Self-booking /book/<token>, .ics, HubSpot Deals & Meetings", "guardrail": "Pre-call brief + instant HubSpot pipeline handoff"},
+        ],
+    }
