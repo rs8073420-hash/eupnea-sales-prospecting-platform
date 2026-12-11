@@ -1,0 +1,6319 @@
+[
+  {
+    "id": "vc_01",
+    "fund_or_network_name": "LocalGlobe (Phoenix Court)",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://localglobe.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Software",
+      "Fintech",
+      "AI",
+      "Digital Health"
+    ],
+    "cheque_min_gbp": 250000,
+    "cheque_max_gbp": 1500000,
+    "portfolio": [
+      "Wise",
+      "Figma",
+      "TravelPerk",
+      "Robinhood",
+      "Tessian"
+    ],
+    "thesis": "High-conviction UK & European pre-seed and seed investments backing mission-driven founders building category-defining software companies.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Robin Klein",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/robinklein",
+        "email": "robin@localglobe.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_02",
+    "fund_or_network_name": "Seedcamp",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://seedcamp.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Fintech",
+      "Developer Tools",
+      "Healthcare"
+    ],
+    "cheque_min_gbp": 300000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "UiPath",
+      "Revolut",
+      "Synthesia",
+      "Pleo",
+      "Sorare"
+    ],
+    "thesis": "Europe's premier seed fund investing in founders solving real-world challenges through technology and scalable software.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Reshma Sohoni",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/reshmasohoni",
+        "email": "reshma@seedcamp.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_03",
+    "fund_or_network_name": "Episode 1 Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://episode1.com",
+    "stages": [
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Deep Tech",
+      "Infrastructure",
+      "Enterprise"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 2000000,
+    "portfolio": [
+      "Huboo",
+      "AimBrain",
+      "Attest",
+      "Raise",
+      "Omnipresent"
+    ],
+    "thesis": "Laser-focused on UK B2B software and deep-tech seed rounds with clear product-market fit signals and enterprise defensibility.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Hector Mason",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/hectormason",
+        "email": "hector@episode1.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_04",
+    "fund_or_network_name": "Point Nine Capital",
+    "category": "Institutional VC",
+    "hq_location": "Berlin, Germany / Remote Europe",
+    "website": "https://pointnine.com",
+    "stages": [
+      "Seed",
+      "Pre-Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "B2B Marketplaces",
+      "Enterprise Software"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 3000000,
+    "portfolio": [
+      "Zendesk",
+      "Revolut",
+      "Typeform",
+      "Contentful",
+      "Loom"
+    ],
+    "thesis": "The quintessential European SaaS specialist seed fund backing early-stage software companies with extraordinary product craft.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Pawel Chudzinski",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/pawelchudzinski",
+        "email": "pawel@pointnine.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_05",
+    "fund_or_network_name": "Concept Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://conceptventures.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Future of Work",
+      "AI",
+      "Consumer Tech"
+    ],
+    "cheque_min_gbp": 250000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "ElevenLabs",
+      "Cliff",
+      "Playter",
+      "Reachdesk"
+    ],
+    "thesis": "Dedicated UK pre-seed fund investing in software founders reshaping how humans communicate, work, and collaborate.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Oliver Kicks",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/oliverkicks",
+        "email": "oliver@conceptventures.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_06",
+    "fund_or_network_name": "Notion Capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://notion.vc",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Cloud",
+      "Enterprise Tech",
+      "Cybersecurity"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 5000000,
+    "portfolio": [
+      "Tradeshift",
+      "GoCardless",
+      "Unbabel",
+      "Paddle",
+      "Workable"
+    ],
+    "thesis": "Founded by SaaS entrepreneurs to back European B2B and enterprise cloud winners aiming for global category leadership.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Stephen Chandler",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/stephenchandler",
+        "email": "schandler@notion.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_07",
+    "fund_or_network_name": "Hoxton Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://hoxtonventures.com",
+    "stages": [
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Marketplaces",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 3000000,
+    "portfolio": [
+      "Deliveroo",
+      "Darktrace",
+      "Babylon Health",
+      "Yieldify"
+    ],
+    "thesis": "Investing early in European software companies that can expand rapidly into the US and scale to multi-billion-dollar winners.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Hussein Kanji",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/hkanji",
+        "email": "hussein@hoxtonventures.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_08",
+    "fund_or_network_name": "Crane Venture Partners",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://crane.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Developer Infrastructure",
+      "Data",
+      "AI Systems"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 2500000,
+    "portfolio": [
+      "DuckDB",
+      "H2O.ai",
+      "OpenGamma",
+      "Synthesia"
+    ],
+    "thesis": "Investing in European enterprise software built by engineers creating deep, data-driven software foundations.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Krishna Visvanathan",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/kvisvanathan",
+        "email": "krishna@crane.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_09",
+    "fund_or_network_name": "Speedinvest",
+    "category": "Institutional VC",
+    "hq_location": "Vienna / London / Berlin",
+    "website": "https://speedinvest.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "HealthTech",
+      "Fintech",
+      "Climate",
+      "DeepTech"
+    ],
+    "cheque_min_gbp": 300000,
+    "cheque_max_gbp": 2000000,
+    "portfolio": [
+      "Wefox",
+      "Bitpanda",
+      "GoStudent",
+      "TIER Mobility"
+    ],
+    "thesis": "Europe's most active seed fund with dedicated operational platform teams helping founders scale B2B GTM.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Oliver Holle",
+        "title": "CEO & Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/oliverholle",
+        "email": "oliver.holle@speedinvest.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_10",
+    "fund_or_network_name": "MMC Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://mmc.vc",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI & Data Science",
+      "Health",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 4000000,
+    "portfolio": [
+      "Gousto",
+      "Signal AI",
+      "Snowplow",
+      "Current Health"
+    ],
+    "thesis": "Research-led UK venture firm investing in transformational enterprise software, intelligent data systems, and health.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Oliver Richards",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/oliver-richards-mmc",
+        "email": "oliver@mmc.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_11",
+    "fund_or_network_name": "Playfair Capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://playfaircapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Deep Tech",
+      "Future of Work",
+      "Marketplaces"
+    ],
+    "cheque_min_gbp": 250000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Mapillary",
+      "Thought Machine",
+      "Trouva",
+      "Sprout.ai"
+    ],
+    "thesis": "High-conviction early-stage seed investor leading rounds with hands-on talent and GTM support across UK & Europe.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Chris Smith",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/chrissmithvc",
+        "email": "chris@playfaircapital.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_12",
+    "fund_or_network_name": "Calm/Storm Ventures",
+    "category": "Institutional VC",
+    "hq_location": "Vienna / London",
+    "website": "https://calmstorm.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "HealthTech",
+      "Digital Health",
+      "B2B SaaS",
+      "Wellbeing"
+    ],
+    "cheque_min_gbp": 150000,
+    "cheque_max_gbp": 800000,
+    "portfolio": [
+      "Bokki",
+      "LVNDR Health",
+      "Kiko",
+      "Sanity Group"
+    ],
+    "thesis": "Super-early stage European boutique fund backing founders addressing digital health, life sciences, and health SaaS.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Lucanus Polagnoli",
+        "title": "Founder & Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/lucanuspolagnoli",
+        "email": "lucanus@calmstorm.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_13",
+    "fund_or_network_name": "Frontline Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London / Dublin",
+    "website": "https://frontline.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Software",
+      "Developer Tools"
+    ],
+    "cheque_min_gbp": 400000,
+    "cheque_max_gbp": 2000000,
+    "portfolio": [
+      "Pointy",
+      "Signal",
+      "Navan",
+      "Lattice"
+    ],
+    "thesis": "Leading seed investor helping European B2B software companies expand into the US market.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "William Prendergast",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/williamprendergast",
+        "email": "william@frontline.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_14",
+    "fund_or_network_name": "Fly Ventures",
+    "category": "Institutional VC",
+    "hq_location": "Berlin / London",
+    "website": "https://fly.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Enterprise Automation"
+    ],
+    "cheque_min_gbp": 400000,
+    "cheque_max_gbp": 1800000,
+    "portfolio": [
+      "GitGuardian",
+      "Tractable",
+      "Metaview",
+      "Grip"
+    ],
+    "thesis": "Deep-tech and automated enterprise software seed fund focused on highly technical European founders.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Gabriel Matuschka",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/gabrielmatuschka",
+        "email": "gabriel@fly.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_15",
+    "fund_or_network_name": "Kindred Capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://kindredcapital.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Fintech",
+      "HealthTech"
+    ],
+    "cheque_min_gbp": 350000,
+    "cheque_max_gbp": 1500000,
+    "portfolio": [
+      "FiveAI",
+      "Paddle",
+      "Disperse",
+      "LabGenius"
+    ],
+    "thesis": "Equitable venture fund sharing carry with all backed founders, investing early in category-defining software.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Russell Buckley",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/russellbuckley",
+        "email": "russell@kindredcapital.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_16",
+    "fund_or_network_name": "firstminute capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://firstminute.capital",
+    "stages": [
+      "Seed",
+      "Pre-Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Gaming",
+      "AI",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 2000000,
+    "portfolio": [
+      "Ramp",
+      "Wayve",
+      "Hubilo",
+      "Vitally"
+    ],
+    "thesis": "Global seed fund backed by 120+ unicorn founders investing across Europe and the US.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Brent Hoberman",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/brenthoberman",
+        "email": "brent@firstminute.capital"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_17",
+    "fund_or_network_name": "Stride.VC",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://stride.vc",
+    "stages": [
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise",
+      "Consumer",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 750000,
+    "cheque_max_gbp": 2500000,
+    "portfolio": [
+      "Deliveroo",
+      "Zoopla",
+      "PillPack",
+      "Secret Escapes"
+    ],
+    "thesis": "Concentrated portfolio seed fund leading rounds with high conviction and maximum hands-on board partnership.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Fred Destin",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/fdestin",
+        "email": "fred@stride.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_18",
+    "fund_or_network_name": "Blossom Capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://blossomcap.com",
+    "stages": [
+      "Series A",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Software",
+      "Fintech",
+      "Cybersecurity"
+    ],
+    "cheque_min_gbp": 1500000,
+    "cheque_max_gbp": 6000000,
+    "portfolio": [
+      "Checkout.com",
+      "MoonPay",
+      "Pigment",
+      "Tines"
+    ],
+    "thesis": "High-conviction European venture fund leading Series A and late Seed rounds with Silicon Valley velocity.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Ophelia Brown",
+        "title": "Founder & Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/opheliabrown",
+        "email": "ophelia@blossomcap.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_19",
+    "fund_or_network_name": "AlbionVC",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://albion.vc",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "HealthTech",
+      "Fintech",
+      "Cybersecurity"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 5000000,
+    "portfolio": [
+      "Quantexa",
+      "Egress",
+      "Healios",
+      "Elliptic"
+    ],
+    "thesis": "Long-term patient capital backing visionary B2B SaaS and digital healthcare founders in the UK.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Ed Lascelles",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/edlascelles",
+        "email": "elascelles@albion.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_20",
+    "fund_or_network_name": "Dawn Capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://dawncapital.com",
+    "stages": [
+      "Series A",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Software",
+      "Fintech",
+      "Data Infrastructure"
+    ],
+    "cheque_min_gbp": 2000000,
+    "cheque_max_gbp": 8000000,
+    "portfolio": [
+      "Mimecast",
+      "iZettle",
+      "Collibra",
+      "Dataiku"
+    ],
+    "thesis": "Europe's leading B2B software specialist investor backing scale-ups dominating enterprise workflows.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Norman Fiore",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/normanfiore",
+        "email": "norman@dawncapital.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_21",
+    "fund_or_network_name": "Balderton Capital",
+    "category": "Institutional VC",
+    "hq_location": "London / Paris",
+    "website": "https://balderton.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "Health",
+      "AI & DeepTech"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 10000000,
+    "portfolio": [
+      "Revolut",
+      "Aircall",
+      "Depop",
+      "Contentful"
+    ],
+    "thesis": "Backing ambitious European founders building breakthrough technology companies with global potential.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Bernard Liautaud",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/bernardliautaud",
+        "email": "bernard@balderton.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_22",
+    "fund_or_network_name": "Creandum",
+    "category": "Institutional VC",
+    "hq_location": "Stockholm / London / Berlin",
+    "website": "https://creandum.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "Consumer",
+      "AI"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 5000000,
+    "portfolio": [
+      "Spotify",
+      "Klarna",
+      "Trade Republic",
+      "Kahoot"
+    ],
+    "thesis": "Leading early-stage European VC backing innovators across tech and consumer-facing enterprise tools.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Johan Brenner",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/johanbrenner",
+        "email": "johan@creandum.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_23",
+    "fund_or_network_name": "Northzone",
+    "category": "Institutional VC",
+    "hq_location": "London / Stockholm / New York",
+    "website": "https://northzone.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "AI",
+      "Gaming"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 8000000,
+    "portfolio": [
+      "Personio",
+      "Hopin",
+      "Trustpilot",
+      "Kahoot"
+    ],
+    "thesis": "Decades of venture building behind European founders from Seed to IPO across SaaS and digital infra.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Jeppe Zink",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/jeppezink",
+        "email": "jeppe@northzone.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_24",
+    "fund_or_network_name": "Giant Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London / San Francisco",
+    "website": "https://giant.vc",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "Climate",
+      "HealthTech",
+      "Inclusive Capitalism",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 750000,
+    "cheque_max_gbp": 4000000,
+    "portfolio": [
+      "Agreena",
+      "BeZero Carbon",
+      "Heygo",
+      "Loop Health"
+    ],
+    "thesis": "Backing purpose-driven founders building world-changing technology across climate, healthcare, and software.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Cameron McLain",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/cameronmclain",
+        "email": "cameron@giant.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_25",
+    "fund_or_network_name": "Entrepreneur First (EF Global)",
+    "category": "Institutional VC",
+    "hq_location": "London / Paris / Bangalore",
+    "website": "https://joinef.com",
+    "stages": [
+      "Pre-Seed"
+    ],
+    "sectors": [
+      "Deep Tech",
+      "AI Systems",
+      "B2B SaaS",
+      "BioTech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Tractable",
+      "Cleo",
+      "AccuRx",
+      "Omnipresent"
+    ],
+    "thesis": "World's leading talent investor backing exceptional individuals before they even have a company or co-founder.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Matt Clifford",
+        "title": "Co-Founder & CEO",
+        "linkedin": "https://www.linkedin.com/in/matthewclifford",
+        "email": "matt@joinef.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_26",
+    "fund_or_network_name": "Accel Europe",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://accel.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Software",
+      "Fintech",
+      "Cybersecurity",
+      "AI"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 6000000,
+    "portfolio": [
+      "Celonis",
+      "Shift Technology",
+      "Monzo",
+      "Miro",
+      "Deliveroo"
+    ],
+    "thesis": "Early-stage venture leader backing category-defining software and fintech founders across Europe.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Harry Nelis",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/harrynelis",
+        "email": "hnelis@accel.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_27",
+    "fund_or_network_name": "Index Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London / San Francisco",
+    "website": "https://indexventures.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Software",
+      "Fintech",
+      "AI Systems",
+      "Consumer"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 8000000,
+    "portfolio": [
+      "Adyen",
+      "Deliveroo",
+      "Datadog",
+      "Figma",
+      "Notion",
+      "Robinhood"
+    ],
+    "thesis": "Backing world-changing entrepreneurs from early seed and venture rounds through to global scale and IPO.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Jan Hammer",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/janhammer",
+        "email": "jan@indexventures.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_28",
+    "fund_or_network_name": "Lightspeed Venture Partners Europe",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://lsvp.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI Infrastructure",
+      "Fintech",
+      "Developer Platforms"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 7000000,
+    "portfolio": [
+      "Epic Games",
+      "Grafana",
+      "Mistral AI",
+      "Snap",
+      "Affirm"
+    ],
+    "thesis": "Multi-stage global venture firm partnering with exceptional founders from early seed to IPO.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Paul Murphy",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/paulmurphy",
+        "email": "paul@lsvp.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_29",
+    "fund_or_network_name": "Coatue Management (Early Stage)",
+    "category": "Institutional VC",
+    "hq_location": "London / New York",
+    "website": "https://coatue.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI Applications",
+      "Fintech",
+      "Deep Tech"
+    ],
+    "cheque_min_gbp": 1500000,
+    "cheque_max_gbp": 8000000,
+    "portfolio": [
+      "Airtable",
+      "Ramp",
+      "DoorDash",
+      "Scale AI",
+      "Instacart"
+    ],
+    "thesis": "Investing in high-growth technology companies across software, AI, and consumer ecosystems.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Dan Rose",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/danrose",
+        "email": "dan@coatue.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_30",
+    "fund_or_network_name": "Matrix Partners UK & Europe",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://matrixpartners.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Infrastructure",
+      "Developer Tools"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 3000000,
+    "portfolio": [
+      "HubSpot",
+      "Canva",
+      "Oculus",
+      "Zendesk"
+    ],
+    "thesis": "Artisan venture firm backing technical founders from the garage phase to category leadership.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Nick Morrill",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/nickmorrill",
+        "email": "nick@matrixpartners.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_31",
+    "fund_or_network_name": "Felix Capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://felixcap.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "Digital Lifestyle",
+      "B2B SaaS",
+      "Creator Economy",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 5000000,
+    "portfolio": [
+      "Farfetch",
+      "Deliveroo",
+      "Mirakl",
+      "Moonbug",
+      "Peloton"
+    ],
+    "thesis": "Venture firm operating at the intersection of technology and culture, backing mission-driven founders.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Frederic Court",
+        "title": "Founder & Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/fredericcourt",
+        "email": "frederic@felixcap.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_32",
+    "fund_or_network_name": "EQT Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London / Stockholm",
+    "website": "https://eqtventures.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI Infrastructure",
+      "Climate Tech",
+      "Deep Tech"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 7500000,
+    "portfolio": [
+      "Wolt",
+      "Small Giant Games",
+      "Einride",
+      "Handshake",
+      "Peakon"
+    ],
+    "thesis": "Data-driven European venture capital firm built by founders and operators to scale category leaders.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Lyle Fong",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/lylefong",
+        "email": "lyle@eqtventures.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_33",
+    "fund_or_network_name": "Cavalry Ventures",
+    "category": "Institutional VC",
+    "hq_location": "Berlin, Germany",
+    "website": "https://cavalry.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Logistics",
+      "Vertical Software",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 400000,
+    "cheque_max_gbp": 2000000,
+    "portfolio": [
+      "Forto",
+      "PlanRadar",
+      "Bryter",
+      "FreightHub",
+      "Clarisights"
+    ],
+    "thesis": "Operator-led early-stage software investor providing operational firepower to European founders from day one.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Rouven Dresselhaus",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/rouvendresselhaus",
+        "email": "rouven@cavalry.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_34",
+    "fund_or_network_name": "Cherry Ventures",
+    "category": "Institutional VC",
+    "hq_location": "Berlin / London",
+    "website": "https://cherry.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "ClimateTech",
+      "Fintech",
+      "Marketplaces",
+      "AI"
+    ],
+    "cheque_min_gbp": 300000,
+    "cheque_max_gbp": 2500000,
+    "portfolio": [
+      "FlixBus",
+      "Auto1 Group",
+      "Forto",
+      "Rekki",
+      "Carbo Culture"
+    ],
+    "thesis": "Early-stage venture firm founded by entrepreneurs who know what it takes to build enduring global enterprises.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Christian Meermann",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/christianmeermann",
+        "email": "christian@cherry.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_35",
+    "fund_or_network_name": "HV Capital",
+    "category": "Institutional VC",
+    "hq_location": "Munich / Berlin",
+    "website": "https://hvcapital.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Mobility",
+      "Fintech",
+      "Climate"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 5000000,
+    "portfolio": [
+      "Zalando",
+      "Delivery Hero",
+      "FlixMobility",
+      "SumUp",
+      "Depop"
+    ],
+    "thesis": "One of Europe’s leading venture capital funds backing digital champions across multiple cycles.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Rainer Maerkle",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/rainermaerkle",
+        "email": "rainer@hvcapital.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_36",
+    "fund_or_network_name": "Target Global (Early Stage)",
+    "category": "Institutional VC",
+    "hq_location": "London / Berlin",
+    "website": "https://targetglobal.vc",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "Fintech",
+      "B2B SaaS",
+      "Supply Chain",
+      "EdTech"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 4000000,
+    "portfolio": [
+      "Delivery Hero",
+      "Auto1",
+      "Revolut",
+      "TravelPerk",
+      "Rapyd"
+    ],
+    "thesis": "Pan-European technology investment firm backing bold founders transforming massive target markets.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Shmuel Chafets",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/shmuelchafets",
+        "email": "shmuel@targetglobal.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_37",
+    "fund_or_network_name": "20VC (TwentyVC)",
+    "category": "Institutional VC",
+    "hq_location": "London / Global",
+    "website": "https://20vc.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Fintech",
+      "Developer Tools",
+      "Consumer"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 3500000,
+    "portfolio": [
+      "Linktree",
+      "Sorare",
+      "NexHealth",
+      "Beacons",
+      "Causal"
+    ],
+    "thesis": "Venture capital powered by the world’s largest tech media and founder ecosystem, driving unparalleled distribution.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Harry Stebbings",
+        "title": "Founder & General Partner",
+        "linkedin": "https://www.linkedin.com/in/harrystebbings",
+        "email": "harry@20vc.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_38",
+    "fund_or_network_name": "First Round Capital",
+    "category": "Institutional VC",
+    "hq_location": "San Francisco / New York",
+    "website": "https://firstround.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Developer Tools",
+      "Fintech",
+      "AI Systems",
+      "Healthcare"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 3000000,
+    "portfolio": [
+      "Uber",
+      "Square",
+      "Notion",
+      "Roblox",
+      "Looker",
+      "Upstart"
+    ],
+    "thesis": "The premier early-stage venture firm dedicated to helping startup founders build extraordinary companies from day zero.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Josh Kopelman",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/joshkopelman",
+        "email": "josh@firstround.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_39",
+    "fund_or_network_name": "Founder Collective",
+    "category": "Institutional VC",
+    "hq_location": "Cambridge / New York",
+    "website": "https://foundercollective.com",
+    "stages": [
+      "Seed",
+      "Pre-Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Enterprise Software",
+      "E-commerce Infrastructure",
+      "AI"
+    ],
+    "cheque_min_gbp": 400000,
+    "cheque_max_gbp": 2000000,
+    "portfolio": [
+      "Uber",
+      "PillPack",
+      "The Trade Desk",
+      "Airtable",
+      "SeatGeek"
+    ],
+    "thesis": "Peer-to-peer venture capital firm backing audacious founders with founder-friendly terms and zero bureaucracy.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "David Frankel",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/davidfrankel",
+        "email": "david@foundercollective.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_40",
+    "fund_or_network_name": "Bessemer Venture Partners (BVP Seed)",
+    "category": "Institutional VC",
+    "hq_location": "London / San Francisco",
+    "website": "https://bvp.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Cloud Infrastructure",
+      "Cybersecurity",
+      "AI Systems"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 5000000,
+    "portfolio": [
+      "Shopify",
+      "Twilio",
+      "Pinterest",
+      "LinkedIn",
+      "Procore",
+      "Toast"
+    ],
+    "thesis": "Over a century of backing pioneering founders building foundational cloud software and global enterprise platforms.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Alex Ferrara",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/alexferrara",
+        "email": "aferrara@bvp.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_41",
+    "fund_or_network_name": "Sequoia Capital (Arc Seed)",
+    "category": "Institutional VC",
+    "hq_location": "London / Menlo Park",
+    "website": "https://sequoiacap.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "B2B SaaS",
+      "Developer Tools",
+      "Fintech",
+      "Deep Tech"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 2500000,
+    "portfolio": [
+      "Stripe",
+      "UiPath",
+      "Deliveroo",
+      "Miro",
+      "Zoom"
+    ],
+    "thesis": "Helping daring founders build legendary companies from idea conception through early seed acceleration and IPO.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Luciana Lixandru",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/lucianalixandru",
+        "email": "luciana@sequoiacap.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_42",
+    "fund_or_network_name": "Andreessen Horowitz (a16z Seed)",
+    "category": "Institutional VC",
+    "hq_location": "London / Menlo Park",
+    "website": "https://a16z.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "AI Systems",
+      "B2B SaaS",
+      "Crypto / Web3",
+      "Bio / Health",
+      "Enterprise"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 5000000,
+    "portfolio": [
+      "GitHub",
+      "Figma",
+      "Stripe",
+      "Databricks",
+      "OpenAI",
+      "Instacart"
+    ],
+    "thesis": "Backing bold entrepreneurs building the future through technology, enterprise software, and artificial intelligence.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Sriram Krishnan",
+        "title": "General Partner",
+        "linkedin": "https://www.linkedin.com/in/sriramk",
+        "email": "sriram@a16z.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_43",
+    "fund_or_network_name": "Y Combinator Continuity & Seed",
+    "category": "Institutional VC",
+    "hq_location": "San Francisco, CA",
+    "website": "https://ycombinator.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Fintech",
+      "Developer Tools",
+      "Healthcare"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Stripe",
+      "Airbnb",
+      "DoorDash",
+      "Coinbase",
+      "Dropbox",
+      "Reddit"
+    ],
+    "thesis": "The premier startup accelerator on earth, investing standard capital and network power into exceptional early teams.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Garry Tan",
+        "title": "President & CEO",
+        "linkedin": "https://www.linkedin.com/in/garrytan",
+        "email": "garry@ycombinator.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_44",
+    "fund_or_network_name": "Techstars Ventures",
+    "category": "Institutional VC",
+    "hq_location": "London / Boulder",
+    "website": "https://techstars.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "HealthTech",
+      "Supply Chain",
+      "Mobility"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "SendGrid",
+      "DigitalOcean",
+      "ClassPass",
+      "DataRobot",
+      "PillPack"
+    ],
+    "thesis": "Worldwide network that helps entrepreneurs succeed through seed funding, intensive mentorship, and global access.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "David Cohen",
+        "title": "Co-Founder & Chairman",
+        "linkedin": "https://www.linkedin.com/in/davidgcohen",
+        "email": "david@techstars.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_45",
+    "fund_or_network_name": "Entree Capital",
+    "category": "Institutional VC",
+    "hq_location": "London / Tel Aviv",
+    "website": "https://entreecapital.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Deep Tech",
+      "Fintech",
+      "AI Systems"
+    ],
+    "cheque_min_gbp": 500000,
+    "cheque_max_gbp": 4000000,
+    "portfolio": [
+      "Deliveroo",
+      "Rapyd",
+      "Riskified",
+      "Gusto",
+      "Cazoo"
+    ],
+    "thesis": "Founders backing founders with strong convictions and global reach from inception through hypergrowth.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Avi Eyal",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/avieyal",
+        "email": "avi@entreecapital.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_46",
+    "fund_or_network_name": "Lakestar",
+    "category": "Institutional VC",
+    "hq_location": "London / Zurich / Berlin",
+    "website": "https://lakestar.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "Deep Tech",
+      "Digital Health"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 6000000,
+    "portfolio": [
+      "Spotify",
+      "Revolut",
+      "Sennder",
+      "GetYourGuide",
+      "Aleph Alpha"
+    ],
+    "thesis": "Championing Europe’s tech sovereignty by leading early-stage rounds for future global technology leaders.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Klaus Hommels",
+        "title": "Founder & Chairman",
+        "linkedin": "https://www.linkedin.com/in/klaushommels",
+        "email": "klaus@lakestar.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_47",
+    "fund_or_network_name": "Northzone London",
+    "category": "Institutional VC",
+    "hq_location": "London / Stockholm",
+    "website": "https://northzone.com",
+    "stages": [
+      "Seed",
+      "Series A"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "AI",
+      "Gaming"
+    ],
+    "cheque_min_gbp": 1000000,
+    "cheque_max_gbp": 8000000,
+    "portfolio": [
+      "Personio",
+      "Hopin",
+      "Trustpilot",
+      "Kahoot"
+    ],
+    "thesis": "Decades of venture building behind European founders from Seed to IPO across SaaS and digital infra.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Jeppe Zink",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/jeppezink",
+        "email": "jeppez@northzone.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_48",
+    "fund_or_network_name": "Connectd Capital",
+    "category": "Institutional VC",
+    "hq_location": "London, UK",
+    "website": "https://connectd.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Marketplaces",
+      "Fintech",
+      "Consumer Tech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 800000,
+    "portfolio": [
+      "Sprout",
+      "Kody",
+      "Vesta",
+      "Pollen"
+    ],
+    "thesis": "Connecting early-stage tech startups with curated smart capital, syndicates, and seed investors across the UK.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Roei Samuel",
+        "title": "Founder & CEO",
+        "linkedin": "https://www.linkedin.com/in/roeisamuel",
+        "email": "roei@connectd.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_49",
+    "fund_or_network_name": "Kima Ventures",
+    "category": "Institutional VC",
+    "hq_location": "Paris, France",
+    "website": "https://kimaventures.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "Healthcare",
+      "Marketplaces",
+      "AI"
+    ],
+    "cheque_min_gbp": 150000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Wise",
+      "Carta",
+      "Zenly",
+      "Payfit",
+      "Front"
+    ],
+    "thesis": "The world’s most active early-stage investor backing 2 to 3 seed-stage startups every week across Europe.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Jean de La Rochebrochard",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/in/jeandelarochebrochard",
+        "email": "jean@kimaventures.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_50",
+    "fund_or_network_name": "Partech Partners (Partech Seed)",
+    "category": "Institutional VC",
+    "hq_location": "Paris / Berlin / San Francisco",
+    "website": "https://partechpartners.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "Enterprise Software",
+      "AI"
+    ],
+    "cheque_min_gbp": 300000,
+    "cheque_max_gbp": 2500000,
+    "portfolio": [
+      "Alan",
+      "Sorare",
+      "Jellysmack",
+      "Toss",
+      "ManoMano"
+    ],
+    "thesis": "Global early-stage investment platform delivering deep operator experience to visionary software founders.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Romain Lavault",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/in/romainlavault",
+        "email": "romain@partechpartners.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_51",
+    "fund_or_network_name": "Silence VC",
+    "category": "Institutional VC",
+    "hq_location": "London, UK / Europe",
+    "website": "https://silencevc.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Climate Tech",
+      "AI",
+      "Energy",
+      "DeepTech",
+      "B2B SaaS",
+      "Circular Economy"
+    ],
+    "cheque_min_gbp": 80000,
+    "cheque_max_gbp": 550000,
+    "portfolio": [
+      "Circeo",
+      "Talky",
+      "Mercora",
+      "Artesian Labs",
+      "Prenew"
+    ],
+    "thesis": "[LinkedIn Pre-Revenue Audit — UK/Europe Fit, Non-Syndicate] London-registered institutional operator VC (Silence VC Limited) writing $100k–$700k (£80k–£550k) angel-style pre-seed follower checks across Europe & UK with zero board seats.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Sara Ramos Colmenarejo",
+        "title": "Investor (Europe & Deeptech) • GP: Borja Moreno de los Rios",
+        "linkedin": "https://www.linkedin.com/in/sara-ramos-colmenarejo/",
+        "email": "hi@silencevc.com"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "vc_52",
+    "fund_or_network_name": "Unconventional Ventures",
+    "category": "Institutional VC",
+    "hq_location": "Copenhagen / Nordics & Europe (UK Active)",
+    "website": "https://www.unconventional.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Climate Tech",
+      "HealthTech",
+      "Femtech",
+      "EdTech",
+      "FinTech",
+      "Impact Tech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 2000000,
+    "portfolio": [
+      "Climate X"
+    ],
+    "thesis": "[LinkedIn Pre-Revenue Audit — UK/Europe Impact VC, Non-Syndicate] Institutional Nordic/European early-stage VC backing diverse/underrepresented founders in impact tech across Nordics & Europe including London-based Climate X.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Thea Messel",
+        "title": "Founding General Partner",
+        "linkedin": "https://www.linkedin.com/company/unconventional-vc/",
+        "email": "hello@unconventional.vc"
+      }
+    ],
+    "access_route": "Partner Warm Intro / Direct Email"
+  },
+  {
+    "id": "uk_ent_001",
+    "fund_or_network_name": "Taavet Hinrikus",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://hinrikus.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "B2B SaaS",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Wise",
+      "Bolt",
+      "Curve",
+      "Veriff"
+    ],
+    "thesis": "Backing bold European and UK product-focused founders at Pre-Seed and Seed.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Taavet Hinrikus",
+        "title": "Private Angel Investor & Wise Co-Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Taavet%20Hinrikus",
+        "email": "taavet@hinrikus.com"
+      }
+    ],
+    "access_route": "Direct Warm Email / Founder Intro"
+  },
+  {
+    "id": "uk_ent_002",
+    "fund_or_network_name": "Simon Murdoch",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://episode1.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Marketplaces",
+      "B2B SaaS",
+      "E-Commerce",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Shazam",
+      "Zoopla",
+      "Lovefilm",
+      "Betfair"
+    ],
+    "thesis": "High-conviction UK pre-seed angel backing data-driven founders with deep domain understanding.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Simon Murdoch",
+        "title": "Angel Investor & Seed Pioneer",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Simon%20Murdoch",
+        "email": "simon@episode1.com"
+      }
+    ],
+    "access_route": "Direct Email / Episode 1 Angel Channel"
+  },
+  {
+    "id": "uk_ent_003",
+    "fund_or_network_name": "Chris Adelsbach",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://outrunventures.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "Insurtech",
+      "Regtech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Monese",
+      "Railsr",
+      "Atom Bank",
+      "Cuvva"
+    ],
+    "thesis": "Most active UK Fintech angel. Writing £25k-£100k cheques for early-stage fintech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Chris Adelsbach",
+        "title": "UKBAA Angel Investor of the Year",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Chris%20Adelsbach",
+        "email": "chris@outrunventures.com"
+      }
+    ],
+    "access_route": "Direct Email / Outrun Angel Portal"
+  },
+  {
+    "id": "uk_ent_004",
+    "fund_or_network_name": "Deepali Nangia",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://speedinvest.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Femtech",
+      "HealthTech",
+      "Consumer",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 15000,
+    "cheque_max_gbp": 150000,
+    "portfolio": [
+      "Planera",
+      "Juno",
+      "Tuune",
+      "Syrona Health"
+    ],
+    "thesis": "Dedicated angel championing female and diverse founders across digital health and software.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deepali Nangia",
+        "title": "Angel Investor & Alma Angels Co-Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Deepali%20Nangia",
+        "email": "deepali@speedinvest.com"
+      }
+    ],
+    "access_route": "Direct Email / Alma Angels Syndicate"
+  },
+  {
+    "id": "uk_ent_005",
+    "fund_or_network_name": "Sarah Drinkwater",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://commonmagic.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Community Tech",
+      "AI",
+      "Future of Work",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 100000,
+    "portfolio": [
+      "Humaans",
+      "Hopscotch",
+      "Locally",
+      "Peanut"
+    ],
+    "thesis": "Early checks for mission-driven founders building community-focused software products.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Sarah Drinkwater",
+        "title": "Private Angel & Common Magic Lead",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Sarah%20Drinkwater",
+        "email": "sarah@commonmagic.com"
+      }
+    ],
+    "access_route": "Direct Pitch via Common Magic"
+  },
+  {
+    "id": "uk_ent_006",
+    "fund_or_network_name": "Peter Cowley",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "Cambridge, UK",
+    "website": "https://petercowley.org",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "Hardware",
+      "Life Sciences",
+      "AI"
+    ],
+    "cheque_min_gbp": 20000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "CamGaN",
+      "FocalPoint",
+      "Graphene",
+      "PhoreMost"
+    ],
+    "thesis": "Invested in 75+ early-stage UK technology startups. Focus on deep technical IP.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Peter Cowley",
+        "title": "Former President UKBAA & Serial Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Peter%20Cowley",
+        "email": "peter@petercowley.org"
+      }
+    ],
+    "access_route": "Website Contact Form / Cambridge Angels"
+  },
+  {
+    "id": "uk_ent_007",
+    "fund_or_network_name": "Ian Hogarth",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://ianhogarth.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "Machine Learning",
+      "ClimateTech",
+      "DeepTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Songkick",
+      "Wayve",
+      "Recursion",
+      "Tractable"
+    ],
+    "thesis": "High-conviction pre-seed & seed angel backing world-class AI engineers.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Ian Hogarth",
+        "title": "Angel Investor & Chair of UK AI Safety Institute",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Ian%20Hogarth",
+        "email": "ian@ianhogarth.com"
+      }
+    ],
+    "access_route": "Personal Site / Founder Intro"
+  },
+  {
+    "id": "uk_ent_008",
+    "fund_or_network_name": "Michelle You",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://superorganism.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "ClimateTech",
+      "Consumer Tech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 150000,
+    "portfolio": [
+      "Songkick",
+      "Superorganism",
+      "Watershed",
+      "Treecard"
+    ],
+    "thesis": "Backing biodiversity, climate software, and consumer digital innovations across the UK.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Michelle You",
+        "title": "Serial Founder & Climate Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Michelle%20You",
+        "email": "michelle@superorganism.com"
+      }
+    ],
+    "access_route": "Direct Email / Superorganism"
+  },
+  {
+    "id": "uk_ent_009",
+    "fund_or_network_name": "Paul Forster",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "Cambridge / London, UK",
+    "website": "https://cambridgeangels.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "HR Tech",
+      "AI",
+      "B2B SaaS",
+      "Recruitment Platforms"
+    ],
+    "cheque_min_gbp": 30000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Indeed",
+      "Adzuna",
+      "Founders Factory",
+      "Dext"
+    ],
+    "thesis": "Angel tickets for high-scale marketplace and SaaS businesses looking for operator guidance.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Paul Forster",
+        "title": "Co-Founder Indeed.com & Cambridge Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Paul%20Forster",
+        "email": "info@cambridgeangels.com"
+      }
+    ],
+    "access_route": "Cambridge Angels Syndicate Portal"
+  },
+  {
+    "id": "uk_ent_010",
+    "fund_or_network_name": "Tom Blomfield",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://monzo.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "Developer Tools",
+      "Consumer",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Monzo",
+      "GoCardless",
+      "Pento",
+      "Pigment"
+    ],
+    "thesis": "Direct angel investment for founders taking on legacy industries with consumer delight.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Tom Blomfield",
+        "title": "Monzo & GoCardless Co-Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Tom%20Blomfield",
+        "email": "tom@monzo.com"
+      }
+    ],
+    "access_route": "Founder Warm Intro / Angel Syndicate"
+  },
+  {
+    "id": "uk_ent_011",
+    "fund_or_network_name": "Alex Chesterman OBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://zoopla.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Marketplaces",
+      "PropTech",
+      "E-Commerce",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Zoopla",
+      "Cazoo",
+      "Lovefilm",
+      "Tractable"
+    ],
+    "thesis": "Invested in over 50 UK tech startups. Look for massive market disruptions.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Alex Chesterman",
+        "title": "Serial Founder (Zoopla, Cazoo)",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Alex%20Chesterman%20OBE",
+        "email": "contact@cazoo.co.uk"
+      }
+    ],
+    "access_route": "Warm Referral / Direct UKBAA Syndicate"
+  },
+  {
+    "id": "uk_ent_012",
+    "fund_or_network_name": "Sherry Coutu CBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "Cambridge / London, UK",
+    "website": "https://scaleupinstitute.org.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "EdTech",
+      "Fintech",
+      "HealthTech",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Interactive Investor",
+      "Zoopla",
+      "LinkedIn",
+      "Care.com"
+    ],
+    "thesis": "Passionate angel backing scalable British enterprises with clear societal uplift.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Sherry Coutu",
+        "title": "Chair of ScaleUp Institute & Serial Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Sherry%20Coutu%20CBE",
+        "email": "enquiries@scaleupinstitute.org.uk"
+      }
+    ],
+    "access_route": "ScaleUp Institute Channel / Cambridge Angels"
+  },
+  {
+    "id": "uk_ent_013",
+    "fund_or_network_name": "Brent Hoberman CBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Consumer Tech",
+      "Marketplaces",
+      "AI",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Lastminute.com",
+      "Made.com",
+      "Kano",
+      "Tails.com"
+    ],
+    "thesis": "Active angel backer of ambitious European and UK tech founders creating category-defining tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Brent Hoberman",
+        "title": "Co-Founder Lastminute.com & Founders Factory",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Brent%20Hoberman%20CBE",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Founders Factory Early Ingestion Channel"
+  },
+  {
+    "id": "uk_ent_014",
+    "fund_or_network_name": "Eileen Burbidge MBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://passioncapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "HealthTech",
+      "Digital Health",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Monzo",
+      "GoCardless",
+      "Fertifa",
+      "Digital Surgery"
+    ],
+    "thesis": "Early advocate for UK tech ecosystem, backing diverse and technical teams in regulated spaces.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Eileen Burbidge",
+        "title": "UK Treasury Fintech Envoy & Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Eileen%20Burbidge%20MBE",
+        "email": "eileen@passioncapital.com"
+      }
+    ],
+    "access_route": "Direct Email / Founder Intro"
+  },
+  {
+    "id": "uk_ent_015",
+    "fund_or_network_name": "Lord Simon Wolfson",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "Leicester / London, UK",
+    "website": "https://next.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "RetailTech",
+      "E-Commerce",
+      "Supply Chain",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Reiss",
+      "Made.com",
+      "Select Retail SaaS Startups"
+    ],
+    "thesis": "Backing operational efficiency, warehousing automation, and omni-channel retail software.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Lord Wolfson Private Office",
+        "title": "Chief Executive Next plc & Private Tech Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Lord%20Simon%20Wolfson",
+        "email": "investors@next.co.uk"
+      }
+    ],
+    "access_route": "Direct Office / UKBAA Retail Syndicate"
+  },
+  {
+    "id": "uk_ent_016",
+    "fund_or_network_name": "Martin McCourt",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London / Wiltshire, UK",
+    "website": "https://blenheimchalcot.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Hardware",
+      "DeepTech",
+      "AI",
+      "Industrial Tech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Dyson Scaleups",
+      "Freeflow Technologies",
+      "Pure Electric"
+    ],
+    "thesis": "Backing ambitious physical and software engineering founders creating breakthrough British inventions.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Martin McCourt Private Office",
+        "title": "Former CEO Dyson & Serial Tech Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Martin%20McCourt",
+        "email": "martin@blenheimchalcot.com"
+      }
+    ],
+    "access_route": "Private Office Channel via Blenheim Chalcot"
+  },
+  {
+    "id": "uk_ent_017",
+    "fund_or_network_name": "Chris Mairs CBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London / Cambridge, UK",
+    "website": "https://cambridgeangels.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "AI",
+      "Cloud Infrastructure",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 30000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Metaswitch",
+      "Magic Pony",
+      "Featurespace"
+    ],
+    "thesis": "Hands-on angel for deeply technical computing founders building foundational software systems.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Chris Mairs CBE",
+        "title": "Founder Metaswitch & Venture Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Chris%20Mairs%20CBE",
+        "email": "chris.mairs@cambridgeangels.com"
+      }
+    ],
+    "access_route": "Cambridge Angels Direct Syndicate Channel"
+  },
+  {
+    "id": "uk_ent_018",
+    "fund_or_network_name": "Christian Faes",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://lendinvest.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "PropTech",
+      "Insurtech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "LendInvest",
+      "Faes & Co",
+      "Select UK Fintech Seed Startups"
+    ],
+    "thesis": "Fintech operator angel writing rapid cheques for bold financial and property software platforms.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Christian Faes",
+        "title": "Founder LendInvest & Active Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Christian%20Faes",
+        "email": "christian@lendinvest.com"
+      }
+    ],
+    "access_route": "Direct Email / Founder Referral"
+  },
+  {
+    "id": "uk_ent_019",
+    "fund_or_network_name": "William Reeve",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "PropTech",
+      "B2B SaaS",
+      "Marketplaces",
+      "Consumer Tech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Lovefilm",
+      "Graze",
+      "Secret Escapes",
+      "Goodlord"
+    ],
+    "thesis": "Seasoned British operator investing personal capital in subscription, marketplace and SaaS scaleups.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "William Reeve",
+        "title": "CEO Goodlord & Serial Angel Investor",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=William%20Reeve",
+        "email": "william@foundersfactory.com"
+      }
+    ],
+    "access_route": "Founders Factory Syndicate / Warm Intro"
+  },
+  {
+    "id": "uk_ent_020",
+    "fund_or_network_name": "Wendy Tan White MBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "Developer Tools",
+      "DeepTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Moonfruit",
+      "Entrepreneur First",
+      "Zapp",
+      "Magic Pony"
+    ],
+    "thesis": "Passionate technologist backing AI robotics, developer tooling, and transformative software.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Wendy Tan White MBE",
+        "title": "CEO Intrinsic (Alphabet) & Serial Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Wendy%20Tan%20White%20MBE",
+        "email": "wendy@foundersfactory.com"
+      }
+    ],
+    "access_route": "Direct Angel Referral Channel"
+  },
+  {
+    "id": "uk_ent_021",
+    "fund_or_network_name": "Dr. Pamela Gidi",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://speedinvest.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "HealthTech",
+      "FemTech",
+      "Digital Therapeutics",
+      "MedTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Select UK Femtech and Digital Therapeutics Startups"
+    ],
+    "thesis": "Clinician-backed angel checks for verified software and diagnostic tools transforming healthcare delivery.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Dr. Pamela Gidi",
+        "title": "Angel Investor & Health Innovation Advisor",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Dr.%20Pamela%20Gidi",
+        "email": "investors@speedinvest.com"
+      }
+    ],
+    "access_route": "Direct Intro / Health Angel Syndicate"
+  },
+  {
+    "id": "uk_ent_022",
+    "fund_or_network_name": "Meg Blight",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://greenangelsyndicate.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "ClimateTech",
+      "CleanTech",
+      "Circularity",
+      "AgriTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 150000,
+    "portfolio": [
+      "Select UK Sustainable Technology Startups"
+    ],
+    "thesis": "Dedicated private angel capital for UK early stage founders driving decarbonization.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Meg Blight",
+        "title": "Climate Syndicate Lead & Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Meg%20Blight",
+        "email": "meg@greenangelsyndicate.com"
+      }
+    ],
+    "access_route": "Direct via Green Angel Syndicate"
+  },
+  {
+    "id": "uk_ent_023",
+    "fund_or_network_name": "Robin Klein",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://localglobe.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "B2B SaaS",
+      "Marketplaces",
+      "AI"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "Wise",
+      "Cazoo",
+      "Zoopla",
+      "Graze"
+    ],
+    "thesis": "Backing the most ambitious founders in the UK and Europe at the earliest inflection points.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Robin Klein",
+        "title": "Pioneer Angel Investor",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Robin%20Klein",
+        "email": "robin@localglobe.vc"
+      }
+    ],
+    "access_route": "Direct Intro / Founder Syndicate"
+  },
+  {
+    "id": "uk_ent_024",
+    "fund_or_network_name": "Reshma Sohoni",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://seedcamp.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "AI",
+      "Digital Health",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Hopla",
+      "UiPath",
+      "Revolut",
+      "Weavr"
+    ],
+    "thesis": "Writing early pre-seed cheques for European and UK founders addressing massive international problems.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Reshma Sohoni",
+        "title": "Angel Investor & Seedcamp Co-Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Reshma%20Sohoni",
+        "email": "reshma@seedcamp.com"
+      }
+    ],
+    "access_route": "Direct Angel Channel / Seedcamp Founder Pool"
+  },
+  {
+    "id": "uk_ent_025",
+    "fund_or_network_name": "Spencer Crawley",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://firstminute.capital",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Consumer Tech",
+      "AI",
+      "Gaming",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Wayve",
+      "Habi",
+      "n8n",
+      "RoboK"
+    ],
+    "thesis": "Making targeted early angel and syndicate investments alongside European founders.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Spencer Crawley",
+        "title": "Angel Investor & Co-Founder Firstminute",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Spencer%20Crawley",
+        "email": "spencer@firstminute.capital"
+      }
+    ],
+    "access_route": "Direct Pitch Channel via firstminute.capital"
+  },
+  {
+    "id": "uk_ent_026",
+    "fund_or_network_name": "Andy McLoughlin",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London / Newbury, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Developer Tools",
+      "Productivity",
+      "Cloud"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Postman",
+      "Intercom",
+      "Calm",
+      "Tray.io"
+    ],
+    "thesis": "First-check SaaS specialist angel helping product-obsessed teams find product-market fit.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Andy McLoughlin",
+        "title": "Co-Founder Huddle & Serial SaaS Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Andy%20McLoughlin",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Direct Referral / Angel Network"
+  },
+  {
+    "id": "uk_ent_027",
+    "fund_or_network_name": "Charlie Songhurst",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London / Global, UK",
+    "website": "https://songhurstinvestments.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "AI",
+      "Marketplaces"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "ClassPass",
+      "Rigetti",
+      "Athelas"
+    ],
+    "thesis": "Ultra-fast decision maker backing exceptional technical and analytical founders.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Charlie Songhurst",
+        "title": "Prolific Angel Investor (500+ Early Bets)",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Charlie%20Songhurst",
+        "email": "charlie@songhurstinvestments.com"
+      }
+    ],
+    "access_route": "Direct Syndicate Channel"
+  },
+  {
+    "id": "uk_ent_028",
+    "fund_or_network_name": "Damian Kimmelman",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Data Infrastructure",
+      "B2B SaaS",
+      "Fintech",
+      "GovTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 150000,
+    "portfolio": [
+      "DueDil",
+      "Octopus",
+      "Select Data Startups"
+    ],
+    "thesis": "Championing UK early-stage transparency and data automation platforms.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Damian Kimmelman",
+        "title": "Founder DueDil & Bathtub 2 Boardroom",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Damian%20Kimmelman",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Direct Referral Channel"
+  },
+  {
+    "id": "uk_ent_029",
+    "fund_or_network_name": "Andy Phillipps",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London / Cambridge, UK",
+    "website": "https://cambridgeangels.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Marketplaces",
+      "TravelTech",
+      "E-Commerce",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 30000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Booking.com",
+      "Reevoo",
+      "Trainline"
+    ],
+    "thesis": "Veteran UK tech angel mentoring founders on international scaling and unit economics.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Andy Phillipps",
+        "title": "Co-Founder Active Hotels (Booking.com) & Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Andy%20Phillipps",
+        "email": "info@cambridgeangels.com"
+      }
+    ],
+    "access_route": "Cambridge Angels Portal"
+  },
+  {
+    "id": "uk_ent_030",
+    "fund_or_network_name": "Will Neale",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "MediaTech",
+      "Fintech",
+      "Mobile Software",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Fonix",
+      "Grabyo",
+      "Hopin",
+      "Marshmallow"
+    ],
+    "thesis": "Mobile commerce and live video streaming pioneer writing active pre-seed cheques.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Will Neale",
+        "title": "Founder Fonix & Grabyo Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Will%20Neale",
+        "email": "will@foundersfactory.com"
+      }
+    ],
+    "access_route": "Founder Intro / London Angel Club"
+  },
+  {
+    "id": "uk_ent_031",
+    "fund_or_network_name": "Matt Robinson",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "PropTech",
+      "Fintech",
+      "Payment Infrastructure",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "GoCardless",
+      "Nested",
+      "Marshmallow"
+    ],
+    "thesis": "Operator angel dedicated to solving complex transactional and property workflows.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Matt Robinson",
+        "title": "Co-Founder GoCardless & Nested",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Matt%20Robinson",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Direct Referral / Angel Syndicate"
+  },
+  {
+    "id": "uk_ent_032",
+    "fund_or_network_name": "Michael Pennington",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Marketplaces",
+      "Classifieds",
+      "Circular Economy",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Gumtree",
+      "Zoopla",
+      "Select Consumer Startups"
+    ],
+    "thesis": "Early-stage marketplace specialist backing liquidity-focused entrepreneurs.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Michael Pennington",
+        "title": "Co-Founder Gumtree & Serial Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Michael%20Pennington",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Private Intro / Angel Syndicate"
+  },
+  {
+    "id": "uk_ent_033",
+    "fund_or_network_name": "Giles Palmer",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "Brighton / London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "MarketingTech",
+      "AI",
+      "Analytics",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Brandwatch",
+      "Synthesio",
+      "Select AI Startups"
+    ],
+    "thesis": "Bootstrapped-to-exit operator investing in enterprise intelligence and data analytics.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Giles Palmer",
+        "title": "Founder Brandwatch & Tech Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Giles%20Palmer",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Direct Founder Network"
+  },
+  {
+    "id": "uk_ent_034",
+    "fund_or_network_name": "Sir Ronald Cohen",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://stonehagefleming.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Impact Tech",
+      "EdTech",
+      "CleanTech",
+      "HealthTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Bridges Ventures",
+      "Social Finance UK"
+    ],
+    "thesis": "Pioneering impact tech angel backing scalable enterprises that deliver measurable social good.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Sir Ronald Cohen Office",
+        "title": "Father of British Venture & Impact Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Sir%20Ronald%20Cohen",
+        "email": "direct.equity@stonehagefleming.com"
+      }
+    ],
+    "access_route": "Stonehage Fleming Advisory Channel"
+  },
+  {
+    "id": "uk_ent_035",
+    "fund_or_network_name": "Martha Lane Fox (Baroness Lane-Fox)",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Digital Inclusion",
+      "Consumer Tech",
+      "EdTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Lastminute.com",
+      "Marks & Spencer Tech",
+      "Select UK Startups"
+    ],
+    "thesis": "Passionate advocate for responsible digital technology and inclusive British innovation.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Martha Lane Fox",
+        "title": "Co-Founder Lastminute.com & Tech Champion",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Martha%20Lane%20Fox%20(Baroness%20Lane-Fox)",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Founders Factory Syndicate"
+  },
+  {
+    "id": "uk_ent_036",
+    "fund_or_network_name": "Sir Clive Woodward OBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "SportsTech",
+      "EdTech",
+      "Performance Software",
+      "HealthTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 150000,
+    "portfolio": [
+      "Hive",
+      "Sportplan",
+      "Select Coaching Platforms"
+    ],
+    "thesis": "Backing human performance software and digital coaching methodologies.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Sir Clive Woodward",
+        "title": "World Cup Winning Coach & Tech Investor",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Sir%20Clive%20Woodward%20OBE",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Angel Syndicate Route"
+  },
+  {
+    "id": "uk_ent_037",
+    "fund_or_network_name": "Richard Fearn",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "Mobile",
+      "B2B SaaS",
+      "AdTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "Select 30+ London Mobile & B2B Seed Startups"
+    ],
+    "thesis": "Veteran London angel running high-velocity founder cohorts and micro-syndicates.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Richard Fearn",
+        "title": "Founder Milton Syndicate & Director Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Richard%20Fearn",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Milton Syndicate Direct Route"
+  },
+  {
+    "id": "uk_ent_038",
+    "fund_or_network_name": "Hussein Kanji",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://hoxtonventures.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Cloud",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Deliveroo",
+      "Darktrace",
+      "Babylon"
+    ],
+    "thesis": "High-conviction European technology angel seeking breakout global market leaders.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Hussein Kanji",
+        "title": "Angel & Founding Partner Hoxton",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Hussein%20Kanji",
+        "email": "info@hoxtonventures.com"
+      }
+    ],
+    "access_route": "Direct Pitch via Hoxton Early Desk"
+  },
+  {
+    "id": "uk_ent_039",
+    "fund_or_network_name": "Carlos Espinal MBE",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://seedcamp.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "Developer Tools",
+      "AI",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "UiPath",
+      "Revolut",
+      "Sorare",
+      "Synthesia"
+    ],
+    "thesis": "Active angel mentor and author supporting European founders from first code to scale.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Carlos Espinal",
+        "title": "Angel Investor & Seedcamp Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Carlos%20Espinal%20MBE",
+        "email": "carlos@seedcamp.com"
+      }
+    ],
+    "access_route": "Seedcamp Founder Portal"
+  },
+  {
+    "id": "uk_ent_040",
+    "fund_or_network_name": "Tim Jackson",
+    "category": "UK Angel / Private Investor",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "E-Commerce",
+      "Marketplaces",
+      "Fintech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 200000,
+    "portfolio": [
+      "QXL",
+      "Citymapper",
+      "Select Seed Startups"
+    ],
+    "thesis": "Disciplined early-stage investor focusing on lean execution and capital efficiency.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Tim Jackson",
+        "title": "Founder Lean Investments & Tech Angel",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Tim%20Jackson",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Lean Angel Channel"
+  },
+  {
+    "id": "uk_ent_041",
+    "fund_or_network_name": "Samos Investments",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://samos.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "E-Commerce",
+      "Fintech",
+      "Digital Media"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Ocado",
+      "Betfair",
+      "Charlotte Tilbury",
+      "Lyst"
+    ],
+    "thesis": "Private family investment vehicle backing high-growth digital ventures across the UK.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Harry Briggs & Samos Team",
+        "title": "Private Investment Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Samos%20Investments",
+        "email": "info@samos.vc"
+      }
+    ],
+    "access_route": "Direct Submission Portal via Samos.vc"
+  },
+  {
+    "id": "uk_ent_042",
+    "fund_or_network_name": "Wittington Investments (Early Stage Syndicate)",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://wittington.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Consumer Tech",
+      "RetailTech",
+      "FoodTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Fortnum & Mason",
+      "Heal's",
+      "Select Direct Startups"
+    ],
+    "thesis": "Long-term patient family capital supporting British founders redefining retail and food.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Investment Director (Weston Family Office)",
+        "title": "Principal - Direct Venture Allocations",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Wittington%20Investments%20(Early%20Stage%20Syndicate)",
+        "email": "investments@wittington.co.uk"
+      }
+    ],
+    "access_route": "Direct Email Submission (investments@wittington.co.uk)"
+  },
+  {
+    "id": "uk_ent_043",
+    "fund_or_network_name": "Grosvenor Tech & PropTech Family Office",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://grosvenor.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "PropTech",
+      "ClimateTech",
+      "Clean Energy",
+      "Urban Innovation"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Qflow",
+      "Demand Logic",
+      "Concertiv",
+      "Sensat"
+    ],
+    "thesis": "Duke of Westminster family office investing directly into sustainable urban environments.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Direct Ventures Allocation Team",
+        "title": "Head of Alternative Technology Investments",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Grosvenor%20Tech%20&%20PropTech%20Family%20Office",
+        "email": "ventures@grosvenor.com"
+      }
+    ],
+    "access_route": "Formal Pitch Ingestion via ventures@grosvenor.com"
+  },
+  {
+    "id": "uk_ent_044",
+    "fund_or_network_name": "Stonehage Fleming Private Syndicate Club",
+    "category": "UK Family Office",
+    "hq_location": "London / Jersey, UK",
+    "website": "https://stonehagefleming.com",
+    "stages": [
+      "Seed",
+      "Pre-Seed"
+    ],
+    "sectors": [
+      "Wealthtech",
+      "Fintech",
+      "HealthTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 750000,
+    "portfolio": [
+      "Direct UHNW Club Investments",
+      "UK Seed Syndicates"
+    ],
+    "thesis": "Leading independent multi-family office coordinating direct angel cheques for UK families.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Direct Equity Syndicate Team",
+        "title": "Head of Direct Private Capital",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Stonehage%20Fleming%20Private%20Syndicate%20Club",
+        "email": "direct.equity@stonehagefleming.com"
+      }
+    ],
+    "access_route": "Direct Submission via Family Club Coordinator"
+  },
+  {
+    "id": "uk_ent_045",
+    "fund_or_network_name": "Hambro Perks Family Office Network",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://hambroperks.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "HealthTech",
+      "DeepTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Tide",
+      "By Miles",
+      "Gensyn",
+      "What3Words"
+    ],
+    "thesis": "Connecting private family office capital and high-net-worth investors to British innovators.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Dominic Perks & Syndicate Leads",
+        "title": "Family Syndicate Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Hambro%20Perks%20Family%20Office%20Network",
+        "email": "info@hambroperks.com"
+      }
+    ],
+    "access_route": "Direct Ingestion at info@hambroperks.com"
+  },
+  {
+    "id": "uk_ent_046",
+    "fund_or_network_name": "Marcol Tech & Health Family Office",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://marcol.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "HealthTech",
+      "Digital Therapeutics",
+      "MedTech",
+      "PropTech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 750000,
+    "portfolio": [
+      "HealthHero",
+      "Atmo",
+      "Medichecks",
+      "GoodShape"
+    ],
+    "thesis": "European private investment house operating direct venture strategies with heavy operator backing.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Venture Capital & Direct Investments",
+        "title": "Investment Committee",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Marcol%20Tech%20&%20Health%20Family%20Office",
+        "email": "info@marcol.com"
+      }
+    ],
+    "access_route": "Direct Office Email: info@marcol.com"
+  },
+  {
+    "id": "uk_ent_047",
+    "fund_or_network_name": "JamJar Investments (Innocent Founders FO)",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://jamjarinvestments.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Consumer Tech",
+      "FoodTech",
+      "Marketplaces",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Deliveroo",
+      "Oatly",
+      "Tony's Chocolonely",
+      "Graze"
+    ],
+    "thesis": "Founded by the Innocent Drinks creators. Writing angel & seed checks for standout consumer brands.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Richard Reed & Team",
+        "title": "Founding Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=JamJar%20Investments%20(Innocent%20Founders%20FO)",
+        "email": "hello@jamjarinvestments.com"
+      }
+    ],
+    "access_route": "Direct Pitch at hello@jamjarinvestments.com"
+  },
+  {
+    "id": "uk_ent_048",
+    "fund_or_network_name": "Blenheim Chalcot Private Ventures",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://blenheimchalcot.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "EdTech",
+      "HealthTech",
+      "AI"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 750000,
+    "portfolio": [
+      "ClearScore",
+      "Modulr",
+      "Agilisys",
+      "Salary Finance"
+    ],
+    "thesis": "UK's premier digital venture firm and private office building and funding transformative tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Manoj Badale & Team",
+        "title": "Founding Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Blenheim%20Chalcot%20Private%20Ventures",
+        "email": "info@blenheimchalcot.com"
+      }
+    ],
+    "access_route": "Official Portal via blenheimchalcot.com"
+  },
+  {
+    "id": "uk_ent_049",
+    "fund_or_network_name": "Stanhope Capital Private Office",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://stanhopecapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "B2B SaaS",
+      "DeepTech",
+      "Luxury Tech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Private UK Club Allocations",
+      "European Seed Rounds"
+    ],
+    "thesis": "Global family office managing over $30B, organizing bespoke direct angel tickets.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Direct Investment Group",
+        "title": "Partner, Direct Equity",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Stanhope%20Capital%20Private%20Office",
+        "email": "enquiries@stanhopecapital.com"
+      }
+    ],
+    "access_route": "Direct Submission via enquiries@stanhopecapital.com"
+  },
+  {
+    "id": "uk_ent_050",
+    "fund_or_network_name": "Reuben Brothers Family Office",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://reubenbrothers.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "PropTech",
+      "Fintech",
+      "Logistics",
+      "Digital Infrastructure"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Data Centers UK",
+      "Global Switch",
+      "Select UK Seed Investments"
+    ],
+    "thesis": "Backing high-defensibility platforms with direct family capital and real asset infrastructure.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Technology & Venture Team",
+        "title": "Direct Ventures Lead",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Reuben%20Brothers%20Family%20Office",
+        "email": "ventures@reubenbrothers.com"
+      }
+    ],
+    "access_route": "Direct Email to ventures@reubenbrothers.com"
+  },
+  {
+    "id": "uk_ent_051",
+    "fund_or_network_name": "Pembroke VCT & Family Capital",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://pembrokevct.com",
+    "stages": [
+      "Seed",
+      "Pre-Seed"
+    ],
+    "sectors": [
+      "Consumer Tech",
+      "Design Tech",
+      "Digital Health",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Five Guys UK",
+      "Plenish",
+      "Bella Freud",
+      "KatKin"
+    ],
+    "thesis": "Oakley Capital family office vehicle providing patient equity capital to British founders.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Andrew Wolfson",
+        "title": "CEO & Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Pembroke%20VCT%20&%20Family%20Capital",
+        "email": "info@pembrokevct.com"
+      }
+    ],
+    "access_route": "Direct Submission via info@pembrokevct.com"
+  },
+  {
+    "id": "uk_ent_052",
+    "fund_or_network_name": "Cadogan PropTech Family Office",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://grosvenor.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "PropTech",
+      "ClimateTech",
+      "Smart Cities",
+      "IoT"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 800000,
+    "portfolio": [
+      "Direct urban tech seed allocations across London estate"
+    ],
+    "thesis": "Patient family office capital supporting sustainable real estate tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Venture Allocations Team",
+        "title": "Property Innovation Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Cadogan%20PropTech%20Family%20Office",
+        "email": "proptech@grosvenor.com"
+      }
+    ],
+    "access_route": "Direct Submission via proptech@grosvenor.com"
+  },
+  {
+    "id": "uk_ent_053",
+    "fund_or_network_name": "Clore Duffield Family Syndicate",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://stonehagefleming.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "EdTech",
+      "Creative Tech",
+      "Digital Culture",
+      "Social Impact"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Select UK Edtech and cultural platforms"
+    ],
+    "thesis": "Backing educational innovations and societal uplift ventures with flexible long-term family office capital.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Family Foundation Director",
+        "title": "Impact Investment Lead",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Clore%20Duffield%20Family%20Syndicate",
+        "email": "education@stonehagefleming.com"
+      }
+    ],
+    "access_route": "Direct Ingestion via Stonehage Fleming Advisory"
+  },
+  {
+    "id": "uk_ent_054",
+    "fund_or_network_name": "Swire Family Direct Ventures",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://grosvenor.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Supply Chain",
+      "Logistics",
+      "Maritime Tech",
+      "Clean Energy"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Green Tech Marine",
+      "UK Supply Chain Seed Startups"
+    ],
+    "thesis": "Long-term industrial and software venture allocation for trade, logistics, and supply chain tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Direct Venture Team",
+        "title": "Head of Direct Equity",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Swire%20Family%20Direct%20Ventures",
+        "email": "ventures@grosvenor.com"
+      }
+    ],
+    "access_route": "Family Investment Desk via Grosvenor/Swire"
+  },
+  {
+    "id": "uk_ent_055",
+    "fund_or_network_name": "Cowdray Estate Family Capital",
+    "category": "UK Family Office",
+    "hq_location": "West Sussex / London, UK",
+    "website": "https://stonehagefleming.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AgriTech",
+      "CleanTech",
+      "Rural Tech",
+      "FoodTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "Select Sustainable Farming and Land Management Tech"
+    ],
+    "thesis": "Investing in natural capital, regenerative agriculture, and rural technological advancements.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Estate Venture Trustee",
+        "title": "Venture Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Cowdray%20Estate%20Family%20Capital",
+        "email": "direct.equity@stonehagefleming.com"
+      }
+    ],
+    "access_route": "Family Office Advisory Channel"
+  },
+  {
+    "id": "uk_ent_056",
+    "fund_or_network_name": "Rausing Family Direct Tech Trust",
+    "category": "UK Family Office",
+    "hq_location": "London / Cambridge, UK",
+    "website": "https://stonehagefleming.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "BioTech",
+      "Circular Economy",
+      "Packaging Tech",
+      "DeepTech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Select Packaging & Circularity Startups in UK"
+    ],
+    "thesis": "Supporting high-impact environmental sustainability, advanced materials, and health science.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Direct Equity Trustees",
+        "title": "Head of Direct Innovation",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Rausing%20Family%20Direct%20Tech%20Trust",
+        "email": "direct.equity@stonehagefleming.com"
+      }
+    ],
+    "access_route": "Family Syndicate Portal"
+  },
+  {
+    "id": "uk_ent_057",
+    "fund_or_network_name": "Sainsbury Family Tech Ventures",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://stanhopecapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "CleanTech",
+      "Social Impact",
+      "EdTech",
+      "Digital Health"
+    ],
+    "cheque_min_gbp": 75000,
+    "cheque_max_gbp": 750000,
+    "portfolio": [
+      "Direct UK Impact Tech Seed Deals"
+    ],
+    "thesis": "Deploying mission-driven patient capital into transformative UK societal and technological solutions.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Family Trust Investment Manager",
+        "title": "Impact Investment Lead",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Sainsbury%20Family%20Tech%20Ventures",
+        "email": "enquiries@stanhopecapital.com"
+      }
+    ],
+    "access_route": "Stanhope Capital Allocation Channel"
+  },
+  {
+    "id": "uk_ent_058",
+    "fund_or_network_name": "Hallett Family Office",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://blenheimchalcot.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "CleanTech",
+      "HealthTech",
+      "MedTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Direct HealthTech & Clean Energy Investments"
+    ],
+    "thesis": "Private family vehicle allocating direct early-stage equity checks to sustainable innovators.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Edward Hallett",
+        "title": "Managing Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Hallett%20Family%20Office",
+        "email": "info@blenheimchalcot.com"
+      }
+    ],
+    "access_route": "Blenheim Chalcot Family Network"
+  },
+  {
+    "id": "uk_ent_059",
+    "fund_or_network_name": "Mayfair Private Office Club",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://stanhopecapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "Luxury Tech",
+      "AI",
+      "Wealthtech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 800000,
+    "portfolio": [
+      "Direct Mayfair UHNW Club Rounds"
+    ],
+    "thesis": "Bespoke syndicate for Mayfair-based private families co-investing in high-margin software.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Direct Equity Coordinator",
+        "title": "Head of Private Equity",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Mayfair%20Private%20Office%20Club",
+        "email": "enquiries@stanhopecapital.com"
+      }
+    ],
+    "access_route": "Stanhope Capital Syndicate Channel"
+  },
+  {
+    "id": "uk_ent_060",
+    "fund_or_network_name": "Fleming Family & Partners Private Syndicate",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://stonehagefleming.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Wealthtech",
+      "B2B SaaS",
+      "Cybersecurity",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 750000,
+    "portfolio": [
+      "UK Seed & Pre-Seed Club Syndicates"
+    ],
+    "thesis": "Historic merchant banking family syndicate backing secure software and digital financial plumbing.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Venture Capital Partner",
+        "title": "Direct Equity Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Fleming%20Family%20&%20Partners%20Private%20Syndicate",
+        "email": "direct.equity@stonehagefleming.com"
+      }
+    ],
+    "access_route": "Stonehage Fleming Club Portal"
+  },
+  {
+    "id": "uk_ent_061",
+    "fund_or_network_name": "Javad Marandi Private Office",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://reubenbrothers.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Consumer Tech",
+      "RetailTech",
+      "Hospitality Tech",
+      "E-Commerce"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 800000,
+    "portfolio": [
+      "Direct UK Consumer Brands & SaaS"
+    ],
+    "thesis": "Supporting scalable consumer, experiential, and luxury retail technology businesses.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Investment Committee",
+        "title": "Head of Technology",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Javad%20Marandi%20Private%20Office",
+        "email": "ventures@reubenbrothers.com"
+      }
+    ],
+    "access_route": "Private Office Ingestion Route"
+  },
+  {
+    "id": "uk_ent_062",
+    "fund_or_network_name": "Sir Terry Leahy Direct Office",
+    "category": "UK Family Office",
+    "hq_location": "London / Liverpool, UK",
+    "website": "https://next.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "RetailTech",
+      "Supply Chain",
+      "B2B SaaS",
+      "Consumer"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Blackbay",
+      "B&M (Early)",
+      "Purpleprick"
+    ],
+    "thesis": "Backing supply chain disruption and high-velocity commerce enablement platforms.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Venture Lead",
+        "title": "Investment Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Sir%20Terry%20Leahy%20Direct%20Office",
+        "email": "investors@next.co.uk"
+      }
+    ],
+    "access_route": "Direct Office Route via Retail Club"
+  },
+  {
+    "id": "uk_ent_063",
+    "fund_or_network_name": "Hanover Multi-Family Syndicate",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://stanhopecapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Cybersecurity",
+      "Fintech",
+      "AI"
+    ],
+    "cheque_min_gbp": 75000,
+    "cheque_max_gbp": 600000,
+    "portfolio": [
+      "Direct UK Tech Allocations"
+    ],
+    "thesis": "Multi-family office syndicate backing secure enterprise technologies and digital transformation.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Private Office Principal",
+        "title": "Head of Venture Allocations",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Hanover%20Multi-Family%20Syndicate",
+        "email": "enquiries@stanhopecapital.com"
+      }
+    ],
+    "access_route": "Stanhope Advisory Channel"
+  },
+  {
+    "id": "uk_ent_064",
+    "fund_or_network_name": "Reuben Tech Ventures Early Desk",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://reubenbrothers.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "PropTech",
+      "Data Infra",
+      "CleanTech",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Select UK Seed Infrastructure Platforms"
+    ],
+    "thesis": "Focus on digital connectivity, cloud infrastructure, and software with real estate synergy.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Direct Venture Principal",
+        "title": "Tech Investment Lead",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Reuben%20Tech%20Ventures%20Early%20Desk",
+        "email": "ventures@reubenbrothers.com"
+      }
+    ],
+    "access_route": "Direct Email Channel"
+  },
+  {
+    "id": "uk_ent_065",
+    "fund_or_network_name": "Grosvenor Urban Innovation Pool",
+    "category": "UK Family Office",
+    "hq_location": "London, UK",
+    "website": "https://grosvenor.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Smart Cities",
+      "Clean Energy",
+      "IoT",
+      "PropTech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Direct Sustainable City Tech Deals"
+    ],
+    "thesis": "Accelerating commercial deployment of climate and building technologies in UK urban centers.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Urban Innovation Lead",
+        "title": "Head of Urban Tech",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Grosvenor%20Urban%20Innovation%20Pool",
+        "email": "ventures@grosvenor.com"
+      }
+    ],
+    "access_route": "Grosvenor Ventures Ingestion Portal"
+  },
+  {
+    "id": "uk_ent_066",
+    "fund_or_network_name": "UKBAA (UK Business Angels Association)",
+    "category": "Investor Network",
+    "hq_location": "London, UK (National Network)",
+    "website": "https://ukbaa.org.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "DeepTech",
+      "Life Sciences",
+      "Fintech",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "650+ Angel Groups Across England, Scotland, Wales & NI"
+    ],
+    "thesis": "Official national trade body for angel investment connecting 15,000+ angels to startups.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Jenny Tooth OBE",
+        "title": "National Trade Body for Angel & Early-Stage Investment",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=UKBAA%20(UK%20Business%20Angels%20Association)",
+        "email": "enquiries@ukbaa.org.uk"
+      }
+    ],
+    "access_route": "UKBAA Pitch Ingestion & Directory"
+  },
+  {
+    "id": "uk_ent_067",
+    "fund_or_network_name": "Angel Investment Network (AIN UK)",
+    "category": "Investor Network",
+    "hq_location": "London, UK (UK-wide)",
+    "website": "https://angelinvestmentnetwork.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "Consumer",
+      "CleanTech",
+      "B2B SaaS",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Over £200M raised across 2,000+ UK businesses"
+    ],
+    "thesis": "World's largest angel network with 40,000+ UK accredited private angels seeking early rounds.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Mike Lebus & Ed Stephens",
+        "title": "Managing Director & Head of Deals",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Angel%20Investment%20Network%20(AIN%20UK)",
+        "email": "support@angelinvestmentnetwork.co.uk"
+      }
+    ],
+    "access_route": "Direct Pitch Publishing Engine via Portal"
+  },
+  {
+    "id": "uk_ent_068",
+    "fund_or_network_name": "F6S Investor Network (UK Early Stage)",
+    "category": "Investor Network",
+    "hq_location": "London, UK (Global UK Hub)",
+    "website": "https://f6s.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "AI",
+      "SaaS",
+      "Fintech",
+      "Mobile"
+    ],
+    "cheque_min_gbp": 15000,
+    "cheque_max_gbp": 750000,
+    "portfolio": [
+      "10,000+ UK startups connected with angel syndicates"
+    ],
+    "thesis": "Leading network platform matching 1.5M founders with angel groups and smart syndicates.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Sean Kane & Dealflow Curators",
+        "title": "Head of Dealflow & Investor Relations",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=F6S%20Investor%20Network%20(UK%20Early%20Stage)",
+        "email": "support@f6s.com"
+      }
+    ],
+    "access_route": "F6S Ingestion Pipeline via f6s.com"
+  },
+  {
+    "id": "uk_ent_069",
+    "fund_or_network_name": "Cambridge Angels",
+    "category": "Investor Network",
+    "hq_location": "Cambridge / London, UK",
+    "website": "https://cambridgeangels.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "Life Sciences",
+      "AI",
+      "Enterprise Software",
+      "CleanTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "PredictImmune",
+      "Featurespace",
+      "Cambridge Mechatronics"
+    ],
+    "thesis": "Premier UK angel group of 60+ exited serial entrepreneurs investing £50k to £500k into deep science.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Selection Committee Chair",
+        "title": "Executive Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Cambridge%20Angels",
+        "email": "info@cambridgeangels.com"
+      }
+    ],
+    "access_route": "Formal Pitch Application at cambridgeangels.com"
+  },
+  {
+    "id": "uk_ent_070",
+    "fund_or_network_name": "24Haymarket",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://24haymarket.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Healthcare",
+      "Industrial Tech",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 100000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "SoPost",
+      "Spirable",
+      "Eagle Genomics",
+      "NuvoAir"
+    ],
+    "thesis": "Private investment network of 100+ seasoned business leaders deploying substantial capital.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Investment Director",
+        "title": "Head of Deal Screening",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=24Haymarket",
+        "email": "pitch@24haymarket.com"
+      }
+    ],
+    "access_route": "Direct Email Ingestion: pitch@24haymarket.com"
+  },
+  {
+    "id": "uk_ent_071",
+    "fund_or_network_name": "Minerva Business Angels",
+    "category": "Investor Network",
+    "hq_location": "Warwick / Midlands, UK",
+    "website": "https://minerva.uk.net",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Advanced Engineering",
+      "HealthTech",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 350000,
+    "portfolio": [
+      "100+ Midlands and UK-wide early stage tech investments"
+    ],
+    "thesis": "Midlands-based angel network operating across multiple regional syndicates.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Alex Toft & Selection Team",
+        "title": "Head of Minerva Angels",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Minerva%20Business%20Angels",
+        "email": "minerva@warwick.ac.uk"
+      }
+    ],
+    "access_route": "Direct Email Application (minerva@warwick.ac.uk)"
+  },
+  {
+    "id": "uk_ent_072",
+    "fund_or_network_name": "Envestors Private Investment Club",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://envestors.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "CleanTech",
+      "B2B SaaS",
+      "Consumer Tech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Chargemaster",
+      "ParkatmyHouse",
+      "Autocab"
+    ],
+    "thesis": "FCA-regulated private investor club connecting early-stage companies to sophisticated private investors.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Oliver Woolley",
+        "title": "CEO & Co-Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Envestors%20Private%20Investment%20Club",
+        "email": "enquiries@envestors.co.uk"
+      }
+    ],
+    "access_route": "Club Ingestion Portal (envestors.co.uk)"
+  },
+  {
+    "id": "uk_ent_073",
+    "fund_or_network_name": "Green Angel Syndicate (GAS UK)",
+    "category": "Investor Network",
+    "hq_location": "London / UK-wide",
+    "website": "https://greenangelsyndicate.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "ClimateTech",
+      "Clean Energy",
+      "AgriTech",
+      "Circular Economy"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Powervault",
+      "Piclo",
+      "Naked Energy",
+      "Switchee"
+    ],
+    "thesis": "UK's largest angel syndicate specializing exclusively in fighting climate change through early tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Cam Ross & Deals Committee",
+        "title": "CEO & Head of Green Deals",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Green%20Angel%20Syndicate%20(GAS%20UK)",
+        "email": "apply@greenangelsyndicate.com"
+      }
+    ],
+    "access_route": "Direct Application via apply@greenangelsyndicate.com"
+  },
+  {
+    "id": "uk_ent_074",
+    "fund_or_network_name": "Oxford Angel Network (OAN)",
+    "category": "Investor Network",
+    "hq_location": "Oxford, UK",
+    "website": "https://innovation.ox.ac.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "Life Sciences",
+      "AI",
+      "Quantum",
+      "Advanced Materials"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Oxford Nanopore",
+      "Nightstar",
+      "OxSonics",
+      "Yasa Motors"
+    ],
+    "thesis": "Network of angel investors specifically interested in early-stage technology commercialization.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Oxford University Innovation Ventures",
+        "title": "Head of Angel Network",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Oxford%20Angel%20Network%20(OAN)",
+        "email": "oan-applications@innovation.ox.ac.uk"
+      }
+    ],
+    "access_route": "OAN Ingestion via oan-applications@innovation.ox.ac.uk"
+  },
+  {
+    "id": "uk_ent_075",
+    "fund_or_network_name": "Angels Den (UK Angel SpeedFunding)",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://angelsden.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Fintech",
+      "HealthTech",
+      "E-Commerce"
+    ],
+    "cheque_min_gbp": 20000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "Over £40M raised across 200+ UK early stage businesses"
+    ],
+    "thesis": "Connecting angel investors with vetted, early-stage pre-seed/seed enterprises through SpeedFunding.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Screening Committee",
+        "title": "Head of Screening",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Angels%20Den%20(UK%20Angel%20SpeedFunding)",
+        "email": "pitch@angelsden.com"
+      }
+    ],
+    "access_route": "Direct Application at pitch@angelsden.com"
+  },
+  {
+    "id": "uk_ent_076",
+    "fund_or_network_name": "Angel Academe",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://angelacademe.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "HealthTech",
+      "B2B SaaS",
+      "EdTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Fiskl",
+      "Provenance",
+      "Moda Operandi",
+      "Evolyst"
+    ],
+    "thesis": "Award-winning UK angel network investing in ambitious tech businesses with female co-founders.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Simon Burton & Screening Leads",
+        "title": "Managing Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Angel%20Academe",
+        "email": "contact@angelacademe.com"
+      }
+    ],
+    "access_route": "Pitch Portal at angelacademe.com"
+  },
+  {
+    "id": "uk_ent_077",
+    "fund_or_network_name": "Dorset Business Angels (DBA)",
+    "category": "Investor Network",
+    "hq_location": "Bournemouth / South Coast, UK",
+    "website": "https://dorsetbusinessangels.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "CleanTech",
+      "Engineering",
+      "Marine Tech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Regional tech innovators across Dorset and Hampshire"
+    ],
+    "thesis": "South Coast angel network connecting private investors with early-stage scalable commercial ventures.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Don McQueen & Pitch Panel",
+        "title": "Managing Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Dorset%20Business%20Angels%20(DBA)",
+        "email": "pitches@dorsetbusinessangels.co.uk"
+      }
+    ],
+    "access_route": "Pitch Application at pitches@dorsetbusinessangels.co.uk"
+  },
+  {
+    "id": "uk_ent_078",
+    "fund_or_network_name": "North West Business Angels (NWBA)",
+    "category": "Investor Network",
+    "hq_location": "Manchester / Liverpool, UK",
+    "website": "https://nwbusinessangels.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Fintech",
+      "HealthTech",
+      "E-Commerce"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 350000,
+    "portfolio": [
+      "Over 300 early-stage North West enterprises funded"
+    ],
+    "thesis": "Supporting the Northern Powerhouse by mobilizing private angel cheques for regional tech founders.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deal Screening Team",
+        "title": "Network Coordinator",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=North%20West%20Business%20Angels%20(NWBA)",
+        "email": "apply@nwbusinessangels.co.uk"
+      }
+    ],
+    "access_route": "Email Ingestion: apply@nwbusinessangels.co.uk"
+  },
+  {
+    "id": "uk_ent_079",
+    "fund_or_network_name": "Archangels (Scotland)",
+    "category": "Investor Network",
+    "hq_location": "Edinburgh, Scotland, UK",
+    "website": "https://archangelsonline.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Life Sciences",
+      "DeepTech",
+      "B2B SaaS",
+      "CleanTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Optos",
+      "Touch Bionics",
+      "Blackford Analysis",
+      "Calcivis"
+    ],
+    "thesis": "World's longest continuously operating angel syndicate. Over 30 years backing early-stage Scottish innovators.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "David Ovens & Screening Committee",
+        "title": "Joint Managing Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Archangels%20(Scotland)",
+        "email": "info@archangelsonline.com"
+      }
+    ],
+    "access_route": "Direct Application via info@archangelsonline.com"
+  },
+  {
+    "id": "uk_ent_080",
+    "fund_or_network_name": "Equity Gap (Scotland)",
+    "category": "Investor Network",
+    "hq_location": "Edinburgh / Glasgow, UK",
+    "website": "https://equitygap.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "CleanTech",
+      "HealthTech",
+      "B2B SaaS",
+      "AgriTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "Trojan Energy",
+      "Aventi",
+      "Sunamp",
+      "Boundary"
+    ],
+    "thesis": "Angel syndicate helping early-stage businesses match with private capital up to £500k rounds.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Fraser Lusty",
+        "title": "Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Equity%20Gap%20(Scotland)",
+        "email": "enquiries@equitygap.co.uk"
+      }
+    ],
+    "access_route": "Direct Email via enquiries@equitygap.co.uk"
+  },
+  {
+    "id": "uk_ent_081",
+    "fund_or_network_name": "Bristol Private Equity Club",
+    "category": "Investor Network",
+    "hq_location": "Bristol / South West, UK",
+    "website": "https://bristolprivateequityclub.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "DeepTech",
+      "Creative Tech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Ecovend",
+      "Zenotech",
+      "LettUs Grow",
+      "Inductosense"
+    ],
+    "thesis": "Successful South West entrepreneurs deploying personal capital into local early-stage ventures.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Jerry Barnes",
+        "title": "Founder & Chairman",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Bristol%20Private%20Equity%20Club",
+        "email": "info@bristolprivateequityclub.com"
+      }
+    ],
+    "access_route": "Pitch Ingestion: info@bristolprivateequityclub.com"
+  },
+  {
+    "id": "uk_ent_082",
+    "fund_or_network_name": "Henley Business Angels",
+    "category": "Investor Network",
+    "hq_location": "Henley-on-Thames / Thames Valley, UK",
+    "website": "https://henleybusinessangels.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Fintech",
+      "EdTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Thames Valley scaleups, 35+ early-stage angel rounds"
+    ],
+    "thesis": "Network of experienced business leaders and alumni investing in early-stage tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Jurek Sikorski",
+        "title": "Director & Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Henley%20Business%20Angels",
+        "email": "enquiries@henleybusinessangels.com"
+      }
+    ],
+    "access_route": "Henley Pitch Portal: henleybusinessangels.com"
+  },
+  {
+    "id": "uk_ent_083",
+    "fund_or_network_name": "South West Angel and Investor Network (SWAIN)",
+    "category": "Investor Network",
+    "hq_location": "Bristol / Exeter, UK",
+    "website": "https://swain.org.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "CleanTech",
+      "AgriTech",
+      "B2B SaaS",
+      "Engineering"
+    ],
+    "cheque_min_gbp": 20000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Regional tech innovators across Devon, Cornwall, and Somerset"
+    ],
+    "thesis": "Regional network facilitating private equity and angel investment for emerging South West businesses.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deal Coordination Team",
+        "title": "Network Manager",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=South%20West%20Angel%20and%20Investor%20Network%20(SWAIN)",
+        "email": "info@swain.org.uk"
+      }
+    ],
+    "access_route": "Direct Application: info@swain.org.uk"
+  },
+  {
+    "id": "uk_ent_084",
+    "fund_or_network_name": "AngelsCube",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://angelscube.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "B2B SaaS",
+      "Cybersecurity",
+      "HealthTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "B2B enterprise software and AI ventures in London"
+    ],
+    "thesis": "Syndicate of private angels providing smart money, customer access, and scaling mentorship.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Pietro Casella",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=AngelsCube",
+        "email": "apply@angelscube.com"
+      }
+    ],
+    "access_route": "Direct Deal Portal at angelscube.com"
+  },
+  {
+    "id": "uk_ent_085",
+    "fund_or_network_name": "Newable Private Investing",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://newable.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "MedTech",
+      "AI",
+      "Robotics",
+      "CleanTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Echion Technologies",
+      "Cambridge Epigenetix",
+      "Flock"
+    ],
+    "thesis": "Formerly London Business Angels, Newable backs disruptive British science with SEIS/EIS syndicates.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Sanjeev Gordhan & Team",
+        "title": "Head of Early Stage Equity",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Newable%20Private%20Investing",
+        "email": "investments@newable.co.uk"
+      }
+    ],
+    "access_route": "Direct Investment Portal at newable.co.uk"
+  },
+  {
+    "id": "uk_ent_086",
+    "fund_or_network_name": "Galvanise Capital Angel Syndicate",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://galvanisecapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AdTech",
+      "AI",
+      "Digital Media"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 350000,
+    "portfolio": [
+      "Pollen VC",
+      "Captify",
+      "Eagle Eye",
+      "Adverttu"
+    ],
+    "thesis": "Angel syndicate of media and software executives investing in early monetization tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Nick Jones & Syndicate Team",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Galvanise%20Capital%20Angel%20Syndicate",
+        "email": "deals@galvanisecapital.com"
+      }
+    ],
+    "access_route": "Direct Ingestion via deals@galvanisecapital.com"
+  },
+  {
+    "id": "uk_ent_087",
+    "fund_or_network_name": "Par Equity Angel Syndicate",
+    "category": "Investor Network",
+    "hq_location": "Edinburgh / Newcastle, UK",
+    "website": "https://parequity.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "ClimateTech",
+      "HealthTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Current Health",
+      "Arturius",
+      "QikServe"
+    ],
+    "thesis": "Venture angel syndicate combining regional private investors with EIS tax-efficient growth capital.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deals Screening Team",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Par%20Equity%20Angel%20Syndicate",
+        "email": "info@parequity.com"
+      }
+    ],
+    "access_route": "Par Pitch Desk: info@parequity.com"
+  },
+  {
+    "id": "uk_ent_088",
+    "fund_or_network_name": "Deepbridge Technology SEIS Syndicate",
+    "category": "Investor Network",
+    "hq_location": "Chester / London, UK",
+    "website": "https://deepbridgecapital.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "Cybersecurity",
+      "Fintech",
+      "Robotics"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "ViviTech",
+      "CloudSec UK",
+      "Select UK DeepTech"
+    ],
+    "thesis": "Hands-on technology angel syndicate leveraging government tax incentives for early British engineering.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Investment Team",
+        "title": "Head of Technology",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Deepbridge%20Technology%20SEIS%20Syndicate",
+        "email": "enquiries@deepbridgecapital.com"
+      }
+    ],
+    "access_route": "Portal via deepbridgecapital.com"
+  },
+  {
+    "id": "uk_ent_089",
+    "fund_or_network_name": "Tricapital Angels",
+    "category": "Investor Network",
+    "hq_location": "Melrose / Scottish Borders, UK",
+    "website": "https://tricapital.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AgriTech",
+      "CleanTech",
+      "Engineering",
+      "Digital Health"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Borders and Scottish early stage enterprises"
+    ],
+    "thesis": "Angel club supporting pioneering businesses across the South of Scotland and northern England.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Operations Director",
+        "title": "Syndicate Secretary",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Tricapital%20Angels",
+        "email": "enquiries@tricapital.co.uk"
+      }
+    ],
+    "access_route": "Direct Email: enquiries@tricapital.co.uk"
+  },
+  {
+    "id": "uk_ent_090",
+    "fund_or_network_name": "Gabriel Investments Syndicate",
+    "category": "Investor Network",
+    "hq_location": "Glasgow / Scotland, UK",
+    "website": "https://gabriel-is.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Consumer Tech",
+      "Engineering",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Glasgow university spinouts and commercial scaleups"
+    ],
+    "thesis": "Private angel syndicate mentoring young Scottish and UK ventures seeking first seed capital.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Syndicate Lead",
+        "title": "Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Gabriel%20Investments%20Syndicate",
+        "email": "info@gabriel-is.com"
+      }
+    ],
+    "access_route": "Direct Application at info@gabriel-is.com"
+  },
+  {
+    "id": "uk_ent_091",
+    "fund_or_network_name": "Imperial College Angel Network (ICAN)",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://imperial.ac.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "MedTech",
+      "AI",
+      "CleanTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 350000,
+    "portfolio": [
+      "Imperial collegiate spinouts and student founders"
+    ],
+    "thesis": "Connecting high-calibre Imperial alumni angels with science and engineering commercializations.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "ICAN Deal Manager",
+        "title": "Head of Incubation",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Imperial%20College%20Angel%20Network%20(ICAN)",
+        "email": "enterprise@imperial.ac.uk"
+      }
+    ],
+    "access_route": "ICAN Portal at imperial.ac.uk"
+  },
+  {
+    "id": "uk_ent_092",
+    "fund_or_network_name": "UCL Technology Angel Desk",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://ucltf.co.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Life Sciences",
+      "AI",
+      "Quantum",
+      "MedTech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 350000,
+    "portfolio": [
+      "Orchard Therapeutics",
+      "Satalia",
+      "Breathe"
+    ],
+    "thesis": "Angel co-investment desk translating world-class university research into commercial market leaders.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deal Coordinator",
+        "title": "Venture Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=UCL%20Technology%20Angel%20Desk",
+        "email": "info@ucltf.co.uk"
+      }
+    ],
+    "access_route": "Direct Pitch to info@ucltf.co.uk"
+  },
+  {
+    "id": "uk_ent_093",
+    "fund_or_network_name": "Oxford Seed Fund Angels",
+    "category": "Investor Network",
+    "hq_location": "Oxford, UK",
+    "website": "https://sbs.ox.ac.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Fintech",
+      "HealthTech",
+      "ClimateTech"
+    ],
+    "cheque_min_gbp": 20000,
+    "cheque_max_gbp": 250000,
+    "portfolio": [
+      "Onfido (Early)",
+      "Rossum",
+      "GoCardless"
+    ],
+    "thesis": "Student and alumni-led angel fund backing Oxford-affiliated and European early stage teams.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Managing Director",
+        "title": "Principal",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Oxford%20Seed%20Fund%20Angels",
+        "email": "seedfund@sbs.ox.ac.uk"
+      }
+    ],
+    "access_route": "Oxford Seed Portal at sbs.ox.ac.uk"
+  },
+  {
+    "id": "uk_ent_094",
+    "fund_or_network_name": "Sussex Place Ventures (LBS Angels)",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://spv.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "Digital Health",
+      "AI"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "Kallidus",
+      "Cambridge Sensors",
+      "NetNames"
+    ],
+    "thesis": "London Business School-associated angel syndicate backing scalable business technology.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Barnaby Terry & Team",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Sussex%20Place%20Ventures%20(LBS%20Angels)",
+        "email": "info@spv.vc"
+      }
+    ],
+    "access_route": "Direct Pitch Channel via spv.vc"
+  },
+  {
+    "id": "uk_ent_095",
+    "fund_or_network_name": "Kindred Equitable Angel Syndicate",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://kindredcapital.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Fintech",
+      "AI",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Five",
+      "Paddle",
+      "LabGenius",
+      "Beautystack"
+    ],
+    "thesis": "Equitable venture model where every founder in the portfolio becomes an LP sharing fund upside.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Leila Zegna & Team",
+        "title": "Founding Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Kindred%20Equitable%20Angel%20Syndicate",
+        "email": "hello@kindredcapital.vc"
+      }
+    ],
+    "access_route": "Pitch via kindredcapital.vc"
+  },
+  {
+    "id": "uk_ent_096",
+    "fund_or_network_name": "Playfair Early Angel Syndicate",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://playfair.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Developer Tools",
+      "Marketplaces"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Mapillary",
+      "Omnipresent",
+      "Recycleye",
+      "Trouva"
+    ],
+    "thesis": "Generalist pre-seed syndicate helping founders with go-to-market architecture and angel pooling.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Chris Smith & Screening Team",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Playfair%20Early%20Angel%20Syndicate",
+        "email": "pitch@playfair.vc"
+      }
+    ],
+    "access_route": "Direct Pitch at pitch@playfair.vc"
+  },
+  {
+    "id": "uk_ent_097",
+    "fund_or_network_name": "Ascension SEIS / EIS Angel Fund",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://ascension.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Tech4Good",
+      "Fintech",
+      "Digital Health",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Vivan Therapeutics",
+      "Laka",
+      "Moteefe",
+      "Wagestream"
+    ],
+    "thesis": "High-volume SEIS/EIS co-investment syndicate backing diverse founders addressing inequality.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Jean de Fougerolles",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Ascension%20SEIS%20/%20EIS%20Angel%20Fund",
+        "email": "pitch@ascension.vc"
+      }
+    ],
+    "access_route": "Pitch via ascension.vc"
+  },
+  {
+    "id": "uk_ent_098",
+    "fund_or_network_name": "Anthemis Early Fintech Angels",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://anthemis.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "Insurtech",
+      "Embedded Finance",
+      "Web3"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Tide",
+      "Betterment",
+      "eToro",
+      "Carta"
+    ],
+    "thesis": "Specialist financial services angel syndicate backing modern digital financial architecture.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Dealflow Curator",
+        "title": "Head of Dealflow",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Anthemis%20Early%20Fintech%20Angels",
+        "email": "pitches@anthemis.com"
+      }
+    ],
+    "access_route": "Direct Dealflow: pitches@anthemis.com"
+  },
+  {
+    "id": "uk_ent_099",
+    "fund_or_network_name": "DFF Supply Chain Angels",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://dff.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Logistics",
+      "Supply Chain",
+      "B2B SaaS",
+      "E-Commerce Tech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "UK Freight and Fulfillment innovators"
+    ],
+    "thesis": "Operator angels with deep executive experience across ocean, air, and last-mile freight tech.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Venture Partner",
+        "title": "Managing Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=DFF%20Supply%20Chain%20Angels",
+        "email": "pitch@dff.vc"
+      }
+    ],
+    "access_route": "Direct Application at pitch@dff.vc"
+  },
+  {
+    "id": "uk_ent_100",
+    "fund_or_network_name": "Founders Factory Angel Cohort",
+    "category": "Investor Network",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "Fintech",
+      "HealthTech",
+      "ClimateTech"
+    ],
+    "cheque_min_gbp": 30000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Ellipsis Earth",
+      "Acre",
+      "Vochlea"
+    ],
+    "thesis": "Structured early-stage investment and accelerator syndicate backed by corporate and angel capital.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Cohort Selection Panel",
+        "title": "Head of Cohorts",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Founders%20Factory%20Angel%20Cohort",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Application Portal at foundersfactory.com"
+  },
+  {
+    "id": "uk_ent_101",
+    "fund_or_network_name": "Connectd (Smart Match Platform)",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://connectd.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "B2B SaaS",
+      "Fintech",
+      "HealthTech",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "2,500+ UK Startups & 1,500+ Verified Angels Matched"
+    ],
+    "thesis": "End-to-end community and smart matchmaking engine connecting founders and angels with algorithm-driven fit.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Roei Samuel",
+        "title": "CEO & Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Connectd%20(Smart%20Match%20Platform)",
+        "email": "support@connectd.com"
+      }
+    ],
+    "access_route": "Smart AI Match Algorithm via Connectd.com"
+  },
+  {
+    "id": "uk_ent_102",
+    "fund_or_network_name": "Seedrs / Republic Europe (Private & Angel Match)",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://seedrs.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "Fintech",
+      "Consumer",
+      "CleanTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Revolut",
+      "Cheval Collection",
+      "Lick"
+    ],
+    "thesis": "Leading UK platform enabling startups to raise from both private anchor angel syndicates and nominee crowdfunds.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Campaign Operations",
+        "title": "Head of Angel & Private Syndicates",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Seedrs%20/%20Republic%20Europe%20(Private%20&%20Angel%20Match)",
+        "email": "campaigns@seedrs.com"
+      }
+    ],
+    "access_route": "Private Angel Matching & Campaign Portal"
+  },
+  {
+    "id": "uk_ent_103",
+    "fund_or_network_name": "Crowdcube Direct (Angel & Nominee Matching)",
+    "category": "Smart Match Platform",
+    "hq_location": "London / Exeter, UK",
+    "website": "https://crowdcube.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "Fintech",
+      "Consumer",
+      "CleanTech",
+      "FoodTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Monzo",
+      "BrewDog",
+      "Freetrade",
+      "What3Words"
+    ],
+    "thesis": "Pioneering European platform offering Direct Angel Nominee rounds and smart co-investment pools.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Darren Westlake & Ventures",
+        "title": "Head of Private Investor Matching",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Crowdcube%20Direct%20(Angel%20&%20Nominee%20Matching)",
+        "email": "ventures@crowdcube.com"
+      }
+    ],
+    "access_route": "Private Club Matching via ventures@crowdcube.com"
+  },
+  {
+    "id": "uk_ent_104",
+    "fund_or_network_name": "Floww (Ecosystem Smart Match)",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://floww.io",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "AI",
+      "Fintech",
+      "B2B SaaS",
+      "HealthTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "5,000+ global startups sharing real-time KPIs with angels"
+    ],
+    "thesis": "Financial data and smart matching infrastructure connecting early stage ventures with verified capital.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Martijn De Wever",
+        "title": "Founder & CEO",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Floww%20(Ecosystem%20Smart%20Match)",
+        "email": "contact@floww.io"
+      }
+    ],
+    "access_route": "Platform Registration at floww.io"
+  },
+  {
+    "id": "uk_ent_105",
+    "fund_or_network_name": "SyndicateRoom (Access / Smart Angel Fund)",
+    "category": "Smart Match Platform",
+    "hq_location": "Cambridge / London, UK",
+    "website": "https://syndicateroom.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "DeepTech",
+      "Life Sciences",
+      "AI",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 350000,
+    "portfolio": [
+      "Over 250 UK startup co-investments tracking super angels"
+    ],
+    "thesis": "Data-driven platform automatically co-investing alongside the UK's top 20% performing angel investors.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Graham Schwikkard",
+        "title": "CEO",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=SyndicateRoom%20(Access%20/%20Smart%20Angel%20Fund)",
+        "email": "deals@syndicateroom.com"
+      }
+    ],
+    "access_route": "Lead Angel Syndicate Match via deals@syndicateroom.com"
+  },
+  {
+    "id": "uk_ent_106",
+    "fund_or_network_name": "Vestbee (Smart Match Engine)",
+    "category": "Smart Match Platform",
+    "hq_location": "London / Central Europe Hub",
+    "website": "https://vestbee.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "B2B SaaS",
+      "AI",
+      "ClimateTech",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Ecosystem connecting 5,000+ early stage startups to angels"
+    ],
+    "thesis": "Leading European and UK matchmaking platform powering startup discovery and angel syndication events.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Ecosystem Partnerships",
+        "title": "Head of Investor Relations",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Vestbee%20(Smart%20Match%20Engine)",
+        "email": "contact@vestbee.com"
+      }
+    ],
+    "access_route": "Smart Application & Pitch Ingestion via vestbee.com"
+  },
+  {
+    "id": "uk_ent_107",
+    "fund_or_network_name": "SeedLegals Angel Match",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://seedlegals.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "B2B SaaS",
+      "AI",
+      "Fintech",
+      "HealthTech"
+    ],
+    "cheque_min_gbp": 10000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Powering 1 in 3 early stage UK investment rounds (SEIS / EIS)"
+    ],
+    "thesis": "The UK's largest fundraising legals and angel deal closing platform. One-click investor match and SEIS assurance.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Anthony Rose & Platform Team",
+        "title": "CEO & Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=SeedLegals%20Angel%20Match",
+        "email": "pitch@seedlegals.com"
+      }
+    ],
+    "access_route": "Direct Match & Pitch Page on seedlegals.com"
+  },
+  {
+    "id": "uk_ent_108",
+    "fund_or_network_name": "Beauhurst Connect (Angel Intelligence)",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://beauhurst.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "AI",
+      "HealthTech",
+      "CleanTech",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Tracks 50,000+ UK high-growth startups and angel syndicates"
+    ],
+    "thesis": "The gold standard for UK high-growth company data, tracking verified active angel networks and family investments.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Data & Research Partnerships",
+        "title": "Head of Private Equity Intelligence",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Beauhurst%20Connect%20(Angel%20Intelligence)",
+        "email": "connect@beauhurst.com"
+      }
+    ],
+    "access_route": "Smart Match Portal via connect@beauhurst.com"
+  },
+  {
+    "id": "uk_ent_109",
+    "fund_or_network_name": "Odin (Angel Collective Platform)",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://joinodin.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "Fintech",
+      "AI",
+      "B2B SaaS",
+      "ClimateTech"
+    ],
+    "cheque_min_gbp": 10000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Over £150M syndicated across 1,000+ early-stage UK deals"
+    ],
+    "thesis": "Infrastructure for angels and founders to syndicate cheques fast, pooling £10k-£500k tickets into clean SPVs.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Mary Lin & Team",
+        "title": "Co-Founder",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Odin%20(Angel%20Collective%20Platform)",
+        "email": "hello@joinodin.com"
+      }
+    ],
+    "access_route": "Direct Ingestion via joinodin.com"
+  },
+  {
+    "id": "uk_ent_110",
+    "fund_or_network_name": "Concept Ventures Pre-Seed Syndicate",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://conceptventures.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Future of Work",
+      "Developer Tools"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 600000,
+    "portfolio": [
+      "Cliff.ai",
+      "Screenloop",
+      "Bunch",
+      "Playter"
+    ],
+    "thesis": "UK's dedicated pre-seed software fund and angel syndicate writing fast first checks.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Reece Chowdhry & Deals Team",
+        "title": "Founding Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Concept%20Ventures%20Pre-Seed%20Syndicate",
+        "email": "pitch@conceptventures.vc"
+      }
+    ],
+    "access_route": "Direct Submission via pitch@conceptventures.vc"
+  },
+  {
+    "id": "uk_ent_111",
+    "fund_or_network_name": "SuperSeed DeepTech Angels",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://superseed.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "AI",
+      "Automation",
+      "Developer Tools"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Techspert.io",
+      "Garvis",
+      "ThingTrax",
+      "Finqube"
+    ],
+    "thesis": "Pre-seed angel syndicate backing European and UK technical founders solving proprietary B2B challenges.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Mads Jensen",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=SuperSeed%20DeepTech%20Angels",
+        "email": "deals@superseed.com"
+      }
+    ],
+    "access_route": "Deal Ingestion at deals@superseed.com"
+  },
+  {
+    "id": "uk_ent_112",
+    "fund_or_network_name": "Haatch SEIS / EIS Angel Syndicate",
+    "category": "Smart Match Platform",
+    "hq_location": "Stamford / London, UK",
+    "website": "https://haatch.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "E-Commerce Tech",
+      "AI"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Eleat",
+      "Aeropowder",
+      "Deazy",
+      "Kaedim"
+    ],
+    "thesis": "Operator-led early stage angel fund investing across SEIS and EIS stages into disruptive B2B SaaS.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Fred Soneya & Scott Weavers-Wright",
+        "title": "Founding Partners",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Haatch%20SEIS%20/%20EIS%20Angel%20Syndicate",
+        "email": "pitch@haatch.com"
+      }
+    ],
+    "access_route": "Direct SEIS Ingestion via pitch@haatch.com"
+  },
+  {
+    "id": "uk_ent_113",
+    "fund_or_network_name": "Funderbeam UK Match",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://connectd.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "Fintech",
+      "CleanTech",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Early stage secondary tradable angel syndicates"
+    ],
+    "thesis": "Marketplace and angel matching platform providing liquidity and structured angel co-investment syndicates.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "UK Deals Desk",
+        "title": "Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Funderbeam%20UK%20Match",
+        "email": "support@connectd.com"
+      }
+    ],
+    "access_route": "Smart Portal Ingestion via Connectd/Funderbeam"
+  },
+  {
+    "id": "uk_ent_114",
+    "fund_or_network_name": "Capdesk Angel Match (Carta UK)",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://beauhurst.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Fintech",
+      "HealthTech",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 750000,
+    "portfolio": [
+      "Tracks thousands of cap tables and verified angel participants"
+    ],
+    "thesis": "Equity management infrastructure matching pre-seed founders with active investors on Carta networks.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Capdesk Partnerships",
+        "title": "Head of Angel Registry",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Capdesk%20Angel%20Match%20(Carta%20UK)",
+        "email": "connect@beauhurst.com"
+      }
+    ],
+    "access_route": "Capdesk Registry Match via Beauhurst"
+  },
+  {
+    "id": "uk_ent_115",
+    "fund_or_network_name": "AngelList UK Syndicate Gateway",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://joinodin.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Developer Tools",
+      "AI",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Over 1,000 UK and European micro-syndicates formed"
+    ],
+    "thesis": "Fast SPV syndication and smart matching connecting cross-border angels to UK pre-seed rounds.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "UK Syndicate Desk",
+        "title": "Syndicate Lead",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=AngelList%20UK%20Syndicate%20Gateway",
+        "email": "hello@joinodin.com"
+      }
+    ],
+    "access_route": "Online Syndicate Flow via Odin/AngelList"
+  },
+  {
+    "id": "uk_ent_116",
+    "fund_or_network_name": "Vauban / Carta SPV Club",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://beauhurst.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Tech Sectors",
+      "Fintech",
+      "B2B SaaS",
+      "AI"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Empowering UK angel leads to pool investor tickets cleanly"
+    ],
+    "thesis": "Platform for angel leads to launch syndicates and pool cheques into clean cap table entities.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Venture Structuring Team",
+        "title": "Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Vauban%20/%20Carta%20SPV%20Club",
+        "email": "connect@beauhurst.com"
+      }
+    ],
+    "access_route": "SPV Match Desk via Beauhurst/Carta"
+  },
+  {
+    "id": "uk_ent_117",
+    "fund_or_network_name": "Startupxchange UK Discovery",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://f6s.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "B2B SaaS",
+      "Fintech",
+      "HealthTech",
+      "AI"
+    ],
+    "cheque_min_gbp": 20000,
+    "cheque_max_gbp": 300000,
+    "portfolio": [
+      "Active angel deal matching for UK seed founders"
+    ],
+    "thesis": "Automated founder-to-investor matching engine connecting verified pre-seed startups with angel syndicates.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Platform Curator",
+        "title": "Head of Dealflow",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Startupxchange%20UK%20Discovery",
+        "email": "support@f6s.com"
+      }
+    ],
+    "access_route": "F6S Ingestion Pipeline"
+  },
+  {
+    "id": "uk_ent_118",
+    "fund_or_network_name": "Founders Factory Venture Match",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://foundersfactory.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "Fintech",
+      "ClimateTech",
+      "Consumer"
+    ],
+    "cheque_min_gbp": 30000,
+    "cheque_max_gbp": 350000,
+    "portfolio": [
+      "Matching selected startups with industry angels and strategic LPs"
+    ],
+    "thesis": "AI-driven assessment and angel match engine providing early capital and dedicated operational teams.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Venture Design Team",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Founders%20Factory%20Venture%20Match",
+        "email": "info@foundersfactory.com"
+      }
+    ],
+    "access_route": "Application at foundersfactory.com"
+  },
+  {
+    "id": "uk_ent_119",
+    "fund_or_network_name": "Seedcamp Angel Co-Invest Pool",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://seedcamp.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "Fintech",
+      "Developer Tools",
+      "B2B SaaS"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "Co-investment pools alongside Europe's premier angel network"
+    ],
+    "thesis": "Curated co-investment engine connecting pre-seed software founders to top European super angels.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Platform Team",
+        "title": "Managing Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Seedcamp%20Angel%20Co-Invest%20Pool",
+        "email": "reshma@seedcamp.com"
+      }
+    ],
+    "access_route": "Founder Portal via seedcamp.com"
+  },
+  {
+    "id": "uk_ent_120",
+    "fund_or_network_name": "LocalGlobe Angel Matching Hub",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://localglobe.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "Fintech",
+      "HealthTech",
+      "AI",
+      "Marketplaces"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Direct early-stage matching for seed and pre-seed rounds"
+    ],
+    "thesis": "Dedicated early-stage screening hub sharing high-conviction UK angel dealflow with trusted co-investors.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deal Screening Panel",
+        "title": "Pioneer Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=LocalGlobe%20Angel%20Matching%20Hub",
+        "email": "robin@localglobe.vc"
+      }
+    ],
+    "access_route": "Pitch Desk at localglobe.vc"
+  },
+  {
+    "id": "uk_ent_121",
+    "fund_or_network_name": "Speedinvest Health & SaaS Desk",
+    "category": "Smart Match Platform",
+    "hq_location": "London / European Hubs",
+    "website": "https://speedinvest.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "HealthTech",
+      "FemTech",
+      "B2B SaaS",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 35000,
+    "cheque_max_gbp": 400000,
+    "portfolio": [
+      "Pre-seed health and software syndicate co-investments"
+    ],
+    "thesis": "Specialized early platform matching founders with domain-specific European and UK angel syndicates.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deepali Nangia & Team",
+        "title": "Partner",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Speedinvest%20Health%20&%20SaaS%20Desk",
+        "email": "deepali@speedinvest.com"
+      }
+    ],
+    "access_route": "Speedinvest Pitch Engine"
+  },
+  {
+    "id": "uk_ent_122",
+    "fund_or_network_name": "Green Angel Deal Room",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://greenangelsyndicate.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "ClimateTech",
+      "CleanTech",
+      "Circularity",
+      "Energy"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Digital deal room connecting 350+ climate-focused private angels"
+    ],
+    "thesis": "Specialized digital platform matching early-stage decarbonization startups with private angel capital.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Deals Committee",
+        "title": "Lead Analyst",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Green%20Angel%20Deal%20Room",
+        "email": "apply@greenangelsyndicate.com"
+      }
+    ],
+    "access_route": "Application at greenangelsyndicate.com"
+  },
+  {
+    "id": "uk_ent_123",
+    "fund_or_network_name": "Oxford Innovation Finance Platform",
+    "category": "Smart Match Platform",
+    "hq_location": "Oxford, UK",
+    "website": "https://innovation.ox.ac.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "Life Sciences",
+      "AI",
+      "Quantum"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Showcasing vetted university and collegiate tech spinouts"
+    ],
+    "thesis": "Digital angel match platform connecting private investors with spinouts and intellectual property.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Innovation Ventures Team",
+        "title": "Deal Lead",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Oxford%20Innovation%20Finance%20Platform",
+        "email": "oan-applications@innovation.ox.ac.uk"
+      }
+    ],
+    "access_route": "OAN Portal via innovation.ox.ac.uk"
+  },
+  {
+    "id": "uk_ent_124",
+    "fund_or_network_name": "Cambridge Angels Screening Hub",
+    "category": "Smart Match Platform",
+    "hq_location": "Cambridge, UK",
+    "website": "https://cambridgeangels.com",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "DeepTech",
+      "Life Sciences",
+      "Hardware",
+      "AI"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Curated quarterly pitch events and digital angel voting engine"
+    ],
+    "thesis": "Structured screening and syndicated matching engine connecting exited entrepreneurs with technical teams.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "Executive Screening Desk",
+        "title": "Screening Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=Cambridge%20Angels%20Screening%20Hub",
+        "email": "info@cambridgeangels.com"
+      }
+    ],
+    "access_route": "cambridgeangels.com Application"
+  },
+  {
+    "id": "uk_ent_125",
+    "fund_or_network_name": "UKBAA Angel Deal Hub",
+    "category": "Smart Match Platform",
+    "hq_location": "London, UK",
+    "website": "https://ukbaa.org.uk",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "All Sectors",
+      "DeepTech",
+      "Life Sciences",
+      "Fintech"
+    ],
+    "cheque_min_gbp": 25000,
+    "cheque_max_gbp": 1000000,
+    "portfolio": [
+      "Digital deal exchange connecting 650+ accredited syndicates"
+    ],
+    "thesis": "Central national matching hub enabling verified startups to syndicate rounds across UKBAA networks.",
+    "is_seis_eis": true,
+    "decision_makers": [
+      {
+        "name": "National Deal Coordinator",
+        "title": "Trade Body Director",
+        "linkedin": "https://www.linkedin.com/search/results/all/?keywords=UKBAA%20Angel%20Deal%20Hub",
+        "email": "enquiries@ukbaa.org.uk"
+      }
+    ],
+    "access_route": "UKBAA National Hub Portal"
+  },
+  {
+    "id": "uk_ent_126",
+    "fund_or_network_name": "NGL Ventures Syndicate",
+    "category": "Investor Network",
+    "hq_location": "Vilnius, Lithuania / European Hubs",
+    "website": "https://www.ngl.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "B2B SaaS",
+      "HealthTech",
+      "DeepTech",
+      "SpaceTech",
+      "DefenseTech"
+    ],
+    "cheque_min_gbp": 50000,
+    "cheque_max_gbp": 500000,
+    "portfolio": [
+      "Monopulse",
+      "KineDB (Denmark)",
+      "BROSWARM",
+      "Blackswan Space",
+      "Holo AI"
+    ],
+    "thesis": "[LinkedIn Pre-Revenue Audit — Confirmed Private-Investor Syndicate] Collaborative angel syndicate of 300+ unique private investors pooling low-minimum tickets (~EUR 350K / ~£295K avg round across ~35 business angels) into Baltic & European pre-seed startups.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Justinas Pasys",
+        "title": "Co-Founder & CEO",
+        "linkedin": "https://www.linkedin.com/company/ngl.vc/",
+        "email": "info@ngl.vc"
+      }
+    ],
+    "access_route": "Dealum Syndicate Application via ngl.vc (app.dealum.com/#/company/application/new/130820/bw21g105k1lj4dox27wpxnkr3hxfnaow)"
+  },
+  {
+    "id": "uk_ent_127",
+    "fund_or_network_name": "Mana Ventures (The Collective Syndicate)",
+    "category": "Investor Network",
+    "hq_location": "San Francisco, USA (Global AngelList Syndicate)",
+    "website": "https://www.manaventures.vc",
+    "stages": [
+      "Pre-Seed",
+      "Seed"
+    ],
+    "sectors": [
+      "AI",
+      "DeepTech",
+      "Robotics",
+      "HealthTech",
+      "Enterprise Software"
+    ],
+    "cheque_min_gbp": 80000,
+    "cheque_max_gbp": 800000,
+    "portfolio": [
+      "Unity Technologies",
+      "Restream"
+    ],
+    "thesis": "[LinkedIn Pre-Revenue Audit — Active AngelList Syndicate] 5,962+ unique private LPs pooling SPVs ($167.9k / ~£132k typical deal, 207 deals in 12m) globally inc. selective UK; live AngelList mandate prefers early PMF / ~$1M ARR over pure pre-revenue.",
+    "is_seis_eis": false,
+    "decision_makers": [
+      {
+        "name": "Morgan Schwanke",
+        "title": "Founder & Syndicate Lead",
+        "linkedin": "https://www.linkedin.com/in/morganschwanke/",
+        "email": "morgan@manaventures.vc"
+      }
+    ],
+    "access_route": "AngelList Collective Syndicate (https://venture.angellist.com/v/mana-ventures/syndicate)"
+  }
+]

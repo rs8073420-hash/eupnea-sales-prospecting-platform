@@ -56,6 +56,10 @@
       <button type="button" onclick="switchRoom('hubspot')" id="nav-hubspot" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 cursor-pointer transition-colors">
         <span>7. HubSpot &amp; Architecture</span>
       </button>
+      <button type="button" onclick="switchRoom('portfolio')" id="nav-portfolio" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 cursor-pointer transition-colors">
+        <span>8. Startups &amp; Top-20 Investors</span>
+        <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">A–E</span>
+      </button>
     </nav>
 
     <div class="p-3.5 border-t border-stone-200 space-y-2 text-[11px]">
@@ -598,6 +602,53 @@
           </div>
         </div>
       </section>
+
+      <!-- ================================================================== -->
+      <!-- ROOM 8: PORTFOLIO STARTUPS A-E · 1-5 RUBRIC · TOP 20 INVESTORS      -->
+      <!-- ================================================================== -->
+      <section id="room-portfolio" class="room-panel hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="min-w-0">
+            <h1 class="font-editorial text-2xl text-zinc-900">Portfolio Overview &amp; Top-20 Investor Discovery</h1>
+            <p class="text-xs text-stone-500 mt-0.5">Structured 3-Zone Working Deck (Matching Inputs · Investor-Facing One-Pager · Internal Notes), 1–5 six-criterion scoring, warm-intro mapping, external outreach, and speaking slots.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-[11px] font-semibold">Confirmed</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-semibold">Company-reported</span>
+            <span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-300 text-[11px] font-semibold">Not publicly disclosed</span>
+            <button type="button" onclick="syncInvestorsFromP2()" id="btn-sync-p2-investors" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer">
+              Refresh Verified Investors (Project 2)
+            </button>
+          </div>
+        </div>
+
+        <!-- PORTFOLIO SUMMARY TABLE (A-E) -->
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-sm text-zinc-900">Five Cohort Startups — Investor Discovery Pipeline</h3>
+            <span id="p5-pool-size-label" class="font-mono-code text-[11px] text-stone-500">179 Verified UK/European Targets</span>
+          </div>
+          <div class="overflow-x-auto border border-stone-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-zinc-900 text-white font-semibold">
+                <tr>
+                  <th class="p-3">Startup</th>
+                  <th class="p-3">Sector</th>
+                  <th class="p-3">Stage &amp; Traction Headline</th>
+                  <th class="p-3">Round</th>
+                  <th class="p-3">Corridor</th>
+                  <th class="p-3">Progress (Val · Shared · Speakers)</th>
+                  <th class="p-3 text-right">Dossier</th>
+                </tr>
+              </thead>
+              <tbody id="p5-portfolio-summary-tbody" class="divide-y divide-stone-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SELECTED STARTUP 3-ZONE WORKING DECK + RUBRIC + TOP 20 -->
+        <div id="p5-portfolio-active-workspace" class="space-y-5"></div>
+      </section>
     </main>
   </div>
 
@@ -978,6 +1029,7 @@
       else if (room === 'inbox') loadInbox();
       else if (room === 'meetings') loadMeetings();
       else if (room === 'hubspot') loadHubSpotRoom();
+      else if (room === 'portfolio') loadPortfolioRoom();
     }
 
     function handleGlobalSearch(val) {
@@ -2334,8 +2386,396 @@
       }
     }
 
+    let p5DeckState = { startups: [], rubric: [], roadmap_steps: [], investor_pool_size: 179 };
+    let p5ActiveCode = 'A';
+
+    function p5ProvPill(p) {
+      if (p === 'Confirmed') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">Confirmed</span>';
+      if (p === 'Company-reported') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200">Company-reported</span>';
+      return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 text-stone-700 border border-stone-300">Not publicly disclosed</span>';
+    }
+
+    async function loadPortfolioRoom() {
+      try {
+        const res = await fetch('/api/portfolio-deck');
+        const data = await res.json();
+        p5DeckState = data;
+        const poolLbl = document.getElementById('p5-pool-size-label');
+        if (poolLbl) poolLbl.innerText = `${data.investor_pool_size || 179} Verified UK & European Investors`;
+
+        const tbody = document.getElementById('p5-portfolio-summary-tbody');
+        if (tbody) {
+          tbody.innerHTML = (data.startups || []).map(s => {
+            const rm = s.roadmap_metrics || {};
+            const active = s.code === p5ActiveCode;
+            return `
+              <tr class="${active ? 'bg-blue-50/70' : 'hover:bg-stone-50'}">
+                <td class="p-3 font-semibold text-zinc-900 whitespace-nowrap">${escapeHtml(s.code)} · ${escapeHtml(s.name)}</td>
+                <td class="p-3 text-stone-700">${escapeHtml(s.sector_label)}</td>
+                <td class="p-3 text-stone-700">${escapeHtml(s.stage_summary)} — ${escapeHtml(s.traction_headline)}</td>
+                <td class="p-3 font-medium text-zinc-900 whitespace-nowrap">${escapeHtml(s.round_headline)}</td>
+                <td class="p-3 font-mono-code text-[11px] text-stone-700 whitespace-nowrap">${escapeHtml(s.corridor_headline)}</td>
+                <td class="p-3 font-mono-code text-[11px] text-stone-700 whitespace-nowrap">${rm.validated_count || 0} val · ${rm.shared_count || 0} shared · ${rm.speaking_slots_count || 0} spk</td>
+                <td class="p-3 text-right whitespace-nowrap">
+                  <button type="button" onclick="selectP5Startup('${escapeHtml(s.code)}')" class="px-3 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${active ? 'bg-zinc-900 text-white' : 'bg-white border border-stone-300 text-zinc-800 hover:bg-stone-100'}">
+                    ${active ? 'Inspecting' : 'Inspect Dossier'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+        await renderP5StartupWorkspace(p5ActiveCode);
+      } catch (e) {
+        console.error('Failed loading Portfolio Room:', e);
+      }
+    }
+
+    async function selectP5Startup(code) {
+      p5ActiveCode = code;
+      await loadPortfolioRoom();
+    }
+
+    async function renderP5StartupWorkspace(code) {
+      const box = document.getElementById('p5-portfolio-active-workspace');
+      if (!box) return;
+      box.innerHTML = `<div class="card-surface p-8 text-center text-xs text-stone-500">Scoring Top 20 verified investors on 1–5 rubric for Startup ${escapeHtml(code)}...</div>`;
+      const res = await fetch(`/api/portfolio-deck/${encodeURIComponent(code)}/top20`);
+      const data = await res.json();
+      const s = data.startup;
+      const weights = data.weights || {};
+      const matches = data.matches || [];
+      const rubric = p5DeckState.rubric || [];
+
+      const leftItems = [
+        ['1. Sector & Sub-Sector', s.left_matching_inputs.sector_overlap],
+        ['2. Stage vs Cheque Size', s.left_matching_inputs.stage_cheque_size],
+        ['3. Geography & Access', s.left_matching_inputs.geography_access],
+        ['4. Business Model', s.left_matching_inputs.business_model_familiarity],
+        ['5. Regulatory & Domain', s.left_matching_inputs.regulatory_domain],
+        ['6. Value-Add Needed', s.left_matching_inputs.value_add],
+      ];
+      const centre = s.centre_investor_facing;
+      const right = s.right_internal_notes;
+
+      const validatedN = matches.filter(m => m.validation_status === 'validated').length;
+      const warmN = matches.filter(m => Boolean(m.warm_intro_route_effective)).length;
+      const sharedN = matches.filter(m => m.one_pager_shared).length;
+      const speakerN = matches.filter(m => m.speaking_slot_status === 'offered' || m.speaking_slot_status === 'confirmed').length;
+      const stepsDone = {
+        criteria_confirmed: true,
+        matching_run: matches.length > 0,
+        top20_validated: validatedN > 0,
+        warm_intros_mapped: warmN > 0,
+        one_pager_shared: sharedN > 0,
+        speaking_slot_offered: speakerN > 0,
+      };
+
+      box.innerHTML = `
+        <!-- 3-ZONE WORKING DECK CANVAS -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- LEFT ZONE: MATCHING INPUTS -->
+          <div class="xl:col-span-3 min-w-0 bg-zinc-900 text-white rounded-2xl p-5 space-y-3 border border-zinc-800">
+            <div class="flex items-center justify-between border-b border-zinc-700 pb-2.5">
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-sky-300 font-semibold">Left · Matching Inputs</span>
+              <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-200">Startup ${escapeHtml(s.code)}</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              ${leftItems.map(([k, v]) => `
+                <div class="bg-zinc-800/80 border border-zinc-700 rounded-xl p-2.5">
+                  <div class="font-mono-code text-[10px] text-sky-300 font-semibold">${escapeHtml(k)}</div>
+                  <div class="text-zinc-100 mt-0.5 leading-snug">${escapeHtml(v)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- CENTRE ZONE: INVESTOR-FACING EXTERNAL ONE-PAGER -->
+          <div class="xl:col-span-6 min-w-0 bg-white rounded-2xl border-2 border-blue-700 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+              <div class="min-w-0">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider text-blue-800 font-semibold">Centre · Investor-Facing (External One-Pager)</span>
+                <h2 class="font-editorial text-xl text-zinc-900 mt-0.5">${escapeHtml(s.name)}</h2>
+              </div>
+              <a href="/one-pager/${encodeURIComponent(s.code)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold inline-flex items-center gap-1 shrink-0">
+                Open External One-Pager ↗
+              </a>
+            </div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 text-xs text-zinc-800 leading-relaxed">
+              <strong class="text-blue-950">Pitch:</strong> ${escapeHtml(centre.pitch)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${(centre.snapshot || []).map(it => `
+                <div class="bg-stone-50 border border-stone-200 rounded-xl p-2.5 min-w-0">
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="font-mono-code text-[10px] uppercase text-stone-500 font-semibold">${escapeHtml(it.label)}</span>
+                    ${p5ProvPill(it.provenance)}
+                  </div>
+                  <div class="text-xs font-semibold text-zinc-900">${escapeHtml(it.value)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              ${[
+                ['Problem', centre.problem],
+                ['Solution', centre.solution],
+                ['Business Model', centre.business_model],
+                ['Traction', centre.traction],
+                ['Market', centre.market],
+                ['Team Overview', centre.team],
+                ['Ideal Investor', centre.ideal_investor],
+              ].map(([lbl, txt]) => `
+                <div class="border border-stone-200 rounded-xl p-2.5 min-w-0 ${lbl === 'Ideal Investor' ? 'sm:col-span-2 bg-stone-50' : ''}">
+                  <div class="font-mono-code text-[10px] uppercase font-bold text-blue-800 mb-0.5">${escapeHtml(lbl)}</div>
+                  <div class="text-stone-700 leading-snug">${escapeHtml(txt)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- RIGHT ZONE: INTERNAL NOTES (EXCLUDED FROM EXTERNAL DECK) -->
+          <div class="xl:col-span-3 min-w-0 bg-rose-950 text-rose-50 rounded-2xl p-5 space-y-3 border border-rose-900">
+            <div class="flex items-center justify-between border-b border-rose-800 pb-2.5">
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-rose-300 font-semibold">Right · Internal Only</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-rose-900 text-rose-200 font-semibold">Excluded from Deck</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              ${[
+                ['Company', right.company],
+                ['People', right.people],
+                ['Contacts', right.contacts],
+                ['Source / Status', right.source_status],
+                ['Funding Notes', right.funding_notes],
+                ['Revenue Notes', right.revenue_notes],
+                ['Entity & Provenance', right.entity_footprint],
+              ].map(([k, v]) => `
+                <div class="bg-rose-900/50 border border-rose-800 rounded-xl p-2.5">
+                  <div class="font-mono-code text-[10px] text-rose-300 font-semibold">${escapeHtml(k)}</div>
+                  <div class="text-rose-50 mt-0.5 leading-snug">${escapeHtml(v)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-CRITERION 1-5 WEIGHTS + 6-STEP ROADMAP -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 min-w-0 card-surface p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-semibold text-sm text-zinc-900">Six-Criterion 1–5 Scoring Matrix &amp; Weightings</h3>
+              <button type="button" onclick="saveP5Weights('${escapeHtml(s.code)}')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer">
+                Save Weights &amp; Re-Score Top 20
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${rubric.map(r => `
+                <div class="border border-stone-200 rounded-xl p-2.5 bg-stone-50/70 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-zinc-900">${r.number}. ${escapeHtml(r.name)}</span>
+                    <div class="flex items-center gap-1">
+                      <input type="number" min="0" max="100" id="p5-w-${escapeHtml(r.key)}" value="${weights[r.key] ?? r.weight_default}" class="w-14 bg-white border border-stone-300 rounded px-1.5 py-0.5 text-xs font-mono-code font-semibold text-right">
+                      <span class="text-[10px] text-stone-500">%</span>
+                    </div>
+                  </div>
+                  <div class="text-[11px] text-stone-600 leading-snug"><strong>Score 5:</strong> ${escapeHtml(r.score_5_definition)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0 card-surface p-5 space-y-3">
+            <h3 class="font-semibold text-sm text-zinc-900">6-Step Execution Roadmap (Startup ${escapeHtml(s.code)})</h3>
+            <div class="space-y-2 text-xs">
+              ${(p5DeckState.roadmap_steps || []).map(st => {
+                const done = Boolean(stepsDone[st.key]);
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2 rounded-xl border ${done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-stone-50 border-stone-200'}">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="font-mono-code text-[11px] font-bold px-1.5 py-0.5 rounded shrink-0 ${done ? 'bg-emerald-800 text-white' : 'bg-stone-200 text-stone-700'}">${escapeHtml(st.step)}</span>
+                      <span class="font-medium text-zinc-800">${escapeHtml(st.title)}</span>
+                    </div>
+                    <span class="font-mono-code text-[10px] font-semibold shrink-0 ${done ? 'text-emerald-900' : 'text-stone-500'}">${done ? 'ACTIVE' : 'PENDING'}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP 20 MATCHED INVESTORS & OUTREACH DISPATCH TABLE -->
+        <div class="card-surface p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-editorial text-xl text-zinc-900">Ranked Top 20 Investors — ${escapeHtml(s.name)}</h3>
+              <p class="text-xs text-stone-500">Evaluated ${data.total_pool_evaluated} verified UK/European investors across all 6 criteria (1–5 scale, max 30 pts) with warm-intro routes, external one-pager outreach, HubSpot sync, and speaking slots.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono-code">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">${validatedN}/20 Validated</span>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-900">${sharedN} One-Pagers Queued</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900">${speakerN} Speaking Slots</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-stone-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-stone-50 border-b border-stone-200 text-stone-700 font-semibold">
+                <tr>
+                  <th class="p-3">#</th>
+                  <th class="p-3">Investor / Fund</th>
+                  <th class="p-3">1–5 Scores &amp; Fit</th>
+                  <th class="p-3">Matching Rationale &amp; Warm Intro Route (Step 04)</th>
+                  <th class="p-3">Validation (Step 03)</th>
+                  <th class="p-3">External Deck (Step 05) &amp; Speaker Slot (Step 06)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100">
+                ${matches.map(m => {
+                  const cs = m.criteria_scores || {};
+                  const cr = m.criteria_reasons || {};
+                  const safeCode = escapeHtml(s.code);
+                  const safeKey = escapeHtml(m.investor_key);
+                  const safeName = escapeHtml(m.investor_name);
+                  const safeWarm = escapeHtml(m.warm_intro_route_effective || '');
+                  return `
+                    <tr class="hover:bg-stone-50/70 align-top" data-startup-code="${safeCode}" data-inv-key="${safeKey}" data-inv-name="${safeName}" data-warm="${safeWarm}">
+                      <td class="p-3 font-mono-code font-semibold text-zinc-700">${m.rank}</td>
+                      <td class="p-3">
+                        <div class="font-semibold text-zinc-900">${safeName}</div>
+                        <div class="text-[11px] text-stone-500">${escapeHtml(m.category)} · ${escapeHtml(m.hq_location)}</div>
+                        <div class="font-mono-code text-[10px] text-blue-800 mt-0.5">${escapeHtml(m.typical_check_range)}</div>
+                        ${m.outreach_prospect_id ? `<div class="mt-1"><button type="button" onclick="openProspectDetail(${m.outreach_prospect_id})" class="text-[10px] font-semibold text-emerald-900 underline cursor-pointer">Open in CRM / HubSpot (${escapeHtml(m.hubspot_sync_status || 'Queued')})</button></div>` : ''}
+                      </td>
+                      <td class="p-3 whitespace-nowrap">
+                        <div class="text-sm font-mono-code font-bold text-emerald-900">${m.weighted_score}% <span class="text-[10px] text-stone-500 font-normal">(${m.raw_score_30}/30)</span></div>
+                        <div class="flex flex-wrap gap-1 mt-1 font-mono-code text-[10px]">
+                          <span title="1. Sector: ${escapeHtml(cr.sector_overlap || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">S:${cs.sector_overlap}</span>
+                          <span title="2. Stage/Cheque: ${escapeHtml(cr.stage_cheque_size || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">C:${cs.stage_cheque_size}</span>
+                          <span title="3. Geo: ${escapeHtml(cr.geography_access || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">G:${cs.geography_access}</span>
+                          <span title="4. Model: ${escapeHtml(cr.business_model_familiarity || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">M:${cs.business_model_familiarity}</span>
+                          <span title="5. Regulatory: ${escapeHtml(cr.regulatory_domain || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">R:${cs.regulatory_domain}</span>
+                          <span title="6. Value-Add: ${escapeHtml(cr.value_add || '')}" class="px-1.5 py-0.5 rounded bg-stone-100">V:${cs.value_add}</span>
+                        </div>
+                      </td>
+                      <td class="p-3 max-w-md space-y-1.5">
+                        <div class="text-stone-700 leading-snug">${escapeHtml(m.matching_rationale)}</div>
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-lg px-2.5 py-1.5 text-[11px] text-blue-950 flex items-start justify-between gap-2">
+                          <span><strong>Warm Intro:</strong> ${safeWarm}</span>
+                          <button type="button" onclick="editP5WarmIntroFromEl(this)" class="text-[10px] font-semibold underline shrink-0 cursor-pointer">Edit</button>
+                        </div>
+                      </td>
+                      <td class="p-3 whitespace-nowrap">
+                        <select onchange="updateP5MatchFromEl(this, {validation_status:this.value})" class="rounded-lg border border-stone-300 px-2 py-1 text-[11px] font-semibold bg-white cursor-pointer">
+                          <option value="pending" ${m.validation_status === 'pending' ? 'selected' : ''}>Pending Review</option>
+                          <option value="validated" ${m.validation_status === 'validated' ? 'selected' : ''}>Validated Top 20</option>
+                          <option value="hold" ${m.validation_status === 'hold' ? 'selected' : ''}>Hold / Replace</option>
+                        </select>
+                      </td>
+                      <td class="p-3 space-y-1.5 whitespace-nowrap">
+                        <button type="button" onclick="shareP5ExternalOnePagerFromEl(this)" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer ${m.one_pager_shared ? 'bg-emerald-800 text-white' : 'bg-zinc-900 hover:bg-zinc-800 text-white'}">
+                          ${m.one_pager_shared ? 'External One-Pager Queued' : 'Queue One-Pager Outreach'}
+                        </button>
+                        <select onchange="updateP5MatchFromEl(this, {speaking_slot_status:this.value,confirmed_interest:(this.value!=='none')})" class="w-full rounded-lg border border-stone-300 px-2 py-1 text-[11px] bg-white cursor-pointer">
+                          <option value="none" ${m.speaking_slot_status === 'none' ? 'selected' : ''}>Speaking Slot: None</option>
+                          <option value="offered" ${m.speaking_slot_status === 'offered' ? 'selected' : ''}>Speaking Slot: Offered</option>
+                          <option value="confirmed" ${m.speaking_slot_status === 'confirmed' ? 'selected' : ''}>Speaking Slot: Confirmed</option>
+                        </select>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveP5Weights(code) {
+      const keys = ['sector_overlap', 'stage_cheque_size', 'geography_access', 'business_model_familiarity', 'regulatory_domain', 'value_add'];
+      const weights = {};
+      keys.forEach(k => {
+        const el = document.getElementById(`p5-w-${k}`);
+        if (el) weights[k] = Math.max(0, parseInt(el.value || '0', 10) || 0);
+      });
+      await fetch(`/api/portfolio-deck/${encodeURIComponent(code)}/weights`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ weights }),
+      });
+      showToast(`Saved 1–5 rubric weights for Startup ${code} and re-ranked Top 20.`);
+      await renderP5StartupWorkspace(code);
+    }
+
+    async function updateP5MatchState(code, invKey, invName, updates) {
+      await fetch('/api/portfolio-deck/match-state', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ startup_code: code, investor_key: invKey, investor_name: invName, ...updates }),
+      });
+      showToast('Saved Top-20 match status.');
+      await loadPortfolioRoom();
+    }
+
+    function updateP5MatchFromEl(el, updates) {
+      const tr = el.closest('tr');
+      if (!tr) return;
+      return updateP5MatchState(tr.getAttribute('data-startup-code'), tr.getAttribute('data-inv-key'), tr.getAttribute('data-inv-name'), updates);
+    }
+
+    function shareP5ExternalOnePagerFromEl(el) {
+      const tr = el.closest('tr');
+      if (!tr) return;
+      return shareP5ExternalOnePager(tr.getAttribute('data-startup-code'), tr.getAttribute('data-inv-key'));
+    }
+
+    function editP5WarmIntroFromEl(btn) {
+      const tr = btn.closest('tr');
+      if (!tr) return;
+      const code = tr.getAttribute('data-startup-code');
+      const key = tr.getAttribute('data-inv-key');
+      const name = tr.getAttribute('data-inv-name');
+      const curr = tr.getAttribute('data-warm') || '';
+      const next = prompt(`Warm-introduction route for ${name}:`, curr);
+      if (next !== null) {
+        updateP5MatchState(code, key, name, { warm_intro_override: next.trim() });
+      }
+    }
+
+    async function shareP5ExternalOnePager(code, invKey) {
+      const res = await fetch('/api/portfolio-deck/share-one-pager', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ startup_code: code, investor_key: invKey }),
+      });
+      const d = await res.json();
+      if (d.status === 'success') {
+        showToast(`Queued External One-Pager Email + LinkedIn draft in Outbox & synced HubSpot (Prospect #${d.prospect_id}).`);
+        await loadPortfolioRoom();
+        loadOverview();
+      }
+    }
+
+    async function syncInvestorsFromP2() {
+      const btn = document.getElementById('btn-sync-p2-investors');
+      if (btn) { btn.disabled = true; btn.innerText = 'Syncing Project 2...'; }
+      try {
+        const res = await fetch('/api/portfolio-deck/sync-investors', { method: 'POST' });
+        const d = await res.json();
+        showToast(`Verified investor pool: ${d.pool_count} targets (${d.status}).`);
+        await loadPortfolioRoom();
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = 'Refresh Verified Investors (Project 2)'; }
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      loadOverview();
+      const params = new URLSearchParams(window.location.search);
+      const room = params.get('room');
+      if (room && document.getElementById('room-' + room)) {
+        switchRoom(room);
+      } else {
+        loadOverview();
+      }
     });
   </script>
 </body>

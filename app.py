@@ -1168,3 +1168,87 @@ def get_architecture_map():
             {"stage": "6. Booking & Handoff", "owner": "Meeting Booker & HubSpot Agent", "sources": "Self-booking /book/<token>, .ics, HubSpot Deals & Meetings", "guardrail": "Pre-call brief + instant HubSpot pipeline handoff"},
         ],
     }
+
+
+# ==============================================================================
+# PORTFOLIO WORKING DECK (STARTUPS A–E · 1–5 RUBRIC · TOP 20 · EXTERNAL DECK)
+# ==============================================================================
+from fastapi import Body  # noqa: E402
+from integrations import portfolio_deck_core, portfolio_store  # noqa: E402
+
+
+class PortfolioShareOnePagerRequest(BaseModel):
+    startup_code: str
+    investor_key: str
+
+
+@app.get("/one-pager/{code}", response_class=HTMLResponse)
+def public_external_one_pager(code: str):
+    """External Investor-Facing One-Pager Deck (strictly excludes Right Internal Notes)."""
+    try:
+        return HTMLResponse(content=portfolio_deck_core.build_external_one_pager_html(code))
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.get("/api/portfolio-deck")
+def api_portfolio_deck_overview():
+    return portfolio_store.get_portfolio_overview()
+
+
+@app.get("/api/portfolio-deck/{code}/top20")
+@app.post("/api/portfolio-deck/{code}/top20")
+def api_portfolio_deck_top20(code: str, payload: Dict[str, Any] = Body(default={})):
+    try:
+        weights_override = payload.get("weights") if isinstance(payload, dict) else None
+        top_n = int(payload.get("top_n", 20) or 20) if isinstance(payload, dict) else 20
+        return portfolio_store.get_startup_top20(code, weights_override=weights_override, top_n=top_n)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/portfolio-deck/{code}/weights")
+def api_portfolio_deck_save_weights(code: str, payload: Dict[str, Any] = Body(default={})):
+    try:
+        weights = payload.get("weights") if isinstance(payload, dict) else None
+        return portfolio_store.save_weights(code, weights)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/portfolio-deck/match-state")
+def api_portfolio_deck_match_state(payload: Dict[str, Any] = Body(default={})):
+    code = str(payload.get("startup_code", "")).strip().upper()
+    inv_key = str(payload.get("investor_key", "")).strip()
+    if not code or not inv_key:
+        raise HTTPException(status_code=400, detail="startup_code and investor_key are required")
+    try:
+        saved = portfolio_store.upsert_match_state(
+            startup_code=code,
+            investor_key=inv_key,
+            investor_name=str(payload.get("investor_name", "") or ""),
+            validation_status=payload.get("validation_status"),
+            warm_intro_override=payload.get("warm_intro_override"),
+            one_pager_shared=payload.get("one_pager_shared"),
+            confirmed_interest=payload.get("confirmed_interest"),
+            speaking_slot_status=payload.get("speaking_slot_status"),
+            review_notes=payload.get("review_notes"),
+        )
+        return {"status": "success", "state": saved}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/portfolio-deck/share-one-pager")
+def api_portfolio_share_one_pager(request: Request, req: PortfolioShareOnePagerRequest):
+    try:
+        base_url = str(request.base_url).rstrip("/")
+        return portfolio_store.queue_investor_one_pager_outreach(req.startup_code, req.investor_key, base_url=base_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/portfolio-deck/sync-investors")
+def api_portfolio_sync_investors():
+    return portfolio_store.sync_live_investors_from_p2()
+
